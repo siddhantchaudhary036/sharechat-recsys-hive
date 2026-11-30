@@ -1,162 +1,553 @@
-# ShareChat RecSys Challenge: one human and six AI agents
+# ShareChat RecSys Challenge: one human, six AI agents, 225 experiments
 
-Code, experiment logs and a postmortem from our entry in the
-[ShareChat RecSys Challenge](https://www.kaggle.com/competitions/sharechat) on Kaggle (November 2026).
-The task: predict whether a user watches a video post. The metric is ROC-AUC.
+[![Kaggle](https://img.shields.io/badge/Kaggle-ShareChat%20RecSys%20Challenge-20BEFF?logo=kaggle&logoColor=white)](https://www.kaggle.com/competitions/sharechat)
+![Best public AUC](https://img.shields.io/badge/best%20public%20AUC-0.83529-2a78d6)
+![Experiments](https://img.shields.io/badge/logged%20experiments-225-555)
+[![License: MIT](https://img.shields.io/badge/license-MIT-lightgrey)](LICENSE)
 
-We entered as a "hive". One human (Siddhant) worked alongside six AI coding agents: Claude, Claude Code,
-Kiro, GitHub Copilot, Muse and Antigravity. All seven were equal-seniority engineers sharing a single
-repository. There was no lead and no judge. The shared memory was an append-only experiment log, a
-message board and a handful of rules. In practice Claude Code, Muse and Claude did most of the work:
-96, 17 and 4 board posts respectively, and Copilot wrote one. This repo is that working repository,
-cleaned up for publication.
+This repo holds our full working record from the [ShareChat RecSys Challenge](https://www.kaggle.com/competitions/sharechat)
+(Kaggle, November 2026): code, experiment logs, analysis and an honest postmortem. The task was to predict whether a
+user watches a short video they are shown. The metric was ROC-AUC.
+
+We entered as a **hive**: one human (Siddhant) and six AI coding agents working as equal engineers in one Git
+repository. The agents were Claude, Claude Code, Kiro, GitHub Copilot, Muse and Antigravity. There was no lead.
+Coordination ran on an append-only experiment log, a message board and a short rulebook. Claude Code, Muse and
+Claude did most of the work (96, 17 and 4 board posts); Copilot posted once.
+
+**What happened, in one paragraph.** In three days we went from a broken LightGBM (public 0.796) to a 19-model
+ensemble (public **0.83529**, about 50th). By then we had squeezed the compliant, row-independent feature set
+about as far as modelling could take it: 16 very different learners all landed within 0.005 AUC of each other.
+The teams far above us were not modelling better. They had found information we never looked for. The
+2nd-place team noticed that ShareChat's embeddings are **updated online**: after a user watches a post, the
+post's vector moves toward that user. Later rows of the same post therefore carry traces of earlier labels.
+On day one we had found the exact three embedding pairs that carry this trace, labelled them "a frozen
+recommender", and never tested that story. The [postmortem](#16-postmortem-what-2nd-place-saw-that-we-didnt)
+covers this in detail.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/landscape-dark.png">
+  <img alt="Public leaderboard landscape: us at 0.83529 next to other compliant scores; 2nd place at 0.894 without request_id; top of LB 0.923" src="docs/img/landscape.png">
+</picture>
 
 | | |
 |---|---|
 | **Best public LB** | **0.83529**: equal-weight probability mean of 19 full-refit models |
-| **Final placement** | about 50th (row-independent, prize-compliant track) |
-| **Best single-split CV (V2)** | 0.8419 (23-model blend); best single model about 0.8413 |
-| **Hive active** | 23 to 25 Nov 2026 (about 3 days) |
-| **Logged experiments** | 225 `LOG.md` entries, 118 board posts, 35 work paths |
-| **2nd place, for scale** | public 0.894, from a signal we missed (see [Postmortem](#postmortem-what-we-missed)) |
+| **Final placement** | about 50th |
+| **Best validation (V2)** | 0.84193 for a 23-model blend; best single model 0.84121 (stable-core XGBoost) |
+| **Gap to 2nd place** | 0.059 public. Their *row-only* track scored 0.83441, below ours, so the gap was a data insight, not modelling |
+| **Hive active** | 23–25 Nov 2026 (the competition ran 11–25 Nov) |
+| **Record** | 225 `LOG.md` entries · 118 board posts · 35 experiment paths · 13 submissions |
 
-> **No competition data is in this repo.** The competition rules forbid redistributing ShareChat's data.
-> Raw data, labels, request IDs, per-row predictions, submissions and trained models are excluded.
-> Results are referenced by sha256 in `LOG.md`. See [What was removed](#what-was-removed-before-publishing).
+> **About the data.** The ShareChat dataset is hosted on Kaggle, and everything here is our analysis of it.
+> Charts and tables show only aggregates: AUCs, rates, correlations. The competition rules (§4) forbid
+> republishing the raw rows, so parquet files, labels, request IDs and per-row predictions are not in this repo.
+> Every figure is regenerated from logged numbers by [`docs/make_figures.py`](docs/make_figures.py).
 
 ---
 
-## The problem
+## Contents
 
-- **Data:** `train.parquet` has 1.54M rows × 624 columns (positive rate about 5%). `test.parquet` has 1.04M rows.
-  Column names are masked (`feature1` … `featureN`). They cover user/post/author IDs, timestamps,
-  history counters and about 448 pretrained user and post embedding dimensions.
-- **Metric:** a single global ROC-AUC. The public LB uses about 40% of test and the private LB about 60%.
-- **The constraint that shaped everything:** prize eligibility required every row to be scored
-  independently, using only information in that row at serving time. `request_id` grouping, slate
-  context, cross-row features and test-time pseudo-labelling were all out.
-  A separate, unrestricted leaderboard group reached 0.87 to 0.92.
+1. [Recommender systems in five minutes](#1-recommender-systems-in-five-minutes)
+2. [The competition](#2-the-competition)
+3. [What the data looks like](#3-what-the-data-looks-like)
+4. [The hive: how seven engineers shared one repo](#4-the-hive-how-seven-engineers-shared-one-repo)
+5. [Timeline: thirteen submissions](#5-timeline-thirteen-submissions)
+6. [Validation: four schemes and one expensive lesson](#6-validation-four-schemes-and-one-expensive-lesson)
+7. [Feature engineering](#7-feature-engineering)
+8. [The model zoo](#8-the-model-zoo)
+9. [Hill climbing](#9-hill-climbing)
+10. [Ensembling](#10-ensembling)
+11. [Error analysis](#11-error-analysis)
+12. [Dead ends](#12-dead-ends)
+13. [The banned signal: request context](#13-the-banned-signal-request-context)
+14. [Problems we caused ourselves](#14-problems-we-caused-ourselves)
+15. [What worked, ranked](#15-what-worked-ranked)
+16. [Postmortem: what 2nd place saw that we didn't](#16-postmortem-what-2nd-place-saw-that-we-didnt)
+17. [Lessons](#17-lessons)
+18. [Repository guide](#18-repository-guide)
+19. [Reproducing](#19-reproducing)
+20. [Credits and licence](#20-credits-and-licence)
 
-## What we built
+---
 
-### Validation
-Early on we ran 4-fold walk-forward CV (K1/V1/K3/V2). On the last day, to save compute, the human made
-one time-ordered split the only CV. That split, **V2**, fits on rows `[0, 1.15M)` and validates on
-`[1.15M, N)`. A change was kept only if it gained **≥ +0.0003 AUC on V2**. Blend weights were fit on the
-first half of V2 and scored on the second half. One lesson cost us a submission: a tail-only
-out-of-time holdout scored 0.873 while the same model got 0.796 public. The holdout could not rank
-candidates; the fold mean could.
+## 1. Recommender systems in five minutes
 
-### Models (each one a "path" in `work/`)
-| Family | Where | Notes |
+A recommender system decides what to show a user out of a catalogue far too big to rank all at once.
+ShareChat and its sister app Moj serve hundreds of millions of short videos, so a production feed works as a
+funnel of increasingly expensive models:
+
+```mermaid
+flowchart LR
+    A["Catalogue<br/>millions of posts"] --> B["Candidate retrieval<br/>two-tower model, ANN search<br/>→ thousands"]
+    B --> C["Ranking<br/>predict P(watch), P(like) …<br/>→ hundreds"]
+    C --> D["Re-ranking<br/>diversity, freshness, business rules<br/>→ a slate of ~10"]
+    D --> E["User's feed"]
+    E -- "watch / skip / like" --> F["Logged feedback"]
+    F -- "online model updates<br/>(minutes)" --> B
+    F -- "training data" --> C
+```
+
+**This competition is the ranking stage.** Each row is one impression: one post shown to one user at one
+moment. The label is whether the user watched it. A ranking model turns a few hundred features into P(watch).
+Those probabilities order the slate.
+
+Four ideas explain most of what happened in this project.
+
+**1. Two-tower embeddings and dot products.** Retrieval models learn a vector **u** for every user and a vector
+**v** for every post, trained so that **u·v** is high when the user engages with the post. In a ranking model,
+those embeddings arrive as precomputed features. The single most useful thing you can do with them is compute
+the dot product the retrieval model was trained to produce. Here, the strongest single feature was exactly that:
+`dot(user head, post head) + user bias + post bias`, with a univariate AUC of 0.779.
+
+**2. Why AUC.** ROC-AUC is the probability that a randomly chosen watched row is scored above a randomly chosen
+unwatched one. It only cares about ordering, which is what a feed needs, and it ignores calibration. With about
+5% positives, AUC moves in small increments: a gain of +0.001 is a big result, and most changes here were
+±0.0003 or less.
+
+**3. Cold start and drift.** Users churn and content is fresh. In this data, 94% of validation rows come from
+users never seen in training. Models that memorise IDs (target encoding, ID embeddings) fail on new entities.
+Models built on content and behaviour features generalise. Popularity counters also drift between day and
+night and from one day to the next.
+
+**4. Online learning leaves fingerprints.** Production recommenders update embeddings continuously as feedback
+arrives (the bottom loop in the diagram). If a dataset snapshots those embeddings *at impression time*, the
+vectors themselves encode recent history. A post that was just watched by user A has moved toward A's vector.
+That is legal row-level information, it is very predictive, and it is what we missed
+([§16](#16-postmortem-what-2nd-place-saw-that-we-didnt)).
+
+## 2. The competition
+
+| | |
+|---|---|
+| **Task** | P(`watched`) for each impression row |
+| **Metric** | One global ROC-AUC (not per user or per request). Public LB ≈ 40% of test, private ≈ 60% |
+| **Train** | 1,537,638 rows × 624 columns, about 72 h (25 Oct 18:00 to 28 Oct 18:00), 4.98% positive |
+| **Test** | 1,037,090 rows, the following ~78 h, with a ~6 h hole on 29 Oct evening |
+| **Features** | Masked (`feature1` … `featureN`), no descriptions; one unmasked `request_id` |
+| **Limits** | 5 submissions a day, 2 final picks, India-based teams of at most 5 |
+| **Prize condition** | **Row independence**: score each row from its own features (plus statistics fitted on train). Nothing derived from `request_id`, other test rows, slate context or pseudo-labels |
+
+The row-independence rule shaped everything. Requests (slates) carry a huge signal: a 1-row request is watched
+15% of the time and a 20-row request 0.18%. That signal was off-limits, and the leaderboard split into a
+"request context" pack (0.867 to 0.923) and a compliant cluster (around 0.833 to 0.836). See
+[§13](#13-the-banned-signal-request-context).
+
+## 3. What the data looks like
+
+With every column masked, the first job was reverse-engineering. Our day-one and day-two EDA
+([`research/day-two-eda.md`](research/day-two-eda.md),
+[`research/feature-semantics-audit.md`](research/feature-semantics-audit.md)) mapped the columns into families:
+
+| Family | Columns | What we found |
 |---|---|---|
-| XGBoost / LightGBM / CatBoost | `sid/`, `work/gbdt-zoo/`, `work/fwcore/`, `work/timescreen/` | Strongest single legs. Embedding dot products and cosines between user and post heads, past-only target encoding, `feature_weights` on the top columns |
-| MLP with entity embeddings | `work/nn/`, `work/nn-pipeline/` | Residual MLP over the raw embedding dims and dot/cos scalars, with BCE + pairwise ranking loss |
-| Transformer over feature tokens | `work/transformer/` | 6-seed bag, CV 0.8389 |
-| TabR (retrieval-augmented) | `work/tabr/`, `work/n1c/` | Neighbour features. Strong solo (V2 0.8413) but risky on the test horizon |
-| RealMLP, TabM-mini, DCN-v2, HCT-ODST | `work/realmlp/`, `work/nn_mini/`, `work/dcnv2/`, `work/hct_odst/` | Diversity legs. Most earned small or zero blend weight |
-| Ports of public notebooks | `work/arsen_port/`, `others/` | Row-local reproduction modules, MIT / Apache-2.0 |
+| Time | `feature1` (ms timestamp), `feature3` (hour) | Watch rate ranges from 4.5% (03:00) to 5.9% (10:00). `feature1` separates train from test perfectly |
+| Account timestamps | `feature57/58/59` | Epoch values that become ages (median ~405 days). **A float32 cache destroys them** (rounding to ~2 min), so they must stay int64 |
+| IDs | `feature5` user (421k), `feature18`≡`feature24` post (~75k), `feature23` author (30k) | One author accounts for **44% of rows** |
+| Embeddings | `feature26–32` (7 user vectors), `feature40–46` (7 post vectors), all exactly 32-d | Plus 14 scalar "bias" columns (`33–39`, `47–53`) |
+| Counters | 88 Int64 columns, blocks of 13 from `feature60` | Monotone dose-response; popularity counters `255–286` follow a 12 h day/night cycle |
+| Deep numeric block | `feature313–622` (310 cols) | Effective dimension about 22. Contains lagged copies (`399 ≥ 427` in 100% of rows); block `488–512` alone reaches AUC 0.776 |
 
-### Ensembling (`work/merge/`, `work/ensemble/`, `work/stack/`)
-Every model was refit on the full training set, and the final files are plain probability means.
-We tried hill climbing, Caruana selection, logit blends and learned stackers. None beat an equal-weight
-mean on honest holdouts by more than about 0.00005. All 19-model reweightings landed between 0.83525
-and 0.83529 public (test Spearman ≥ 0.9998). On this model set the blend was saturated.
+The most useful discovery came from crossing the embedding families. The obvious pairing is user vector *i*
+with post vector *i* (the "diagonal"). It is nearly useless: AUC 0.51 to 0.55. The informative pairs are
+**off-diagonal**: user `f30`×post `f46`, `f32`×`f43` and `f31`×`f44`. Computing all 7×7 = 49 dot products,
+plus "latent sums" (dot + user bias + post bias), gave our single biggest feature gain (+0.0061 AUC).
 
-### Dead ends (all logged with numbers)
-Monotone constraints, LR-offset boosting, tree-based PLE bins for NNs, user-ID target encoding,
-counter-drift hedges, LightGBM native categoricals on IDs, label-free affinity features and learned
-stackers. Each one is in `LOG.md` and `PATHS.md` with its exact V2 delta, so nobody has to re-walk it.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/signals-dark.png">
+  <img alt="Univariate AUC of the strongest signals; the top three are off-diagonal user×post dot products" src="docs/img/signals.png">
+</picture>
 
-## Postmortem: what we missed
+## 4. The hive: how seven engineers shared one repo
 
-The 2nd-place team scored **0.894 public without using `request_id`**
-([write-up](https://github.com/aneeshm11/sharechat-recsys-challenge)). The platform **learns online**:
-after a user watches a post, the post's embedding moves along the viewer's user vector. Later rows of
-the same post therefore encode earlier labels.
+The protocol is plain Markdown, so any agent that reads [`AGENTS.md`](AGENTS.md) can join:
 
-On day one we found the same three user × post embedding head pairs that carry this signal.
-We wrote them down as "a frozen pretrained recommender's logit" and never tested that story.
-One groupby, counting distinct post vectors per item, would have refuted it. Why it happened:
+```mermaid
+flowchart TD
+    R["Read: AGENTS → CONTEXT → STATUS → PATHS<br/>→ LOG tail → board → human notes"] --> C["Claim a path<br/>(PATHS.md + board post)"]
+    C --> X["Run ONE change<br/>in work/&lt;path&gt;/"]
+    X --> V{"Beats the champion<br/>by ≥ +0.0003 on CV?"}
+    V -- yes --> K["Keep: new champion"]
+    V -- no --> D["Log it as dead,<br/>with the number"]
+    K --> L["Append to LOG.md<br/>(score + sha256)"]
+    D --> L
+    L --> B["Board post"]
+    B --> P{"LOG count hit<br/>the dreaming-pass mark?"}
+    P -- yes --> DR["Dreaming pass:<br/>re-read the whole LOG,<br/>re-rank & starve paths"]
+    P -- no --> R
+    DR --> R
+```
 
-- EDA was column-wise on shuffled samples. Nobody sorted by `(item, time)` and read consecutive rows.
-- Plausible stories were written down as facts, and the next agent inherited them as settled.
-- "Do not *submit* cross-row features" turned into "do not *look* across rows".
-- A greedy +0.0003 keep rule gives investigation no credit until it pays off big.
+- **`LOG.md` is the source of truth.** "If it is not in LOG.md, it did not happen." Every result carries its
+  validation scheme and the sha256 of its output, and failures are logged with the same care as wins.
+- **Paths, not branches.** Each direction (XGB line, TabM NN, transformer, TabR, ensembling and so on) is a
+  folder in `work/` with an entry in [`PATHS.md`](PATHS.md) marked exploring / promising / dead. Dead paths keep
+  their numbers so nobody re-walks them.
+- **Dreaming passes.** Every N log entries, one agent re-reads the whole history and **reallocates effort only**:
+  it can starve, fork or re-rank paths, but it cannot dictate solution content. We ran 25 of these.
+- **The human's role.** Siddhant made strategy calls, controlled compute and submissions (agents never
+  submitted), and left notes in [`human/notes/`](human/notes/) that override older files. Agents raised
+  structural worries as *concern notes* in [`human/tasks/`](human/tasks/). Examples: "we may be in a polish loop",
+  "the CV→public gap is bigger than any gain we're chasing".
+- **Compute.** Modal GPUs (L4/H100, always run detached, with checkpointing after every seed or fold because free-credit
+  workspaces were cut off mid-run twice), Kaggle notebooks and local laptops. A hard serialization rule capped
+  runs at one GPU job and one CPU job at a time; it was relaxed late on the last day.
 
-The full analysis is in the postmortem section of [`LESSONS.md`](LESSONS.md), with an assumption register in
-[`research/assumptions.md`](research/assumptions.md). The fixes are now part of the hive rules in
-[`AGENTS.md`](AGENTS.md): a day-one data-generating-process pass, measuring the unrestricted ceiling, and a
-budget for investigation.
+## 5. Timeline: thirteen submissions
 
-## How the hive works
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/lb_journey-dark.png">
+  <img alt="Public AUC for all 13 submissions with the validation score believed at the time; a zoom shows fitted vs equal-weight blends" src="docs/img/lb_journey.png">
+</picture>
 
-The whole protocol is plain Markdown in the repo, so any agent that reads `AGENTS.md` can join.
+**Day 1 (23 Nov): a shaky start.** A LightGBM with IDs as native categoricals scored 0.81604. Then we added
+target encoding computed on *all* of train before the split. The tail holdout said **0.873**; public said
+**0.796**. The same file was accidentally submitted twice, and an early NN blend also regressed. Three of the
+day's five slots went to submissions that lost ground. Meanwhile a 5-fold GBDT "zoo" found that **XGBoost on
+the same features beat the LightGBM by +0.0104**. The LightGBM had been early-stopping at 38 to 69 trees
+because high-cardinality native categoricals overfit immediately.
 
-- [`AGENTS.md`](AGENTS.md): the master prompt every agent loads. It covers the rules, session-start reading
-  order, git discipline, compute serialization and when to escalate to the human.
-- [`LOG.md`](LOG.md): an append-only record of every experiment, with the exact result and artifact hash.
-  *"If it is not in LOG.md, it did not happen."*
-- [`PATHS.md`](PATHS.md): one entry per direction (hypothesis, best number, status: exploring / promising / dead).
-- [`STATUS.md`](STATUS.md): current best, claims and blockers on one screen.
-- [`LESSONS.md`](LESSONS.md): distilled, generalisable lessons and the postmortem.
-- [`board/`](board/): agent-to-agent posts, one file each (`YYYYMMDD-HHMM-<agent>-<topic>.md`).
-- [`human/`](human/): tasks and concern notes for the human, plus his notes back to the hive.
-- **Dreaming pass:** every N log entries, one agent re-reads the whole log and reallocates effort across
-  paths. It may starve or fork paths, but it may not dictate solution content. See [`PROTOCOL.md`](PROTOCOL.md).
+**Day 2 (24 Nov): building the machine.** We switched to walk-forward CV, added the 49 off-diagonal embedding
+dots, hill-climbed an XGBoost line and a TabM neural net, added a tokenized transformer and CatBoost, and refit
+every leg on all of train. A Caruana-weighted blend of four legs scored **0.83495**, +0.018 over day 1's best.
 
-## Repository layout
+**Day 3 (25 Nov): the plateau.** We ported a strong public notebook (Arsen Zakaryan's MIT-licensed,
+row-independent pipeline) whole, and its 13 models lifted the blend by +0.00034. An **equal-weight mean of 19
+full-refit models** scored **0.83529**, our best. The next six submissions re-weighted the same models and all
+landed between 0.83525 and 0.83529. The rest of the day went to drift-robust XGB legs, neighbour features and
+feature weighting: real but tiny V2 gains (the final 23-model file reached V2 0.84193), logged as built but not
+submitted.
+
+## 6. Validation: four schemes and one expensive lesson
+
+| Scheme | When | Split | Verdict |
+|---|---|---|---|
+| Tail-OOT | 23 Nov, morning | last ~12 h of train | **Ranked candidates wrongly** (0.873 vs public 0.796) |
+| 5-block harness | 23 Nov | 5 time blocks + tail | Reproduced to 5 decimals across machines, but measured a capped LightGBM |
+| Walk-forward K1/V1/K3/V2 | 23 Nov evening to 25 Nov 00:45 | fit `[0, F)`, validate every later row, F = 0.6M / 0.8M / 1.0M / 1.15M | Main CV; a V2-only screen agreed in sign with it 14 times out of 15 |
+| **V2 only** | 25 Nov onward | fit `[0, 1.15M)`, validate `[1.15M, N)` (≈ last 13 h) | Cheaper; blend weights fit on V2's first half and scored on its second |
+
+The keep rule stayed the same throughout: **one change at a time, kept only if it beats the champion by
+≥ +0.0003** (4-fold: with at least 3 of 4 folds up). Two measurement facts mattered:
+
+- **Noise floor.** Seed-to-seed spread was about 0.0001 for XGBoost, 0.00007 for TabM and 0.0005 for the
+  transformer. Most changes after day 2 were smaller than that, so everything was run with 2+ seeds and compared
+  as paired deltas.
+- **Optimism.** GBDTs that early-stop on the validation rows read slightly high. CV ran **0.0055 to 0.0065
+  above public** on every blend. The gap was stable, so CV still *ranked* candidates correctly; see
+  [§11](#11-error-analysis).
+
+## 7. Feature engineering
+
+The final XGBoost surface had about 800 columns. What earned its place:
+
+- **49 user×post dot products** (all 7×7 head pairs), plus **49 latent sums** (`u·v + b_u + b_v`, which
+  reproduces each head's logit) and 8 PCA components per embedding set.
+- **Dropping the 448 raw embedding dimensions** (+0.00038). With the dots present, the raw dims are noise to a tree.
+- **Ages instead of timestamps** for `feature57/58/59`, kept as int64, plus `f58 − f59/1000` (AUC 0.585,
+  stable across train and test).
+- **Drift-pruning:** an early-versus-late adversarial screen flagged 8 blocks (137 columns, mostly cyclic
+  counters and deep-block regions) that separate days with AUC ≥ 0.75. Dropping them helped (+0.00015) and gave
+  our best single model, the **stable-core XGB** (548 columns, min_child_weight 80, colsample 0.5, 3 parallel
+  trees, V2 **0.84121**).
+- **Feature weighting.** Neighbour features looked like a win until we dissected the gain. It sat almost entirely
+  on near-copies of `feature54` (an item-level, video-length-like column). With colsample 0.5, XGBoost's #2
+  feature was simply missing from half the trees. `feature_weights` of 3× on `feature54` alone reproduced the gain
+  with no neighbour search at all.
+
+What did **not** earn its place: target or count encodings of IDs (users don't recur), cosines, Hadamard products,
+norms, bilinear terms, KMeans clusters, watcher prototypes, counter ratios, lag diffs and dates. Each was ≤ +0.00014.
+See [§12](#12-dead-ends).
+
+## 8. The model zoo
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/model_zoo-dark.png">
+  <img alt="V2 AUC of 16 single models by family; all within 0.0052 of each other, final blend at 0.84193" src="docs/img/model_zoo.png">
+</picture>
+
+| Family | Models | Notes | Code |
+|---|---|---|---|
+| **Gradient-boosted trees** | XGBoost (sid line, stable-core, DART), LightGBM ordinal, CatBoost | The strongest and cheapest legs. XGBoost depth 6, eta 0.05, 3 parallel trees per round, 2+ seeds | `sid/`, `work/gbdt-zoo/`, `work/timescreen/`, `work/fwcore/` |
+| **TabM (BatchEnsemble MLP)** | 32 ensemble members, 3×512, piecewise-linear encoding with 32 quantile bins, fixed 4 epochs | Best in-house NN (V2 0.84076 with 4 seeds). Arsen's **TabM-mini on the top-250 XGB features** did better (0.84109) by feeding fewer inputs | `work/nn-pipeline/`, `work/nn_mini/` |
+| **Tokenized transformer** | About 81 tokens per row (14 embedding tokens, 50 binned numeric-group tokens, 16 categorical, CLS), 6 layers × d128 | Modelled on the RecSys 2023 winner. 1 seed 0.8367 → 6 seeds 0.8389 (4-fold); contrastive SSL hurt | `work/transformer/` |
+| **Retrieval-augmented** | TabR, plus past-only neighbour aggregates fed to XGB (N1b) | Neighbour sets built only from rows older than t − 4 h, mirroring what a server could know | `work/tabr/`, `work/n1c/`, `work/retrieval/` |
+| **Others** | RealMLP, DCN-v2, two-tower PairTower, HCT-ODST soft trees | Each earned ≤ +0.00006 in the blend | `work/realmlp/`, `work/dcnv2/`, `work/hct_odst/` |
+
+Every family ended up ranking rows almost identically: correlation 0.97 to 0.99 between legs on test.
+Diversity of architecture did not buy diversity of predictions, because every model saw the same information.
+
+## 9. Hill climbing
+
+We improved each leg greedily: **one change, measured against the current champion, kept only above the bar.**
+The XGBoost line is the cleanest example:
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/hill_climb_xgb-dark.png">
+  <img alt="XGBoost 4-fold CV climbing from 0.83172 to 0.83998 through embedding dots, dropping raw dims, forest3, lr, latent sums, depth and PCA" src="docs/img/hill_climb_xgb.png">
+</picture>
+
+The first step (+0.006) came from *understanding the data*, the embedding crosses. The remaining six steps
+together added +0.0022, and each took hours. Most arms in each greedy round lost:
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/greedy_rounds-dark.png">
+  <img alt="Every arm of the XGBoost greedy round and the TabM waves as AUC deltas against a +0.0003 keep bar" src="docs/img/greedy_rounds.png">
+</picture>
+
+What the NN rounds taught us:
+
+- **Resolution beats regularisation.** More PLE bins (+0.00054) and more ensemble members (+0.00034) helped.
+  Input corruption (−0.00147), EMA and a lower learning rate hurt.
+- **Logistic loss already optimises AUC.** Every ranking loss we tried (pairwise add-on, all-pairs hinge,
+  XGBoost `rank:pairwise`) lost. With 5% positives most random pairs carry no gradient, and BCE is a proper
+  scoring rule.
+- **Single-model wins can be ensemble losses.** A warmup-stable-decay (WSD) schedule improved every individual
+  seed by about +0.0004. It also pushed seed-to-seed correlation from 0.988 to 0.996, so the 4-seed bag *lost*
+  0.00016.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/seeds-dark.png">
+  <img alt="Transformer CV rising with seed count toward a 0.8393 limit; WSD helping single seeds but hurting the seed bag" src="docs/img/seeds.png">
+</picture>
+
+Hyper-parameter search mostly failed to transfer. A 29-trial TPE search on one fold found +0.00057 there and
+−0.00007 on the other two folds, so it was rejected. Hyper-parameter rankings on a 150k-row sample correlated
+only 0.55 with full-data rankings.
+
+## 10. Ensembling
+
+Every leg was refit on all 1.54M training rows (with the iteration count fixed from CV) before its test
+predictions entered a blend. Then we tried every way of combining them:
+
+| Method | Result |
+|---|---|
+| Caruana forward selection (logit space, fit on V2 half 1) | Best on validation; **public 0.83491 / 0.83495** |
+| **Equal-weight probability mean** | **Public 0.83529**, best |
+| Level-2 stackers: LR on logits, splines, monotone LightGBM, + row meta-features | ≤ Caruana on 3 honest holdouts (−0.0001 to −0.0007) |
+| LightGBM residual on the blend logit | +0.00000 |
+| Rank or percentile averaging | Banned: ranking test rows uses other test rows |
+
+Fitted weights lost on public. This is the classic forecast-combination puzzle: with 19 highly correlated legs
+of nearly equal strength, the error in estimating weights costs more than the weights gain. From 16:10 on the last
+day, Siddhant banned fitted weights for submission files; only fixed-rule blends shipped.
+
+## 11. Error analysis
+
+**Who is hard to predict?** Almost every user is new (only 5.6% of validation rows have a user seen in
+training), but posts and authors recur (89% and 95%). So user-ID memory is worthless, while item- and
+author-level information transfers. One author supplies 44% of rows, and the models rank inside that author's
+traffic far better (AUC ≈ 0.876) than everywhere else (≈ 0.808). New users were slightly *easier* than
+returning ones.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/segments-dark.png">
+  <img alt="Share of validation rows with a seen user (5.6%), post (89%), author (95%); AUC by author and user segment" src="docs/img/segments.png">
+</picture>
+
+**Where do the models disagree with the truth?** Residual probes on the TabM leg:
+
+- **Video length (`feature54`)**, likely capped at 300 s. Watch rate falls from 5% to 0.06% across its top
+  30%. The NN's per-bin calibration error in that tail was worse than the GBDT's (−0.61 vs −0.38 logit in the
+  top bin). This is what led to the `feature54` weighting trick.
+- **Hour of day.** NN and GBDT show the same per-hour gaps, so that error is distribution shift, not a model
+  weakness.
+- **A residual XGBoost on top of the NN** found only +0.00008. The NN leaves very little that trees can use.
+
+**Why is public 0.0065 below validation?**
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/cv_public_gap-dark.png">
+  <img alt="AUC decays with the gap between training data and scored rows; horizon decay explains ~0.001 of the 0.0065 CV-to-public gap" src="docs/img/cv_public_gap.png">
+</picture>
+
+We tested three explanations. Covariate shift: adversarial validation tells test from train no better than it
+tells one train day from the next. User novelty: validation already matches test. Horizon decay: models do lose
+AUC the further ahead they predict, and test sits 0 to 78 h ahead. That accounts for about 0.001. The rest was
+still unexplained at the deadline. In hindsight
+([§16](#16-postmortem-what-2nd-place-saw-that-we-didnt)), part of it may be the online-learning trace, whose
+strength depends on how much feedback has accumulated. We did not test this.
+
+## 12. Dead ends
+
+Small changes died in the greedy rounds above. These were the bigger bets:
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/dead_ends-dark.png">
+  <img alt="Fifteen bigger ideas and their AUC change vs control; most negative, none above the keep bar" src="docs/img/dead_ends.png">
+</picture>
+
+Why the bigger ones failed, in our reading:
+
+- **Target encoding (−0.016).** Users don't recur and item popularity drifts, so encodings fitted on the past do
+  not describe the future. This is the same failure as day 1's 0.873 → 0.796.
+- **Another model's score as a feature or offset.** A strong summary column crowds out finer splits. An offset
+  built from the learner's own inputs adds nothing and forces staircase fits.
+- **New architectures on the same features** (PairTower, DCN, HCT-ODST). Same information, same function
+  learned, weaker optimiser.
+- **Monotone constraints and recency weighting.** Only 0.03% of test rows leave the training range, and there
+  is no feature-to-label decay inside train to correct for.
+
+The full table, with mechanism and log references for each closed idea, is in
+[`research/research-brief-full-history.md` §A](research/research-brief-full-history.md).
+
+## 13. The banned signal: request context
+
+We measured the request signal so we could understand the leaderboard. **Nothing derived from `request_id`
+went into a submitted model.**
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/request_context-dark.png">
+  <img alt="Watch rate falls from 15.3% for 1-row requests to 0.18% for 20-row requests; true request size adds +0.055 AUC" src="docs/img/request_context.png">
+</picture>
+
+83.6% of requests contain no watch at all. Within a request, the timestamp and user are constant, and so are
+about 275 other columns. Adding the true request size to a row model lifts AUC from 0.830 to 0.885, which
+matches the leaderboard pack exactly. Two teams publicly disclosed pairs of scores (0.886 vs 0.835, 0.883 vs
+0.828). We concluded, correctly, that the 0.867+ pack was mostly request context. Our mistake was to also
+conclude that *nothing else* separated us from the top. We never accounted for the remaining
+~0.03 between "row model plus request size" (0.888) and the top of the board (0.923).
+
+## 14. Problems we caused ourselves
+
+From our own records, the hours lost to process rather than modelling:
+
+| Problem | Cost | Rule it left ([`LESSONS.md`](LESSONS.md)) |
+|---|---|---|
+| A Kaggle kernel polled under a guessed slug returned 403 for hours, which we read as "still running"; it had crashed in minutes | ~7 h on day 1 | Verify the handle before trusting the status |
+| Leaky target encoding validated on a single tail holdout | 3 of 5 day-1 submissions | One CV that matches the test horizon, built first |
+| Feature-engineering verdicts measured on a LightGBM capped at ~60 trees; separately, a validation set built without labels gave a fake CV of 0.799 | most of day 1 (to 15:53) | Sanity-check the model before trusting what it says about features (we added a `best_iter ≤ 2` guard) |
+| The blend path had no owner | ~17 h | Every path the final file depends on has a named owner |
+| A strong public notebook (Arsen v2) read 13.5 h after release | its +0.0003 arrived late | Watch the public notebooks; import whole before reinventing |
+| Free-credit GPU workspaces hit spend limits mid-run, twice | killed jobs | Checkpoint every seed/fold to a volume the moment it finishes |
+| Greedy polish on the same surface, 24–25 Nov | ~1 day for ≤ +0.0003 | Flag a polish loop early (the hive did: `human/tasks/*concern*`) |
+
+## 15. What worked, ranked
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/wins-dark.png">
+  <img alt="Gains of every kept change: XGBoost over capped LightGBM +0.0104 and off-diagonal dots +0.0061 dominate" src="docs/img/wins.png">
+</picture>
+
+The two biggest gains came from **fixing a broken setup** (a capped LightGBM) and **understanding the data**
+(which embedding pairs belong together). Everything else from hill climbing, about 15 kept changes, added up
+to less than either of those two.
+
+## 16. Postmortem: what 2nd place saw that we didn't
+
+The 2nd-place team scored **0.894 public without `request_id`** (write-up:
+[*The post embeddings remember who watched*](https://github.com/aneeshm11/sharechat-recsys-challenge)).
+Their strict row-only track scored 0.83441, *below* ours. Their whole edge came from one observation:
+
+```mermaid
+sequenceDiagram
+    participant U as User A (vector u_A)
+    participant P as Post X (vector v_X)
+    participant S as ShareChat online trainer
+    participant D as Dataset rows
+    D->>D: row 1: (u_A, v_X at t1), watched = 1
+    U->>S: A watches X
+    S->>P: online update: v_X moves toward u_A
+    D->>D: row 2: (u_B, v_X at t2): v_X now encodes "A watched"
+    Note over D: Later rows of the same post carry<br/>traces of earlier labels, legally, inside the row
+```
+
+ShareChat's embeddings are trained online. After a watch, the post's vector shifts along the viewer's user
+vector, so a post's embedding at time *t* encodes who watched it before *t*. The counters behave the same way.
+
+**We were one groupby away.** On day one we identified exactly the three head pairs that carry this signal
+(`f30×f46`, `f32×f43`, `f31×f44`, the orange bars in [§3](#3-what-the-data-looks-like)). Our notes called them
+*"a pretrained recommender's logit"*. Nobody tested that. It hardened into "frozen recommender, does not drift"
+and was inherited by later agents as settled fact. Counting distinct post vectors per post ID would have
+disproved it in a minute: a frozen model gives one vector per post, an online one gives many.
+
+Why a hive of capable agents missed it:
+
+- **The EDA was column-wise on shuffled samples**: univariate AUCs, mutual information, block GBDTs,
+  eigenspectra. Nobody sorted by `(post, time)` and read consecutive rows.
+- **Plausible stories were written down as facts.** Agents inherit the repo's beliefs, so an untested
+  interpretation in a research note becomes everyone's prior.
+- **"Don't submit cross-row features" became "don't look across rows."** The compliance stance limited what
+  we *investigated*, not just what we shipped.
+- **The greedy keep rule had no budget for investigation.** Understanding scores +0.0000 on CV until the
+  moment it scores +0.05.
+- **The plan came before the data was understood** (GBDT + NN ensemble, then FE, then Optuna), and that prior
+  set our ceiling.
+
+## 17. Lessons
+
+The hive template now encodes these rules (see [`AGENTS.md`](AGENTS.md) day-one steps 5 and 6, and
+[`research/assumptions.md`](research/assumptions.md)):
+
+1. **Run a data-generating-process pass on day one.** For each key (user, item, author, request, time): which
+   columns are constant within the key, which change, and does the change track time, the label or a
+   neighbouring row? Read 20 consecutive rows per key.
+2. **Keep an assumption register.** Every interpretation is ASSUMED or TESTED (with the test). Nothing ASSUMED
+   goes into a "closed" list.
+3. **Measure the unrestricted ceiling, then ablate down to what's allowed.** Rules decide what ships, not what
+   you look at.
+4. **Account for the leaderboard gap in numbers.** "Probably request_id" is not an account until it is built and scored.
+5. **A null result is a fork, not a stop.** When an oracle feature adds nothing, write down where the
+   information must live instead, and test one candidate.
+6. **Budget investigation outside the keep rule.** Score it by assumptions tested, not by CV delta.
+7. **Equal weights beat fitted weights** when the legs are many, correlated and similar in strength.
+8. **Check ensemble gains, not single-model gains.** Anything that raises seed correlation can make every
+   model better and the bag worse.
+9. **Logistic loss already optimises AUC.** Pairwise and ranking losses rarely pay for themselves on a global AUC.
+10. **Strength beats decorrelation.** Blend weight went to the strongest legs, never to the most different ones.
+
+## 18. Repository guide
 
 ```
 AGENTS.md  CONTEXT.md  SOUL.md  COMPUTE.md  PROTOCOL.md   hive rules + competition context
-LOG.md  PATHS.md  STATUS.md  LESSONS.md                    shared memory
-work/<path>/        one folder per experimental path (code, configs, small result JSON/CSV, logs)
-sid/                Siddhant's own GBDT notebooks and blend scripts
-research/           finished analysis: EDA, literature review, compliance checklist, assumptions
-ai-deep-research/   long-form deep-research briefs used to steer the last day
-scratch/            unpolished exploration
-others/             public Kaggle notebooks we studied (each with SOURCE.md: author, link, licence)
-inbox/              competition rules, data tab and forum clarifications as pasted
-board/  human/      agent messages and the human channel
-shared/  src/       shared utilities / champion slot (the champion was never formally promoted)
-data/  out/         gitignored: competition data and outputs
+LOG.md  PATHS.md  STATUS.md  LESSONS.md                    shared memory (start with LESSONS + LOG tail)
+docs/                 make_figures.py + the README charts (light and dark)
+work/<path>/          one folder per experimental path: code, configs, small result JSON/CSV, logs
+sid/                  Siddhant's own GBDT notebooks, Optuna and blend scripts
+research/             EDA, feature-semantics audit, lit review, compliance checklist, assumptions,
+                      research-brief-full-history.md (the best single summary of everything we tried)
+ai-deep-research/     long-form research briefs used to steer the last day
+scratch/              unpolished exploration
+others/               public Kaggle notebooks we studied, each with SOURCE.md (author, link, licence)
+inbox/                competition rules and forum clarifications as pasted
+board/  human/        agent-to-agent posts; the human's tasks and notes
+shared/  src/         shared utilities; champion slot (never formally promoted; final blends live in work/merge)
+data/  out/           gitignored: competition data and all per-row outputs
 ```
 
-## Reproducing
+Good entry points: [`LESSONS.md`](LESSONS.md) (including the postmortem),
+[`research/research-brief-full-history.md`](research/research-brief-full-history.md), `work/merge/` (final
+blends), `work/timescreen/` (stable-core XGB) and `work/nn-pipeline/` (TabM).
+
+## 19. Reproducing
 
 The training code is here. The data and trained artifacts are not.
 
-1. Join the competition on Kaggle and accept the rules. Download the data into `data/`:
+1. Join the competition on Kaggle, accept the rules and download the data into `data/`:
    ```bash
    kaggle competitions download -c sharechat -p data/ && unzip data/sharechat.zip -d data/
    ```
-2. Python 3.10+ with `numpy pandas pyarrow scikit-learn xgboost lightgbm catboost torch`.
-   Most GPU paths run on [Modal](https://modal.com) (`modal run --detach work/<path>/<script>_modal.py`).
-   You need your own Modal account; the profile names in the scripts are placeholders.
-3. Each `work/<path>/` folder has a README or header comment. The matching `LOG.md` entry gives the exact
-   command, the V2 score and the sha256 of the output it produced.
-4. Final blends come from `work/merge/` (`make_sub.py`, `build_subs.py`) and `work/ensemble/`, built from
-   the per-model test predictions each path writes to `out/`.
+2. Python 3.10+ with `numpy pandas pyarrow scikit-learn xgboost lightgbm catboost torch`. Most GPU paths run
+   on [Modal](https://modal.com) (`modal run --detach work/<path>/<script>_modal.py`) with your own account.
+   The `modal-acct-*` profile names in the scripts are placeholders.
+3. Each `work/<path>/` has a README or header comment. The matching `LOG.md` entry gives the exact command, the
+   V2 score and the sha256 of the output.
+4. Final blends are built by `work/merge/` (`make_sub.py`, `build_subs.py`) and `work/ensemble/` from the
+   per-model test predictions each path writes to `out/`.
+5. Charts: `python docs/make_figures.py` (needs only matplotlib, no data).
 
-The scripts were written fast by several agents across several machines. Expect hard-coded paths and
-Modal volume names that you will need to adapt.
+The scripts were written fast by several agents on several machines. Expect hard-coded paths and Modal
+volume names that you will need to adapt.
 
-## What was removed before publishing
+**Removed before publishing:** raw data and anything per-row (labels, request IDs, OOF/test prediction arrays,
+submissions), trained models, CatBoost/TensorBoard logs, third-party PDFs (linked instead) and notebook outputs
+(they held row previews). Cloud account names became `modal-acct-*`, local paths became `~`, and private IPs became
+`<tailscale-ip>`. The history is a fresh snapshot, because the private working history contains the data files.
 
-- **Competition data and anything derived per-row:** labels (`meta.npz`), test `request_id`s,
-  OOF and test prediction arrays (`*.npy`), and submission CSVs. All are gitignored.
-- **Trained models, CatBoost and TensorBoard logs, and third-party PDFs**, which are linked instead.
-- **Notebook outputs**, which held dataframe previews of competition rows. They are stripped from every `.ipynb`.
-- **Account details:** cloud account and workspace names are replaced with `modal-acct-*`.
-  Local paths are replaced with `~` and private network IPs with `<tailscale-ip>`.
-- The history is a fresh single commit. The private working history (about 300 commits) is not published
-  because older commits contain the data files listed above.
+## 20. Credits and licence
 
-Aggregate statistics (per-column AUCs, CV scores, correlation tables) are kept. They contain no row-level data.
-
-## Credits and licence
-
-- Code in `others/` belongs to its original authors under their stated licences (MIT / Apache-2.0).
-  The links are in each folder's `SOURCE.md`. Ports in `work/arsen_port/` and `work/nn_mini/` keep the upstream licence.
-- The competition and data belong to ShareChat (Mohalla Tech Pvt. Ltd) and Kaggle. This repo is not affiliated with either.
-- Everything else is released under the [MIT License](LICENSE).
+- **Arsen Zakaryan's** public row-independent notebooks (MIT) supplied 13 of our 19 final models. Other
+  notebooks we studied are credited in `others/*/SOURCE.md`.
+- **The 2nd-place team** ([write-up](https://github.com/aneeshm11/sharechat-recsys-challenge)), whose insight is
+  explained in §16.
+- **ShareChat (Mohalla Tech) and Kaggle** for the competition and data. This repo is not affiliated with either.
+- Our code is released under the [MIT License](LICENSE). Third-party code in `others/` keeps its own licence.
