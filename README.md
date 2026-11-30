@@ -78,13 +78,13 @@ funnel of increasingly expensive models:
 
 ```mermaid
 flowchart LR
-    A["Catalogue<br/>millions of posts"] --> B["Candidate retrieval<br/>two-tower model, ANN search<br/>→ thousands"]
-    B --> C["Ranking<br/>predict P(watch), P(like) …<br/>→ hundreds"]
-    C --> D["Re-ranking<br/>diversity, freshness, business rules<br/>→ a slate of ~10"]
-    D --> E["User's feed"]
-    E -- "watch / skip / like" --> F["Logged feedback"]
-    F -- "online model updates<br/>(minutes)" --> B
-    F -- "training data" --> C
+    A["Catalogue<br/>millions of posts"] --> B["Candidate retrieval<br/>two-tower model + ANN search<br/>down to thousands"]
+    B --> C["Ranking: this competition<br/>predict P(watch), P(like)<br/>down to hundreds"]
+    C --> D["Re-ranking<br/>diversity, freshness, rules<br/>down to a slate of ~10"]
+    D --> E["User feed"]
+    E -->|"watch / skip / like"| F["Logged feedback"]
+    F -->|"online updates, within minutes"| B
+    F -->|"training data"| C
 ```
 
 **This competition is the ranking stage.** Each row is one impression: one post shown to one user at one
@@ -163,17 +163,17 @@ The protocol is plain Markdown, so any agent that reads [`AGENTS.md`](AGENTS.md)
 
 ```mermaid
 flowchart TD
-    R["Read: AGENTS → CONTEXT → STATUS → PATHS<br/>→ LOG tail → board → human notes"] --> C["Claim a path<br/>(PATHS.md + board post)"]
-    C --> X["Run ONE change<br/>in work/&lt;path&gt;/"]
-    X --> V{"Beats the champion<br/>by ≥ +0.0003 on CV?"}
-    V -- yes --> K["Keep: new champion"]
-    V -- no --> D["Log it as dead,<br/>with the number"]
-    K --> L["Append to LOG.md<br/>(score + sha256)"]
+    R["Read AGENTS, CONTEXT, STATUS, PATHS,<br/>LOG tail, board, human notes"] --> C["Claim a path<br/>PATHS.md + board post"]
+    C --> X["Run ONE change<br/>in its work/ folder"]
+    X --> V{"Beats the champion<br/>by at least +0.0003?"}
+    V -->|yes| K["Keep: new champion"]
+    V -->|no| D["Log it as dead,<br/>with the number"]
+    K --> L["Append to LOG.md<br/>score + sha256"]
     D --> L
     L --> B["Board post"]
-    B --> P{"LOG count hit<br/>the dreaming-pass mark?"}
-    P -- yes --> DR["Dreaming pass:<br/>re-read the whole LOG,<br/>re-rank & starve paths"]
-    P -- no --> R
+    B --> P{"Dreaming pass due?"}
+    P -->|yes| DR["Dreaming pass:<br/>re-read the whole LOG,<br/>re-rank and starve paths"]
+    P -->|no| R
     DR --> R
 ```
 
