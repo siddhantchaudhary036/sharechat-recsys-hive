@@ -244,7 +244,8 @@ highest-value move; make it easy for him to see one forming.
    whether a change correlates with time, the label, or a neighbouring
    row. Write down for each column family whether the system behind it
    is frozen or live. Every interpretation goes into
-   research/assumptions.md. (ShareChat was lost here: LESSONS.md
+   research/assumptions.md. (ShareChat: we never did this, so we could
+   not explain a leaderboard built on a future-row leak. LESSONS.md
    postmortem 2026-11-30.)
 6. Measure the ceiling before any path starts: the best score with every
    feature, banned ones included, then ablate down to the compliant set.

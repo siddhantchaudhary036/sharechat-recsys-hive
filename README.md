@@ -17,12 +17,13 @@ Claude did most of the work (96, 17 and 4 board posts); Copilot posted once.
 **What happened, in one paragraph.** In three days we went from a broken LightGBM (public 0.796) to a 19-model
 ensemble (public **0.83529**, about 50th). By then we had squeezed the compliant, row-independent feature set
 about as far as modelling could take it: 16 very different learners all landed within 0.005 AUC of each other.
-The teams far above us were not modelling better. They had found information we never looked for. The
-2nd-place team noticed that ShareChat's embeddings are **updated online**: after a user watches a post, the
-post's vector moves toward that user. Later rows of the same post therefore carry traces of earlier labels.
-On day one we had found the exact three embedding pairs that carry this trace, labelled them "a frozen
-recommender", and never tested that story. The [postmortem](#16-postmortem-what-2nd-place-saw-that-we-didnt)
-covers this in detail.
+The teams far above us were not modelling better: 2nd place's row-only track scored 0.83441, below ours.
+Their 0.894 came from noticing that ShareChat's embeddings are **updated online**: after a user watches a post,
+the post's vector moves toward that user, so *later* rows of the same post reveal earlier labels. That is a
+leak through future rows. It cannot run at serving time and likely breaks the row-independence rule, so we
+would not have shipped it. But we should have known it existed. On day one we had found the exact three
+embedding pairs that carry this trace, labelled them "a frozen recommender", and never tested that story.
+The [postmortem](#16-postmortem-what-2nd-place-saw-that-we-didnt) covers what that cost us.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/img/landscape-dark.png">
@@ -34,9 +35,21 @@ covers this in detail.
 | **Best public LB** | **0.83529**: equal-weight probability mean of 19 full-refit models |
 | **Final placement** | about 50th |
 | **Best validation (V2)** | 0.84193 for a 23-model blend; best single model 0.84121 (stable-core XGBoost) |
-| **Gap to 2nd place** | 0.059 public. Their *row-only* track scored 0.83441, below ours, so the gap was a data insight, not modelling |
+| **Gap to 2nd place** | 0.059 public, all from reading later rows of the same post. Their *row-only* track scored 0.83441, below ours |
 | **Hive active** | 23–25 Nov 2026 (the competition ran 11–25 Nov) |
 | **Record** | 225 `LOG.md` entries · 118 board posts · 35 experiment paths · 13 submissions |
+
+### What this project demonstrates
+
+| Skill | Evidence |
+|---|---|
+| **Leakage-aware validation** | Caught a leaky target encoding (holdout 0.873, public 0.796) and rebuilt CV as walk-forward folds that match the test horizon. Three independent pipelines show the same ~0.0065 validation-to-public offset, so our CV kept ranking candidates correctly ([§6](#6-validation-four-schemes-and-one-expensive-lesson), [§11](#11-error-analysis)) |
+| **Reverse-engineering masked data** | With every column anonymised, found that the 7 user and 7 post embedding heads pair *off*-diagonally (+0.0061 AUC, our biggest feature gain). Also caught a float32 cache silently destroying epoch timestamps ([§3](#3-what-the-data-looks-like), [§7](#7-feature-engineering)) |
+| **Experimental rigour** | 225 logged experiments, each with its validation scheme, seeds and output sha256. Every change judged as a paired multi-seed delta against a measured noise floor ([§9](#9-hill-climbing)) |
+| **Ensembling, in theory and in practice** | Showed fitted blend weights losing to an equal mean on 19 correlated models (the forecast-combination puzzle), and a training schedule that improved every seed but hurt the seed bag ([§9](#9-hill-climbing), [§10](#10-ensembling)) |
+| **Error analysis** | Segment AUCs and horizon decay. Traced an apparent "neighbour feature" win to a column-sampling artefact, then fixed it with one line of `feature_weights` ([§7](#7-feature-engineering), [§11](#11-error-analysis)) |
+| **Serving-time thinking** | Every feature had to exist when the request arrived; neighbour features use only data older than t − 4 h. Identified the 2nd-place signal as a feedback-loop leak that a live system cannot use ([§16](#16-postmortem-what-2nd-place-saw-that-we-didnt), [§17](#17-from-competition-to-production)) |
+| **Honest postmortems** | Wrote down where we failed and why a team of capable agents missed it, then turned it into process rules ([§16](#16-postmortem-what-2nd-place-saw-that-we-didnt), [§18](#18-lessons)) |
 
 > **About the data.** The ShareChat dataset is hosted on Kaggle, and everything here is our analysis of it.
 > Charts and tables show only aggregates: AUCs, rates, correlations. The competition rules (§4) forbid
@@ -46,6 +59,8 @@ covers this in detail.
 ---
 
 ## Contents
+
+Short on time? Read §1, §16 and §17.
 
 1. [Recommender systems in five minutes](#1-recommender-systems-in-five-minutes)
 2. [The competition](#2-the-competition)
@@ -63,10 +78,11 @@ covers this in detail.
 14. [Problems we caused ourselves](#14-problems-we-caused-ourselves)
 15. [What worked, ranked](#15-what-worked-ranked)
 16. [Postmortem: what 2nd place saw that we didn't](#16-postmortem-what-2nd-place-saw-that-we-didnt)
-17. [Lessons](#17-lessons)
-18. [Repository guide](#18-repository-guide)
-19. [Reproducing](#19-reproducing)
-20. [Credits and licence](#20-credits-and-licence)
+17. [From competition to production](#17-from-competition-to-production)
+18. [Lessons](#18-lessons)
+19. [Repository guide](#19-repository-guide)
+20. [Reproducing](#20-reproducing)
+21. [Credits and licence](#21-credits-and-licence)
 
 ---
 
@@ -110,9 +126,10 @@ Models built on content and behaviour features generalise. Popularity counters a
 night and from one day to the next.
 
 **4. Online learning leaves fingerprints.** Production recommenders update embeddings continuously as feedback
-arrives (the bottom loop in the diagram). If a dataset snapshots those embeddings *at impression time*, the
-vectors themselves encode recent history. A post that was just watched by user A has moved toward A's vector.
-That is legal row-level information, it is very predictive, and it is what we missed
+arrives (the bottom loop in the diagram). If a dataset snapshots those embeddings *at impression time*, a post
+that was just watched by user A has moved toward A's vector in its *next* rows. The row's own snapshot holds
+only the past, which turned out to add almost nothing. The predictive part sits in later rows, so it is a leak,
+not a feature a live system could use. We never looked, so we could not tell which it was
 ([§16](#16-postmortem-what-2nd-place-saw-that-we-didnt)).
 
 ## 2. The competition
@@ -362,10 +379,12 @@ returning ones.
 
 We tested three explanations. Covariate shift: adversarial validation tells test from train no better than it
 tells one train day from the next. User novelty: validation already matches test. Horizon decay: models do lose
-AUC the further ahead they predict, and test sits 0 to 78 h ahead. That accounts for about 0.001. The rest was
-still unexplained at the deadline. In hindsight
-([§16](#16-postmortem-what-2nd-place-saw-that-we-didnt)), part of it may be the online-learning trace, whose
-strength depends on how much feedback has accumulated. We did not test this.
+AUC the further ahead they predict, and test sits 0 to 78 h ahead. That accounts for about 0.001.
+
+The rest looks like a property of the test period, not of our pipeline. Arsen's public pipeline drops by the
+same amount (holdout 0.8405 → public 0.8340), and so does 2nd place's row-only track (holdout 0.8411 → public
+0.83441). Three independent pipelines show one offset, which is also why our CV kept ranking candidates in the
+right order even though its absolute level was high.
 
 ## 12. Dead ends
 
@@ -403,9 +422,10 @@ went into a submitted model.**
 83.6% of requests contain no watch at all. Within a request, the timestamp and user are constant, and so are
 about 275 other columns. Adding the true request size to a row model lifts AUC from 0.830 to 0.885, which
 matches the leaderboard pack exactly. Two teams publicly disclosed pairs of scores (0.886 vs 0.835, 0.883 vs
-0.828). We concluded, correctly, that the 0.867+ pack was mostly request context. Our mistake was to also
-conclude that *nothing else* separated us from the top. We never accounted for the remaining
-~0.03 between "row model plus request size" (0.888) and the top of the board (0.923).
+0.828). We concluded, correctly, that the 0.867+ pack was mostly request context. Our mistake was to stop
+there. We never accounted for the remaining ~0.03 between "row model plus request size" (0.888) and the top of
+the board (0.923). 2nd place's write-up fills that gap in: reading other rows of the same post and user reaches
+0.894 with no request ID at all, and their own top files, which added request size, reached 0.923.
 
 ## 14. Problems we caused ourselves
 
@@ -436,7 +456,8 @@ to less than either of those two.
 
 The 2nd-place team scored **0.894 public without `request_id`** (write-up:
 [*The post embeddings remember who watched*](https://github.com/aneeshm11/sharechat-recsys-challenge)).
-Their strict row-only track scored 0.83441, *below* ours. Their whole edge came from one observation:
+Their strict row-only track scored 0.83441, *below* ours. Their whole edge came from one observation,
+read from rows *after* the one being scored:
 
 ```mermaid
 sequenceDiagram
@@ -448,13 +469,23 @@ sequenceDiagram
     U->>S: A watches X
     S->>P: online update: v_X moves toward u_A
     D->>D: row 2: (u_B, v_X at t2): v_X now encodes "A watched"
-    Note over D: Later rows of the same post carry<br/>traces of earlier labels, legally, inside the row
+    Note over D: Row 1's label is read from a LATER row:<br/>(v_X at t2 minus v_X at t1) dot u_A
 ```
 
 ShareChat's embeddings are trained online. After a watch, the post's vector shifts along the viewer's user
-vector, so a post's embedding at time *t* encodes who watched it before *t*. The counters behave the same way.
+vector. Subtract this row's post vector from a later row's and project it on this row's user vector: a watch
+leaves a mark, a skip barely does. The counters and the user's next session behave the same way.
 
-**We were one groupby away.** On day one we identified exactly the three head pairs that carry this signal
+**This is a leak, not a better model.** It reads the platform's reaction to the label, which exists only after
+the user has decided. ShareChat cannot use it to recommend anything, and it likely breaks the rule to predict
+each row from that row alone. The past-only version (how the post moved *before* this row) gave 2nd place
+about +0.0001. So the honest ceiling was about 0.84, and we had reached it.
+
+**What we lost was understanding, not score.** We could not explain the leaderboard, so we spent concern notes
+and hours on a gap no compliant model could close. And the choice (use it, report it to the hosts, or ignore
+it) never reached Siddhant with numbers.
+
+**We were one groupby away from knowing.** On day one we identified exactly the three head pairs that carry this signal
 (`f30×f46`, `f32×f43`, `f31×f44`, the orange bars in [§3](#3-what-the-data-looks-like)). Our notes called them
 *"a pretrained recommender's logit"*. Nobody tested that. It hardened into "frozen recommender, does not drift"
 and was inherited by later agents as settled fact. Counting distinct post vectors per post ID would have
@@ -470,10 +501,26 @@ Why a hive of capable agents missed it:
   we *investigated*, not just what we shipped.
 - **The greedy keep rule had no budget for investigation.** Understanding scores +0.0000 on CV until the
   moment it scores +0.05.
-- **The plan came before the data was understood** (GBDT + NN ensemble, then FE, then Optuna), and that prior
-  set our ceiling.
+- **The plan came before the data was understood** (GBDT + NN ensemble, then FE, then Optuna), and nothing
+  pushed the hive to question it.
 
-## 17. Lessons
+## 17. From competition to production
+
+A Kaggle leaderboard rewards one number. A production recommender has to earn it under latency, freshness and
+feedback-loop constraints. Each finding above maps onto a real design decision:
+
+| What we saw here | What it means for a live recommender |
+|---|---|
+| **2nd place's 0.894 read the platform's reaction to the label** (§16) | **Point-in-time correctness is the whole game.** A feature may only use what existed when the request arrived. In production this bug looks like a feature-store join that isn't "as of" the impression timestamp, and it surfaces as an offline/online gap. Our neighbour features used a 4 h lag to mimic real feature-store freshness. |
+| **Embeddings move after every watch** | **Feedback loops shape the features.** Today's inputs are functions of yesterday's recommendations and labels. Snapshot features at impression time, log the model version that produced them, and audit with entity-timeline EDA (distinct vectors per post over time), not only column statistics. |
+| **Watch rate is 15.3% for 1-item requests and 0.18% for 20-item requests** | **Slate context is real signal, but it belongs to the right stage.** It reflects "about one watch per session" plus position effects. A feed knows the slate at serving time, so a listwise re-ranker or a position-aware model can use it legitimately. A pointwise ranker should not learn it as a shortcut. |
+| **83.6% of requests contain no watch, and the metric was one global AUC** | **The metric shapes the model.** Global AUC partly rewards separating sessions that end in a watch from sessions that don't. A feed cares about order *within* a slate, so production should track per-request AUC (GAUC) or NDCG alongside global AUC before trusting an offline gain. |
+| **94% of validation users were new; ID memorisation lost every time** | **Cold start is the default case.** User representations should come from context and recent behaviour sequences, not from user-ID lookups. Item- and author-level signals transfer (89% and 95% recur), so invest there. |
+| **AUC drops from 0 at 0–12 h to −0.0022 at 48–60 h** | **Freshness has a measurable price.** That curve is the business case for a retraining cadence: daily at minimum, with streaming updates for the embedding towers. |
+| **We averaged probabilities, never ranks** | **Calibration matters downstream.** AUC ignores calibration, but feeds combine P(watch), P(like) and P(share) into one score. Probability averaging keeps outputs calibrated and mergeable; rank averaging would not. |
+| **The 23-model blend scored V2 0.84193; the best single model 0.84121** | **Ensembles rarely ship.** +0.0007 AUC for serving 23 models instead of one is a bad trade at feed latency. Ship the stable-core XGBoost, or distil the blend into one model. |
+
+## 18. Lessons
 
 The hive template now encodes these rules (see [`AGENTS.md`](AGENTS.md) day-one steps 5 and 6, and
 [`research/assumptions.md`](research/assumptions.md)):
@@ -484,7 +531,8 @@ The hive template now encodes these rules (see [`AGENTS.md`](AGENTS.md) day-one 
 2. **Keep an assumption register.** Every interpretation is ASSUMED or TESTED (with the test). Nothing ASSUMED
    goes into a "closed" list.
 3. **Measure the unrestricted ceiling, then ablate down to what's allowed.** Rules decide what ships, not what
-   you look at.
+   you look at. A signal read from later rows is a leak: know it, report it, use it to explain the
+   leaderboard, and let the human decide what to do with it.
 4. **Account for the leaderboard gap in numbers.** "Probably request_id" is not an account until it is built and scored.
 5. **A null result is a fork, not a stop.** When an oracle feature adds nothing, write down where the
    information must live instead, and test one candidate.
@@ -495,7 +543,7 @@ The hive template now encodes these rules (see [`AGENTS.md`](AGENTS.md) day-one 
 9. **Logistic loss already optimises AUC.** Pairwise and ranking losses rarely pay for themselves on a global AUC.
 10. **Strength beats decorrelation.** Blend weight went to the strongest legs, never to the most different ones.
 
-## 18. Repository guide
+## 19. Repository guide
 
 ```
 AGENTS.md  CONTEXT.md  SOUL.md  COMPUTE.md  PROTOCOL.md   hive rules + competition context
@@ -518,7 +566,7 @@ Good entry points: [`LESSONS.md`](LESSONS.md) (including the postmortem),
 [`research/research-brief-full-history.md`](research/research-brief-full-history.md), `work/merge/` (final
 blends), `work/timescreen/` (stable-core XGB) and `work/nn-pipeline/` (TabM).
 
-## 19. Reproducing
+## 20. Reproducing
 
 The training code is here. The data and trained artifacts are not.
 
@@ -543,7 +591,7 @@ submissions), trained models, CatBoost/TensorBoard logs, third-party PDFs (linke
 (they held row previews). Cloud account names became `modal-acct-*`, local paths became `~`, and private IPs became
 `<tailscale-ip>`. The history is a fresh snapshot, because the private working history contains the data files.
 
-## 20. Credits and licence
+## 21. Credits and licence
 
 - **Arsen Zakaryan's** public row-independent notebooks (MIT) supplied 13 of our 19 final models. Other
   notebooks we studied are credited in `others/*/SOURCE.md`.

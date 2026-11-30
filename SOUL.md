@@ -48,14 +48,16 @@ high-cardinality user/post IDs and honest validation, not exotic models.
 - **Burning the clock on setup.** Repo/data plumbing eating the modelling
   hours. Warning sign: no submission by end of day one.
 - **Never asking how the data was produced** (added after the fact,
-  2026-11-30; this is how we actually lost). We read columns, not entity
-  timelines, called the embeddings a "frozen recommender" without testing
-  it, and let the cross-row ban stop us from even looking across rows.
-  The platform learned online, and later rows of a post encoded earlier
-  labels: 2nd place scored 0.894 without request_id against our 0.835.
-  Warning signs: an interpretation written as fact with no test behind it;
-  a leaderboard gap explained by "probably X" without measuring X; a null
-  oracle read as "saturated".
+  2026-11-30). We read columns, not entity timelines, called the
+  embeddings a "frozen recommender" without testing it, and let the
+  cross-row ban stop us from even looking across rows. The platform
+  learned online, so later rows of a post revealed earlier labels: a
+  future-row leak worth 0.894 public to 2nd place, whose row-only track
+  (0.83441) scored below ours (0.83529). It cost us understanding, not
+  score: we could not read the leaderboard, and the human never got the
+  use/report/ignore choice. Warning signs: an interpretation written as
+  fact with no test behind it; a leaderboard gap explained by "probably X"
+  without measuring X; a null oracle read as "saturated".
 - **Diversity collapse.** Every agent tuning the same GBDT. Keep at least one
   structurally different path alive (e.g. CatBoost native categoricals vs
   LightGBM encoded features) and ensemble only decorrelated models.

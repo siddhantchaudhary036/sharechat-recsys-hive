@@ -3829,3 +3829,11 @@ base4 (xgb cb nn tf) = 0.841536, full legs.json pool = 0.842015 (tabr2 weight 0 
   we look at"; the dreaming pass re-reads ASSUMED lines; the human section gains a concern for priors with no kill
   criterion.
 - Not verified on data: train.parquet is not on this machine, so the item-level embedding check was not run here.
+
+## 2026-11-30 - Claude Code - Postmortem reframed: missed understanding, not score (no experiment, $0)
+- Trigger: Siddhant pointed out that track_b reads future rows, so it is useless to ShareChat in production.
+- Numbers: our best public 0.83529 (STATUS.md) vs 2nd place's compliant row-only track_a 0.83441. Their 0.89382 comes
+  from later rows of the same post (a future-row leak); their past-only signals added ~+0.0001.
+- Edited: LESSONS.md postmortem (what the miss cost; leak rule), README.md (summary, §4 lesson, §16, §17; fixed the claim
+  that the trace was "legal, inside the row"), SOUL.md failure mode, AGENTS.md day-one step 5 note,
+  research/assumptions.md (leak note; row-only ceiling ~0.84 TESTED by 2nd place).

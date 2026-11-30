@@ -497,8 +497,8 @@ def fig_signals(theme):
     ax.set_xlim(0.5, 0.80)
     ax.set_xlabel("univariate AUC")
     hgrid(ax, t, "x")
-    ax.text(-0.52, -0.2, "Orange pairs: the post vectors drift toward each viewer after a watch, "
-                         "the online-learning trace we missed (see Postmortem).", transform=ax.transAxes,
+    ax.text(-0.52, -0.2, "Orange pairs carry the online-learning trace that 2nd place decoded from later rows "
+                         "of the same post (see Postmortem).", transform=ax.transAxes,
             fontsize=9, color=t["ink2"])
     save(fig, "signals", theme)
 
@@ -542,7 +542,7 @@ def fig_request(theme):
 # --------------------------------------------------------------------------------------
 LAND = [
     ("Top of the public LB (request context)", 0.923, "neg"),
-    ("2nd place, no request_id (online-learning trace)", 0.89382, "s2"),
+    ("2nd place, no request_id (reads later rows)", 0.89382, "s2"),
     ("Best visible compliant score (24 Nov)", 0.83609, "neutral"),
     ("Arsen's public notebook", 0.83537, "neutral"),
     ("Us: equal mean of 19 models", 0.83529, "s1"),
@@ -554,8 +554,8 @@ def fig_landscape(theme):
     t = THEMES[theme]; setup(t)
     fig, ax = plt.subplots(figsize=(10, 3.9))
     fig.subplots_adjust(left=0.38, right=0.95, top=0.78, bottom=0.16)
-    title(fig, t, "Where we landed: the gap was information, not modelling",
-          "Public leaderboard AUC. Our row-only model beat 2nd place's own row-only track; their edge came from a data insight.")
+    title(fig, t, "Where we landed: the gap above us came from other rows, not better models",
+          "Public leaderboard AUC. Our row-only blend beat 2nd place's row-only track; everything above reads other rows.")
     y = list(range(len(LAND)))[::-1]
     ax.axvspan(0.867, 0.923, color=t["grid"], alpha=0.6, zorder=0)
     ax.text(0.895, len(LAND) - 0.45, "top 45 teams: 0.867–0.923", ha="center", fontsize=8.5, color=t["ink2"])

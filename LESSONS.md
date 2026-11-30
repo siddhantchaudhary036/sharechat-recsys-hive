@@ -481,14 +481,29 @@ Rule: treat any deploy error as "old code is live" and fix it before launching; 
     they stopped mattering (A + fw54 decays -0.00008 at 36 h vs A -0.00030).
   - Training rows that see banks as stale as serving (rule B, lags 4-72 h) gave the only flat curve (CB -0.00003).
 
-## Postmortem: we never asked how the data was produced (2026-11-30)
+## Postmortem: we never asked how the data was produced (2026-11-30, reframed same day)
 
-Final: ~50th, public ~0.835 (row-only). 2nd place without request_id: public 0.894 (hold-out 0.900).
-Their signal: the platform learns online. After a watch, a post's embedding moves along the
-viewer's user vector, so later rows of the same post encode earlier labels. Counters do the same.
-Their write-up: "The post embeddings remember who watched" (github.com/aneeshm11/sharechat-recsys-challenge).
+We missed understanding, not score.
+- Final: ~50th, public 0.83529 (row-only, compliant).
+- 2nd place: track_a (row-only, compliant) public 0.83441, below ours. track_b (cross-row, no request_id)
+  public 0.89382.
+- track_b's signal: the platform learns online. After a watch, a post's embedding moves along the viewer's
+  user vector. track_b subtracts this row's post vector from LATER rows' vectors of the same post and projects
+  the difference on this row's user vector. Counters and the same user's next session do the same.
+- That is label leakage through future rows. It cannot run at serving time, so it is worth 0 to ShareChat as a
+  recommender, and it likely breaks "predict each row independently using only the features in that row".
+- Past-only versions of the signal did not help 2nd place either: post watch rate over the previous 6 h +0.0001,
+  same-hour oracle +0.0001. So the honest ceiling was ~0.84, and our row-only work had reached it.
+Write-up: "The post embeddings remember who watched" (github.com/aneeshm11/sharechat-recsys-challenge).
 
-What we had and did not use:
+What the miss cost:
+- We could not read the leaderboard. We spent concern notes and hours on a gap no compliant model could close,
+  without knowing that ~0.835 was already near the honest ceiling.
+- Siddhant never got the choice: use it, report it to the hosts, or ignore it, with numbers.
+- In another competition the same understanding (frozen vs live columns) can find legitimate signal. Here it
+  found a leak, but you cannot know which until you look.
+
+What we saw and did not test:
 - Day 1 we found the three informative head pairs (user f30/f31/f32 x post f46/f44/f43). These are
   exactly the three pairs that carry the 2nd-place trace (research-brief-full-history.md:249).
 - We wrote "Team interpretation: a pretrained recommender's logit". Untested, it became "frozen
@@ -497,7 +512,8 @@ What we had and did not use:
 - Watcher prototypes and item watch rates added 0 on top of c5. We read that as "block saturated".
   2nd place ran the same oracle and read it as "the information is not in the row; read other rows".
 - We put the 0.87+ leaderboard group down to request_id without measuring it. Row model + request
-  size is ~0.888; 0.92 at the top left ~0.03 unexplained.
+  size is ~0.888; 0.92 at the top left ~0.03 unexplained. Our conclusion (row-only tops out near 0.84,
+  the rest is cross-row) was right; our account of which cross-row signal was wrong.
 - The counters were identified, then the feature surface was marked "CLOSED, do not reopen" (LOG 1491).
   Nobody looked at how one post's counters change between its own rows.
 
@@ -508,9 +524,13 @@ Why agents missed it:
 - "Do not submit cross-row features" became "do not look across rows".
 - The +0.0003 V2 keep rule scores hours by AUC delta; investigation has no delta until it has a big one.
 - The plan (GBDT+NN ensemble, FE, Optuna) was fixed before the data was understood, and human notes
-  outrank everything, so the prior became the ceiling.
+  outrank everything, so nothing pushed the hive to question it.
 
 Rules:
+- Know the data, then decide. Understanding a leak is required; using it is a separate, human decision.
+- A signal that reads rows after the one being scored (future embeddings, counters, sessions) is a leak.
+  Measure it, report it, and use it to explain the leaderboard; do not mistake it for a ceiling we failed
+  to reach.
 - Run a data-generating-process pass on day one (AGENTS.md, day one step 5): for each key (user, item,
   author, request, timestamp), which columns are constant within the key, which change, and does the
   change correlate with time, the label, or a neighbouring row? Read 20 consecutive rows per key.
@@ -522,4 +542,5 @@ Rules:
 - A null oracle is a fork, not a stop: write where the information must live instead, and test one candidate.
 - Budget for investigation outside the keep rule; it is scored by assumptions tested, not by V2 delta.
 - When a rule ambiguity hides a large signal, take the numbers to the human as a strategy choice
-  (e.g. one compliant + one aggressive final pick). Do not resolve it silently to the strictest reading.
+  (e.g. one compliant + one aggressive final pick, or a report to the hosts). Do not resolve it
+  silently to the strictest reading, and do not resolve it silently the other way either.
