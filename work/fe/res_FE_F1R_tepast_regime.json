@@ -1,0 +1,68 @@
+{
+  "tag": "FE_F1R_tepast_regime",
+  "groups": [
+    "base_numeric",
+    "ids_categorical",
+    "emb_geometry",
+    "emb_raw",
+    "te_past",
+    "author_regime"
+  ],
+  "params": {
+    "objective": "binary",
+    "metric": "auc",
+    "learning_rate": 0.05,
+    "num_leaves": 63,
+    "min_data_in_leaf": 100,
+    "feature_fraction": 0.8,
+    "bagging_fraction": 0.8,
+    "bagging_freq": 1,
+    "lambda_l2": 1.0,
+    "num_threads": 16,
+    "seed": 42,
+    "verbose": -1
+  },
+  "n_folds": 5,
+  "folds": [
+    {
+      "fold": 0,
+      "auc": 0.8208489059653895,
+      "best_iter": 67,
+      "n_valid": 307527
+    },
+    {
+      "fold": 1,
+      "auc": 0.8162653998974426,
+      "best_iter": 71,
+      "n_valid": 307528
+    },
+    {
+      "fold": 2,
+      "auc": 0.8205989451904518,
+      "best_iter": 67,
+      "n_valid": 307527
+    },
+    {
+      "fold": 3,
+      "auc": 0.8214819698028993,
+      "best_iter": 58,
+      "n_valid": 307528
+    },
+    {
+      "fold": 4,
+      "auc": 0.8228365802162276,
+      "best_iter": 59,
+      "n_valid": 307528
+    }
+  ],
+  "cv_mean": 0.8204063602144821,
+  "cv_std": 0.0022110356535112816,
+  "oof_auc": 0.820417762776775,
+  "oof_auc_top_author": 0.8613934703550693,
+  "oof_auc_rest": 0.7857651448854222,
+  "share_top_author": 0.4426783157023955,
+  "tail_oot_auc": 0.8229403849422571,
+  "tail_best_iter": 64,
+  "tail_auc_top_author": 0.8644320637967218,
+  "tail_auc_rest": 0.7880610722576054
+}

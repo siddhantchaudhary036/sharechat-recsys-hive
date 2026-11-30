@@ -1,0 +1,51 @@
+{
+ "TS_A_legs": [
+  "cb",
+  "nn",
+  "tf",
+  "d3_101_bag",
+  "lgb31ord",
+  "mini101_bag",
+  "miniraw101_bag",
+  "minitop250_bag",
+  "corrected_d5",
+  "corrected_d8",
+  "corrected_cat_bag",
+  "tabm_ple",
+  "tabm_ple32",
+  "tabm_rawple",
+  "tabm_raw42",
+  "tabm_raw48",
+  "realmlp",
+  "drift_pruned",
+  "bagcs",
+  "negds",
+  "stablecore",
+  "dart"
+ ],
+ "TS_A_v2": 0.8418401228439871,
+ "+A": {
+  "d": 2.100734920995606e-05,
+  "blocks": 6
+ },
+ "+B": {
+  "d": 9.011023802463214e-06,
+  "blocks": 7
+ },
+ "+A+B": {
+  "d": 2.5365328341964144e-05,
+  "blocks": 6
+ },
+ "+fw54": {
+  "d": 8.815458773181462e-06,
+  "blocks": 7
+ },
+ "+A+B+fw54": {
+  "d": 2.8625222719069754e-05,
+  "blocks": 6
+ },
+ "+A+fw54": {
+  "d": 2.601573238913968e-05,
+  "blocks": 6
+ }
+}

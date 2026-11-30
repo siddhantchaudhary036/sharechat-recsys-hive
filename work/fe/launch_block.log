@@ -1,0 +1,66 @@
+Note that running a local entrypoint in detached mode only keeps the last triggered Modal function alive after the parent process has been killed or disconnected.
+✓ Initialized. View run at 
+https://modal.com/apps/siddhantchaudhary036/main/ap-9HjZvBvriyOf0SzP8IfcBp
+✓ Created objects.
+├── 🔨 Created mount 
+│   ~\Downloads\ML-Competitions\sharechat-recsys\work\cv\modal_cv.
+│   py
+├── 🔨 Created mount 
+│   ~\Downloads\ML-Competitions\sharechat-recsys\work\cv\cv_harnes
+│   s.py
+└── 🔨 Created function run_cv.
+┌───────────────────── Traceback (most recent call last) ─────────────────────┐
+│ ~\Downloads\ML-Competitions\sharechat-recsys\work/cv/modal_cv. │
+│ py:56 in main                                                               │
+│                                                                             │
+│   55 def main(tag: str = "A_base_ids_geo"):                                 │
+│ > 56 │   print(run_cv.remote(tag))                                          │
+│   57                                                                        │
+│                                                                             │
+│ ~\AppData\Local\Programs\Python\Python312\Lib\site-packages\mo │
+│ dal\_object.py:339 in wrapped                                               │
+│                                                                             │
+│   338 │   │   await self.hydrate()                                          │
+│ > 339 │   │   return await method(self, *args, **kwargs)                    │
+│   340                                                                       │
+│                                                                             │
+│ ~\AppData\Local\Programs\Python\Python312\Lib\site-packages\mo │
+│ dal\_functions.py:1760 in remote                                            │
+│                                                                             │
+│   1759 │   │                                                                │
+│ > 1760 │   │   return await self._call_function(args, kwargs)               │
+│   1761                                                                      │
+│                                                                             │
+│ ~\AppData\Local\Programs\Python\Python312\Lib\site-packages\mo │
+│ dal\_functions.py:1704 in _call_function                                    │
+│                                                                             │
+│   1703 │   │                                                                │
+│ > 1704 │   │   return await invocation.run_function()                       │
+│   1705                                                                      │
+│                                                                             │
+│ ~\AppData\Local\Programs\Python\Python312\Lib\site-packages\mo │
+│ dal\_functions.py:485 in run_function                                       │
+│                                                                             │
+│    484 │   │   │   │   │   # We immediately retry internal failures and the │
+│ >  485 │   │   │   │   │   self.attempt_token = await self._retry_input(met │
+│    486 │   │   │   │   │   continue                                         │
+│                                                                             │
+│ ~\AppData\Local\Programs\Python\Python312\Lib\site-packages\mo │
+│ dal\_functions.py:505 in _retry_input                                       │
+│                                                                             │
+│    504 │   │   )                                                            │
+│ >  505 │   │   retry_response = await self.stub.AttemptRetry(retry_request, │
+│    506 │   │   return retry_response.attempt_token                          │
+│                                                                             │
+│ ~\AppData\Local\Programs\Python\Python312\Lib\site-packages\mo │
+│ dal\_utils\grpc_utils.py:412 in _retry_transient_errors                     │
+│                                                                             │
+│   411 │   │   │   │   else:                                                 │
+│ > 412 │   │   │   │   │   raise exc                                         │
+│   413 │   │   │   if retry.max_retries is not None and n_retries >= retry.m │
+│                                                                             │
+│ ~\AppData\Local\Programs\Python\Python312\Lib\site-packages\gr │
+│ pclib\client.py:346 in _raise_for_grpc_status                               │
+└─────────────────────────────────────────────────────────────────────────────┘
+GRPCError: (<Status.FAILED_PRECONDITION: 9>, 'workspace 
+ac-NGKOaUymM9zlhym7lllbE9 is disabled', None)

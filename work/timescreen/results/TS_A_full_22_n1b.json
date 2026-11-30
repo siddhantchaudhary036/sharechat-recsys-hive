@@ -1,0 +1,32 @@
+{
+ "file": "out\\timescreen\\blends\\TS_A_full_22_n1bA.csv",
+ "sha256": "6cf036235297bc0a44ede67da0319ad7c1f0e5edb44bce5554ad287585db62f8",
+ "legs": [
+  "cb",
+  "nn",
+  "tf",
+  "d3_101_bag",
+  "lgb31ord",
+  "mini101_bag",
+  "miniraw101_bag",
+  "minitop250_bag",
+  "corrected_d5",
+  "corrected_d8",
+  "corrected_cat_bag",
+  "tabm_ple",
+  "tabm_ple32",
+  "tabm_rawple",
+  "tabm_raw42",
+  "tabm_raw48",
+  "realmlp",
+  "drift_pruned",
+  "bagcs",
+  "negds",
+  "stablecore",
+  "n1bA"
+ ],
+ "v2": 0.8418528523235055,
+ "h1": 0.8409356206754954,
+ "h2": 0.8420497188077215,
+ "sp_vs_TS_A_full": 0.9999897306021011
+}

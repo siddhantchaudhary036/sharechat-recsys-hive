@@ -1,0 +1,31 @@
+{
+ "status": "ok",
+ "name": "full_r2_ep24_stop21",
+ "n_train": 1537638,
+ "n_test": 1037090,
+ "epochs_logged": 22,
+ "params": {
+  "n_epochs": 24,
+  "batch_size": 1024,
+  "predict_batch_size": 8192,
+  "val_metric_name": "1-auc_ovr",
+  "n_ens": 4,
+  "use_ls": false,
+  "stop_epoch": 21
+ },
+ "cfg": {
+  "name": "full_r2_ep24_stop21",
+  "seed": 0,
+  "stop_epoch": 21,
+  "params": {
+   "n_epochs": 24,
+   "n_ens": 4,
+   "use_ls": false
+  }
+ },
+ "fit_min": 7.5085647662480675,
+ "pred_mean": 0.047714244574308395,
+ "train_rate": 0.04978610049959743,
+ "gpu": "NVIDIA L40S",
+ "model_saved": true
+}

@@ -1,0 +1,24 @@
+
+common rows [1000000, N): n=537638 pos=0.0483
+  fit K1 (600k): XGB 0.83136  NN 0.83858  NN-XGB +0.00721  blend82 0.83904  meanNN/y 1.086
+  fit V1 (800k): XGB 0.83227  NN 0.83901  NN-XGB +0.00674  blend82 0.83962  meanNN/y 1.124
+  fit K3 (1000k): XGB 0.83299  NN 0.83925  NN-XGB +0.00626  blend82 0.83980  meanNN/y 1.074
+  NN avg(K1,V1,K3) 0.83937   avg(V1,K3) 0.83941
+  corr NN K1-K3 0.9920  V1-K3 0.9941
+  corr XGB K1-K3 0.9718
+
+common rows [1150000, N): n=387638 pos=0.0489
+  fit K1 (600k): XGB 0.83130  NN 0.83845  NN-XGB +0.00715  blend82 0.83889  meanNN/y 1.085
+  fit V1 (800k): XGB 0.83212  NN 0.83882  NN-XGB +0.00670  blend82 0.83941  meanNN/y 1.127
+  fit K3 (1000k): XGB 0.83281  NN 0.83904  NN-XGB +0.00623  blend82 0.83958  meanNN/y 1.074
+  fit V2 (1150k): XGB 0.83322
+
+K1 disagreement anatomy (rank NN - rank XGB, as fraction):  |d| quantiles [0.042 0.122 0.223]
+  NN >> XGB (d>0.3)    n=    835 pos%= 4.43 top%= 28.5 embnull%= 0.00 itemUnseen%= 26.5 mean rankNN=0.759 rankX=0.421 lat_med=-1.57 f418_med=0.033
+  XGB >> NN (d<-0.3)   n=    616 pos%= 4.06 top%= 29.9 embnull%= 0.16 itemUnseen%= 26.8 mean rankNN=0.432 rankX=0.768 lat_med=-3.60 f418_med=0.038
+  all                  n= 937638 pos%= 4.94 top%= 44.3 embnull%= 0.70 itemUnseen%= 16.7 mean rankNN=0.500 rankX=0.500 lat_med=-3.13 f418_med=0.031
+  top10% NN only     n=  20692 pos%=15.93 top-author%= 26.2 embnull%=0.00
+  top10% XGB only    n=  20692 pos%=11.54 top-author%= 34.7 embnull%=0.17
+  both top10%        n=  73072 pos%=23.63 top-author%= 32.5 embnull%=0.00
+  bot50% NN only     n=  34709 pos%= 1.89 top-author%= 32.8 embnull%=0.42
+  bot50% XGB only    n=  34709 pos%= 2.69 top-author%= 35.4 embnull%=0.24

@@ -1,0 +1,16 @@
+20:22 start A3_ple (K3,V2) self_excl=true bank_frac=1.0 cand_frac=0.5 enc=ple
+20:56 done A3_ple
+  K3 s1 ep5: loss 0.2571 auc 0.8327872897301729 (2025s)
+  V2 s1 ep5: loss 0.2445 auc 0.8284503614850979 (2025s)
+20:56 start A5_paper_lr3 (K3,V2) self_excl=true bank_frac=1.0 cand_frac=0.5 enc=ple arch=paper k=96 lr=3e-4 refresh=100
+run_queue.sh: line 12:  2903 Segmentation fault      python -u tabr_local.py --arm "$arm" --folds "$f" --seeds "$seeds" --threads 4 --set $sets > "logs/${arm}_${f}.log" 2>&1
+21:46 done A5_paper_lr3
+  K3 s0 ep5: loss 0.2583 auc 0.8298778255963085 (2953s)
+21:46 start A6_ple_embcats (K3,V2) self_excl=true bank_frac=1.0 cand_frac=0.5 enc=ple emb=true cats=true
+22:21 done A6_ple_embcats
+  K3 s0 ep5: loss 0.2548 auc 0.8300062814868698 (2060s)
+  V2 s0 ep5: loss 0.2429 auc 0.8262760763594226 (2061s)
+22:21 start A7_paper_ne1 (K3,V2) self_excl=true bank_frac=1.0 cand_frac=0.5 enc=ple arch=paper k=96 n_enc=1
+run_queue.sh: line 12:  3717 Segmentation fault      python -u tabr_local.py --arm "$arm" --folds "$f" --seeds "$seeds" --threads 4 --set $sets > "logs/${arm}_${f}.log" 2>&1
+run_queue.sh: line 12:  3718 Segmentation fault      python -u tabr_local.py --arm "$arm" --folds "$f" --seeds "$seeds" --threads 4 --set $sets > "logs/${arm}_${f}.log" 2>&1
+22:53 done A7_paper_ne1

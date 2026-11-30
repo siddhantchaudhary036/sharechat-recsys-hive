@@ -1,0 +1,36 @@
+{
+ "V2_vs_fit": {
+  "n": 387638,
+  "any_outside": 5.4174255361961415e-05,
+  "any_tail05": 0.17504217852738896,
+  "per_feat_outside": {
+   "latent_u0_v5": 2.5797264458076867e-06,
+   "latent_u0_v6": 2.5797264458076867e-06,
+   "latent_u2_v0": 1.2898632229038432e-05,
+   "latent_u3_v0": 7.73917933742306e-06,
+   "latent_u4_v6": 2.5797264458076867e-06,
+   "latent_u5_v4": 2.5797264458076867e-06,
+   "latent_u6_v1": 7.73917933742306e-06,
+   "latent_u6_v3": 2.5797264458076867e-06,
+   "feature221": 1.2898632229038432e-05
+  }
+ },
+ "test_vs_train": {
+  "n": 250000,
+  "any_outside": 0.000288,
+  "any_tail05": 0.17726,
+  "per_feat_outside": {
+   "latent_u0_v3": 8e-06,
+   "latent_u0_v5": 4e-06,
+   "latent_u0_v6": 4e-06,
+   "latent_u1_v6": 4e-06,
+   "latent_u2_v2": 4e-06,
+   "latent_u3_v5": 4e-06,
+   "latent_u6_v2": 4e-06,
+   "latent_u6_v3": 4e-06,
+   "latent_u6_v5": 4e-06,
+   "latent_u6_v6": 4e-06,
+   "feature214": 0.000244
+  }
+ }
+}

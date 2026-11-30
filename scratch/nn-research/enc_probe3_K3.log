@@ -1,0 +1,12 @@
+[     5s] K3 probe(nn) [0.83922 0.83819]
+[    11s] auto lag pairs: 40 [('feature255', 'feature276'), ('feature258', 'feature276'), ('feature261', 'feature279'), ('feature258', 'feature279'), ('feature261', 'feature283'), ('feature270', 'feature282'), ('feature270', 'feature283'), ('feature255', 'feature273'), ('feature264', 'feature282'), ('feature268', 'feature280'), ('feature269', 'feature281'), ('feature269', 'feature285')]
+[    45s] lagdiff_auto         n=  80 delta -0.00093 (-0.00097, -0.00088)
+[    70s] ratios_arsen         n=  52 delta -0.00074 (-0.00089, -0.00060)
+[    87s] rowstats             n=   5 delta -0.00039 (-0.00022, -0.00056)
+[   110s] numcross_top6        n=  45 delta -0.00050 (-0.00060, -0.00041)
+[   110s] done
+[   144s] denominator coverage (share of valid rows with >=1 recovered n): 0.9184507047492922 | median n 76.0
+[   159s] rational_top8_n      n=   8 delta -0.00106 (-0.00068, -0.00145)
+[   171s] rational_top8_n_k    n=  16 delta -0.00096 (-0.00080, -0.00111)
+[   176s] rational_row_nmax    n=   1 delta -0.00067 (-0.00073, -0.00061)
+[   176s] done2

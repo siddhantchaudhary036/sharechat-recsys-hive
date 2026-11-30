@@ -1,0 +1,26 @@
+── 🔨 Created mount PythonPackage:hct_core, PythonPackage:odst_vendored
+└── 🔨 Created function run.
+✓ App deployed in 4.881s! 🎉
+
+View Deployment: https://modal.com/apps/modal-acct-c/main/deployed/hct-odst
+ 
+10:39:17 run ['A_verbatim', 'B_bce']
+{'status': 'ok', 'arm': 'A_verbatim', 'v2_auc_swa': np.float64(0.8365910599592881), 'best_epoch_auc': np.float64(0.8367369322869336), 'best_epoch': 11, 'n_fit': 1150000, 'n_valid': 387638, 'd_num': 1066, 'n_cat': 22, 'gpu': 'NVIDIA A10'}
+{'status': 'ok', 'arm': 'B_bce', 'v2_auc_swa': np.float64(0.8364581180449229), 'best_epoch_auc': np.float64(0.8369267839827634), 'best_epoch': 11, 'n_fit': 1150000, 'n_valid': 387638, 'd_num': 1066, 'n_cat': 22, 'gpu': 'NVIDIA A10'}
+call 3.6 min ≈ $0.08
+✓ Finished downloading files to local!
+
+✓ Finished downloading files to local!
+
+✓ Finished downloading files to local!
+
+✓ Finished downloading files to local!
+
+✓ Finished downloading files to local!
+
+✓ Finished downloading files to local!
+
+✓ Finished downloading files to local!
+
+✓ Finished downloading files to local!
+

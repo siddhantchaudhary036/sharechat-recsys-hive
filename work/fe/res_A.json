@@ -1,0 +1,65 @@
+{
+  "tag": "A_base_ids_geo",
+  "groups": [
+    "base_numeric",
+    "ids_categorical",
+    "emb_geometry"
+  ],
+  "params": {
+    "objective": "binary",
+    "metric": "auc",
+    "learning_rate": 0.05,
+    "num_leaves": 63,
+    "min_data_in_leaf": 100,
+    "feature_fraction": 0.8,
+    "bagging_fraction": 0.8,
+    "bagging_freq": 1,
+    "lambda_l2": 1.0,
+    "num_threads": 16,
+    "seed": 42,
+    "verbose": -1
+  },
+  "n_folds": 5,
+  "folds": [
+    {
+      "fold": 0,
+      "auc": 0.8209458601532852,
+      "best_iter": 68,
+      "n_valid": 307527
+    },
+    {
+      "fold": 1,
+      "auc": 0.8160950231780721,
+      "best_iter": 71,
+      "n_valid": 307528
+    },
+    {
+      "fold": 2,
+      "auc": 0.8200740810175013,
+      "best_iter": 68,
+      "n_valid": 307527
+    },
+    {
+      "fold": 3,
+      "auc": 0.8221289472606751,
+      "best_iter": 59,
+      "n_valid": 307528
+    },
+    {
+      "fold": 4,
+      "auc": 0.8228889132371551,
+      "best_iter": 58,
+      "n_valid": 307528
+    }
+  ],
+  "cv_mean": 0.8204265649693376,
+  "cv_std": 0.0023713890938323735,
+  "oof_auc": 0.8204326450248907,
+  "oof_auc_top_author": 0.861474119854555,
+  "oof_auc_rest": 0.7857267427219028,
+  "share_top_author": 0.4426783157023955,
+  "tail_oot_auc": 0.8233093839600134,
+  "tail_best_iter": 74,
+  "tail_auc_top_author": 0.8645017718814221,
+  "tail_auc_rest": 0.7886933978113975
+}

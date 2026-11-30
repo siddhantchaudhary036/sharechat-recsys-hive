@@ -1,0 +1,4 @@
+A3_ple|K3,V2|1|self_excl=true bank_frac=1.0 cand_frac=0.5 enc=ple
+A5_paper_lr3|K3,V2|0|self_excl=true bank_frac=1.0 cand_frac=0.5 enc=ple arch=paper k=96 lr=3e-4 refresh=100
+A6_ple_embcats|K3,V2|0|self_excl=true bank_frac=1.0 cand_frac=0.5 enc=ple emb=true cats=true
+A7_paper_ne1|K3,V2|0|self_excl=true bank_frac=1.0 cand_frac=0.5 enc=ple arch=paper k=96 n_enc=1

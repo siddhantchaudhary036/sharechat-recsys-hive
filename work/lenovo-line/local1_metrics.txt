@@ -1,0 +1,35 @@
+OOF-OOT AUC local1: 0.82278
+best_iter=83
+config: num_leaves=127 lr=0.03 ff=0.7 bf=0.75 seed=7 min_data=60 threads=8 (chunked loader)
+top30 gain:
+feature54     343236.963482
+feature493    338228.000534
+feature18     223356.307621
+feature12     181505.215858
+feature418    139100.124374
+feature20     128629.789713
+feature352    113209.139050
+feature24      79931.045048
+feature419     78207.078997
+feature23      57330.678488
+feature9       33324.343632
+feature429     27479.021137
+feature430     20298.182350
+feature358     18142.000965
+feature103     18015.636280
+feature356     15043.461578
+feature39      14713.201893
+feature515     14659.164948
+feature150     12974.928459
+feature357     12736.988438
+feature417     10789.848076
+feature478     10724.125648
+feature151     10612.290913
+feature490      9977.754932
+feature480      9464.291500
+feature514      9349.004044
+feature511      6995.473373
+feature492      6220.253208
+feature431      5758.697166
+feature428      5511.372749
+pred mean=0.0487 std=0.0594 min=0.0042 max=0.6297

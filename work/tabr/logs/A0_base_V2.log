@@ -1,0 +1,7 @@
+arm A0_base cfg cceb042e: {}
+  V2 s0 ep0: loss 0.3000 auc None (190s)
+  V2 s0 ep1: loss 0.2692 auc None (329s)
+  V2 s0 ep2: loss 0.2603 auc None (465s)
+  V2 s0 ep3: loss 0.2572 auc None (603s)
+  V2 s0 ep4: loss 0.2517 auc None (736s)
+  V2 s0 ep5: loss 0.2461 auc 0.8271832666373617 (921s)

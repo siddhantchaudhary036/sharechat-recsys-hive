@@ -1,0 +1,18 @@
+17:39:08 get feat/V2/emb_pca_tr.npy 688861952
+17:40:29 get tabr2/n1/V2/prune_s0.ubj 7094843
+17:40:41 get tabr2/n1/V2/prune_s1.ubj 8776876
+17:40:54 get tabr2/n1/V2/prune.json 868
+17:41:04 get tabr2/n1/V2/prune_va.npy 1550680
+17:41:10 downloads ok; uploading 11 files
+17:41:14 put results/CV/1771ead8__V2.json 10381
+17:41:27 put feat/V2/emb_cross.json 720
+17:41:39 put feat/V2/emb_cross_tr.npy 301377176
+17:41:52 put feat/V2/latent.json 818
+17:42:04 put feat/V2/latent_tr.npy 301377176
+17:42:16 put feat/V2/emb_pca.json 2163
+17:42:28 put feat/V2/emb_pca_tr.npy 688861952
+17:42:43 put tabr2/n1/V2/prune_s0.ubj 7094843
+17:42:55 put tabr2/n1/V2/prune_s1.ubj 8776876
+17:43:07 put tabr2/n1/V2/prune.json 868
+17:43:18 put tabr2/n1/V2/prune_va.npy 1550680
+17:43:28 STAGED

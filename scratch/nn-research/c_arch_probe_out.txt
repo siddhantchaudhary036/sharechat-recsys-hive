@@ -1,0 +1,28 @@
+
+===== K1: half B n=468819  NN(B) 0.83836   topshare 0.443
+  regime: nn + isTop + nn*isTop                    0.83832  -0.00005
+  ctrl: nn + dots(30,46)(32,43) + latents          0.83841  +0.00004
+  GMF: nn + had(30,46)[32] + had(32,43)[32]        0.83823  -0.00013
+  GMF x regime: + isTop, nn*isTop, had*isTop       0.83681  -0.00155
+  AUC within top   0.87590  pos% 3.49  mean p 0.0377
+  AUC within rest  0.80605  pos% 5.94  mean p 0.0646
+  cross pairs AUC: pos_top vs neg_rest 0.7853 | pos_rest vs neg_top 0.8895
+
+===== V1: half B n=368819  NN(B) 0.83867   topshare 0.442
+  regime: nn + isTop + nn*isTop                    0.83861  -0.00006
+  ctrl: nn + dots(30,46)(32,43) + latents          0.83863  -0.00004
+  GMF: nn + had(30,46)[32] + had(32,43)[32]        0.83841  -0.00027
+  GMF x regime: + isTop, nn*isTop, had*isTop       0.83722  -0.00145
+  AUC within top   0.87727  pos% 3.53  mean p 0.0405
+  AUC within rest  0.80604  pos% 5.97  mean p 0.0671
+  cross pairs AUC: pos_top vs neg_rest 0.7933 | pos_rest vs neg_top 0.8871
+
+===== K3: half B n=268819  NN(B) 0.83979   topshare 0.449
+  regime: nn + isTop + nn*isTop                    0.83980  +0.00001
+  ctrl: nn + dots(30,46)(32,43) + latents          0.83990  +0.00011
+  GMF: nn + had(30,46)[32] + had(32,43)[32]        0.83934  -0.00045
+  GMF x regime: + isTop, nn*isTop, had*isTop       0.83800  -0.00180
+  AUC within top   0.87718  pos% 3.41  mean p 0.0395
+  AUC within rest  0.80904  pos% 5.83  mean p 0.0619
+  cross pairs AUC: pos_top vs neg_rest 0.8070 | pos_rest vs neg_top 0.8810
+exit 0

@@ -1,0 +1,25 @@
+─ 🔨 Created mount PythonPackage:hct_core, PythonPackage:odst_vendored
+└── 🔨 Created function run.
+✓ App deployed in 58.146s! 🎉
+
+View Deployment: https://modal.com/apps/modal-acct-c/main/deployed/hct-odst
+ 
+10:28:12 run ['A_verbatim', 'B_bce']
+Traceback (most recent call last):
+  File "~\Downloads\ML-Competitions\sharechat-recsys\work\hct_odst\launch.py", line 66, in <module>
+    {"spec": spec, "upload": upload, "run": run}[sys.argv[1]]()
+  File "~\Downloads\ML-Competitions\sharechat-recsys\work\hct_odst\launch.py", line 49, in run
+    res = __import__("modal").Function.from_name("hct-odst", "run").spawn(ARMS).get(timeout=3 * 3600)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~\Downloads\ML-Competitions\sharechat-recsys\.venv-local\Lib\site-packages\modal\_object.py", line 339, in wrapped
+    return await method(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~\Downloads\ML-Competitions\sharechat-recsys\.venv-local\Lib\site-packages\modal\_functions.py", line 1971, in get
+    return await self._invocation().poll_function(timeout=timeout, index=index)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~\Downloads\ML-Competitions\sharechat-recsys\.venv-local\Lib\site-packages\modal\_functions.py", line 329, in poll_function
+    return await _process_result(
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "~\Downloads\ML-Competitions\sharechat-recsys\.venv-local\Lib\site-packages\modal\_utils\function_utils.py", line 535, in _process_result
+    raise RemoteError(result.exception)
+modal.exception.RemoteError

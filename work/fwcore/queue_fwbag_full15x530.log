@@ -1,0 +1,7 @@
+﻿23:09 spawned ['FULL_fwbag15x530_s10', 'FULL_fwbag15x530_s11', 'FULL_fwbag15x530_s12', 'FULL_fwbag15x530_s13', 'FULL_fwbag15x530_s14']
+23:11 FULL_fwbag15x530_s10 {'auc': None, 'h1': None, 'h2': None, 'iters': None, 'rounds': 482, 'test_mean': 0.049094058573246, 'error': None}
+23:11 FULL_fwbag15x530_s11 {'auc': None, 'h1': None, 'h2': None, 'iters': None, 'rounds': 352, 'test_mean': 0.04909123480319977, 'error': None}
+23:12 FULL_fwbag15x530_s12 {'auc': None, 'h1': None, 'h2': None, 'iters': None, 'rounds': 481, 'test_mean': 0.04913359507918358, 'error': None}
+23:12 FULL_fwbag15x530_s13 {'auc': None, 'h1': None, 'h2': None, 'iters': None, 'rounds': 431, 'test_mean': 0.049102023243904114, 'error': None}
+23:12 FULL_fwbag15x530_s14 {'auc': None, 'h1': None, 'h2': None, 'iters': None, 'rounds': 418, 'test_mean': 0.04910408705472946, 'error': None}
+queue done

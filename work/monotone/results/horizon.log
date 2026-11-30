@@ -1,0 +1,9 @@
+fit [48,60)h horizon 0-12h: 10 constrained (6+ / 4-)
+  seed 0: none 0.81867  mono 0.81946  delta +0.00079  [1557s]
+  seed 1: none 0.81881  mono 0.82009  delta +0.00128  [2734s]
+fit [0,12)h horizon 48-60h: 9 constrained (5+ / 4-)
+  seed 0: none 0.81881  mono 0.81922  delta +0.00041  [3859s]
+  seed 1: none 0.81721  mono 0.81802  delta +0.00081  [4879s]
+mean delta 0-12h: +0.00103
+mean delta 48-60h: +0.00061
+saved work/monotone/results/horizon.json

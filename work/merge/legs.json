@@ -1,0 +1,273 @@
+{
+ "xgb": {
+  "what": "sid XGB+emb_pca 1771ead8, 2 seeds, early-stopped on fold valid",
+  "fold": [
+   [
+    "out/sid/blend_preds/results__CV__1771ead8__{f}_va.npy",
+    1
+   ]
+  ],
+  "test": "out/merge/test/xgb.csv"
+ },
+ "cb": {
+  "what": "sid CatBoost ID-cats lr.015 092d9e81, 1 seed, early-stopped on fold valid",
+  "fold": [
+   [
+    "out/sid/blend_preds/results__CV__092d9e81__{f}_va.npy",
+    1
+   ]
+  ],
+  "test": "out/merge/test/cb.csv"
+ },
+ "nn": {
+  "what": "nn-pipeline TabM c5, 2 seeds at fixed epoch 4",
+  "fold": [
+   [
+    "out/nn/deliver/c5_{f}_va.npy",
+    1
+   ]
+  ],
+  "test": "out/merge/test/nn.csv"
+ },
+ "tf": {
+  "what": "transformer tf_sup, 6 seeds (files hold 1,1,2,2 seeds)",
+  "fold": [
+   [
+    "out/tf/tf_sup__{f}_va.npy",
+    1
+   ],
+   [
+    "out/tf/tf_sup_s1__{f}_va.npy",
+    1
+   ],
+   [
+    "out/tf/tf_sup_s23__{f}_va.npy",
+    2
+   ],
+   [
+    "out/tf/tf_sup_s45__{f}_va.npy",
+    2
+   ]
+  ],
+  "test": "out/merge/test/tf.csv"
+ },
+ "dcn": {
+  "what": "Muse blend path DCN-v2 deep-only (work/blend/train_fold.py), seed bag; files copied from Muse's HP to out/blend/",
+  "fold": [
+   [
+    "out/blend/dcn_{f}_*.npy",
+    1
+   ]
+  ],
+  "test": "out/merge/test/dcn.csv"
+ },
+ "dcn2": {
+  "what": "merge-legs2 DCN-v2 deep-only (Muse it6 recipe) on the shared TabM/transformer prep, 2 seeds, fixed epoch 5",
+  "fold": [
+   [
+    "out/merge2/dcn_{f}_va.npy",
+    1
+   ]
+  ],
+  "test": "out/merge/test/dcn2.csv"
+ },
+ "tabr": {
+  "what": "merge-legs2 TabR (Muse retrieval it22 warm0 recipe) on the shared TabM/transformer prep, 2 seeds, fixed epoch 5",
+  "fold": [
+   [
+    "out/merge2/tabr_{f}_va.npy",
+    1
+   ]
+  ],
+  "test": "out/merge/test/tabr.csv"
+ },
+ "tf_lr6": {
+  "what": "DIAGNOSTIC: transformer sup_lr6 (peak lr 6e-4), 1 seed, best epoch; no full fit / test preds",
+  "fold": [
+   [
+    "out/merge2/diag/sup_lr6__{f}_va.npy",
+    1
+   ]
+  ],
+  "test": null
+ },
+ "d3_101": {
+  "what": "Arsen v2 d3_101 (his code unchanged, V2 cutoff; full refit for test)",
+  "fold": [
+   [
+    "out/arsen_v2/predictions/d3_101_valid.npy",
+    1
+   ]
+  ],
+  "test": "out/arsen_v2/test/d3_101.csv",
+  "folds_available": [
+   "V2"
+  ]
+ },
+ "lgb31ord": {
+  "what": "Arsen v2 lgb31ord (his code unchanged, V2 cutoff; full refit for test)",
+  "fold": [
+   [
+    "out/arsen_v2/predictions/lgb31ord_valid.npy",
+    1
+   ]
+  ],
+  "test": "out/arsen_v2/test/lgb31ord.csv",
+  "folds_available": [
+   "V2"
+  ]
+ },
+ "mini101": {
+  "what": "Arsen v2 mini101 (his code unchanged, V2 cutoff; full refit for test)",
+  "fold": [
+   [
+    "out/arsen_v2/predictions/mini101_valid.npy",
+    1
+   ]
+  ],
+  "test": "out/arsen_v2/test/mini101.csv",
+  "folds_available": [
+   "V2"
+  ]
+ },
+ "miniraw101": {
+  "what": "Arsen v2 miniraw101 (his code unchanged, V2 cutoff; full refit for test)",
+  "fold": [
+   [
+    "out/arsen_v2/predictions/miniraw101_valid.npy",
+    1
+   ]
+  ],
+  "test": "out/arsen_v2/test/miniraw101.csv",
+  "folds_available": [
+   "V2"
+  ]
+ },
+ "minitop250": {
+  "what": "Arsen v2 minitop250 (his code unchanged, V2 cutoff; full refit for test)",
+  "fold": [
+   [
+    "out/arsen_v2/predictions/minitop250_valid.npy",
+    1
+   ]
+  ],
+  "test": "out/arsen_v2/test/minitop250.csv",
+  "folds_available": [
+   "V2"
+  ]
+ },
+ "tabr2": {
+  "what": "tabr path fixed TabR (Muse arch + PLE + self-exclusion + bank = all fit rows, 50% sampled per batch), 2 seeds, fixed epoch 5; V2 fold = fit [0,1.15M); test = FULL fit on all train rows, bank = all train rows, float64 neighbour search (work/tabr/tabr_modal.py, LOG 25 Nov 00:40)",
+  "fold": [
+   [
+    "out/tabr/screen/A3/{f}/s*_ep5_va.npy",
+    1
+   ]
+  ],
+  "test": "out/merge/test/tabr2.csv"
+ },
+ "corrected_d5": {
+  "what": "Arsen v1 corrected_d5 (his code unchanged, V2 cutoff; full refit for test)",
+  "fold": [
+   [
+    "out/arsen_v1/predictions/corrected_d5_valid.npy",
+    1
+   ]
+  ],
+  "test": "out/arsen_v1/test/corrected_d5.csv",
+  "folds_available": [
+   "V2"
+  ]
+ },
+ "tabm_ple": {
+  "what": "Arsen v1 tabm_ple (his code unchanged, V2 cutoff; full refit for test)",
+  "fold": [
+   [
+    "out/arsen_v1/predictions/tabm_ple_valid.npy",
+    1
+   ]
+  ],
+  "test": "out/arsen_v1/test/tabm_ple.csv",
+  "folds_available": [
+   "V2"
+  ]
+ },
+ "tabm_ple32": {
+  "what": "Arsen v1 tabm_ple32 (his code unchanged, V2 cutoff; full refit for test)",
+  "fold": [
+   [
+    "out/arsen_v1/predictions/tabm_ple32_valid.npy",
+    1
+   ]
+  ],
+  "test": "out/arsen_v1/test/tabm_ple32.csv",
+  "folds_available": [
+   "V2"
+  ]
+ },
+ "corrected_d8": {
+  "what": "Arsen v1 corrected_d8 (his code unchanged, V2 cutoff; full refit for test)",
+  "fold": [
+   [
+    "out/arsen_v1/predictions/corrected_d8_valid.npy",
+    1
+   ]
+  ],
+  "test": "out/arsen_v1/test/corrected_d8.csv",
+  "folds_available": [
+   "V2"
+  ]
+ },
+ "corrected_cat": {
+  "what": "Arsen v1 corrected_cat (his code unchanged, V2 cutoff; full refit for test)",
+  "fold": [
+   [
+    "out/arsen_v1/predictions/corrected_cat_valid.npy",
+    1
+   ]
+  ],
+  "test": "out/arsen_v1/test/corrected_cat.csv",
+  "folds_available": [
+   "V2"
+  ]
+ },
+ "tabm_rawple": {
+  "what": "Arsen v1 tabm_rawple (his code unchanged, V2 cutoff; full refit for test)",
+  "fold": [
+   [
+    "out/arsen_v1/predictions/tabm_rawple_valid.npy",
+    1
+   ]
+  ],
+  "test": "out/arsen_v1/test/tabm_rawple.csv",
+  "folds_available": [
+   "V2"
+  ]
+ },
+ "tabm_raw42": {
+  "what": "Arsen v1 tabm_raw42 (his code unchanged, V2 cutoff; full refit for test)",
+  "fold": [
+   [
+    "out/arsen_v1/predictions/tabm_raw42_valid.npy",
+    1
+   ]
+  ],
+  "test": "out/arsen_v1/test/tabm_raw42.csv",
+  "folds_available": [
+   "V2"
+  ]
+ },
+ "tabm_raw48": {
+  "what": "Arsen v1 tabm_raw48 (his code unchanged, V2 cutoff; full refit for test)",
+  "fold": [
+   [
+    "out/arsen_v1/predictions/tabm_raw48_valid.npy",
+    1
+   ]
+  ],
+  "test": "out/arsen_v1/test/tabm_raw48.csv",
+  "folds_available": [
+   "V2"
+  ]
+ }
+}

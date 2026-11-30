@@ -1,0 +1,60 @@
+{
+  "tag": "A_base_ids_geo",
+  "groups": [
+    "base_numeric",
+    "ids_categorical",
+    "emb_geometry"
+  ],
+  "params": {
+    "objective": "binary",
+    "metric": "auc",
+    "learning_rate": 0.05,
+    "num_leaves": 63,
+    "min_data_in_leaf": 100,
+    "feature_fraction": 0.8,
+    "bagging_fraction": 0.8,
+    "bagging_freq": 1,
+    "lambda_l2": 1.0,
+    "num_threads": 4,
+    "seed": 42,
+    "verbose": -1
+  },
+  "n_folds": 5,
+  "folds": [
+    {
+      "fold": 0,
+      "auc": 0.8208225569872176,
+      "best_iter": 64,
+      "n_valid": 307527
+    },
+    {
+      "fold": 1,
+      "auc": 0.8157692568283055,
+      "best_iter": 68,
+      "n_valid": 307528
+    },
+    {
+      "fold": 2,
+      "auc": 0.8206071498178513,
+      "best_iter": 73,
+      "n_valid": 307527
+    },
+    {
+      "fold": 3,
+      "auc": 0.8219987882811028,
+      "best_iter": 58,
+      "n_valid": 307528
+    },
+    {
+      "fold": 4,
+      "auc": 0.8232125040045444,
+      "best_iter": 52,
+      "n_valid": 307528
+    }
+  ],
+  "cv_mean": 0.8204820511838044,
+  "cv_std": 0.0025336885576656494,
+  "oof_auc": 0.820430413647884,
+  "tail_oot_auc": 0.8231593207682311,
+  "tail_best_iter": 76
+}

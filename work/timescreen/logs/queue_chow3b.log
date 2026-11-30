@@ -1,0 +1,2 @@
+﻿18:33 spawn rankpw_s0b {'seed': 0, 'over': {'objective': 'rank:pairwise', 'lambdarank_pair_method': 'mean', 'lambdarank_num_pair_per_sample': 8, 'lambdarank_normalization': False}}
+18:40 {"tag": "rankpw_s0b", "seed": 0, "over": {"objective": "rank:pairwise", "lambdarank_pair_method": "mean", "lambdarank_num_pair_per_sample": 8, "lambdarank_normalization": false}, "neg_frac": null, "nfit": 1150000, "ncol": 630, "auc": 0.8364556779202079, "h1": 0.835845044714661, "h2": 0.8364574267711946, "iters": 16, "minutes": 3.3, "test_mean": 0.017052099108695984, "wall_min": 7.5}

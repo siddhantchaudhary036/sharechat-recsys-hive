@@ -1,0 +1,26 @@
+[   118s] K3 NN auc halves [0.83979 0.83874] probe(nn)  [0.83915 0.83811]
+[   262s] hour_utc                     delta -0.00009  (-0.00010, -0.00009)
+[   265s] valid rows: top-author share 0.4494194978777542 | item seen in fit 0.9109326349699984 | user seen in fit 0.04923015114259037
+[   444s] is_top_author                delta -0.00014  (-0.00010, -0.00017)
+[   563s] author_te+cnt                delta -0.00064  (-0.00071, -0.00057)
+[   653s] item_te+cnt                  delta -0.00043  (-0.00044, -0.00042)
+[   738s] f20_te+cnt                   delta -0.00075  (-0.00071, -0.00079)
+[   914s] user_te+cnt                  delta -0.00003  (-0.00004, -0.00002)
+[   955s] all_id_te+cnt                delta -0.00072  (-0.00069, -0.00075)
+Traceback (most recent call last):
+  File "~\Downloads\ML-Competitions\sharechat-recsys\scratch\nn-research\enc_probe.py", line 103, in <module>
+    Df, Hf = pair_feats(fs); Dv, Hv = pair_feats(va)
+                                      ^^^^^^^^^^^^^^
+  File "~\Downloads\ML-Competitions\sharechat-recsys\scratch\nn-research\enc_probe.py", line 99, in pair_feats
+    U, W = emb(idx, u), emb(idx, v)
+                        ^^^^^^^^^^^
+  File "~\Downloads\ML-Competitions\sharechat-recsys\scratch\nn-research\enc_probe.py", line 42, in emb
+    return rows(E, idx, list(range(k * 32, (k + 1) * 32))).astype(np.float64)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~\Downloads\ML-Competitions\sharechat-recsys\scratch\nn-research\enc_probe.py", line 35, in rows
+    blk = np.asarray(A[idx[s:s + step]]) if not isinstance(idx, slice) else None
+                     ~^^^^^^^^^^^^^^^^^
+  File "~\AppData\Local\Programs\Python\Python312\Lib\site-packages\numpy\core\memmap.py", line 335, in __getitem__
+    res = super().__getitem__(index)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+numpy.core._exceptions._ArrayMemoryError: Unable to allocate 171. MiB for an array with shape (100000, 448) and data type float32

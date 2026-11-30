@@ -1,0 +1,28 @@
+V2 hours after fit end: h1 0.0-8.1, h2 8.1-13.2 | TEST hours after train end: p10 10.3 median 39.9 p90 69.1 max 78.0
+family caruana 20s  weights {'xgb_new': 0.189, 'xgb_n1b': 0.27, 'xgb_arsen': 0.0, 'lgb': 0.0, 'cat': 0.108, 'tabm': 0.432, 'tf': 0.0, 'mlp': 0.0}
+stackers 33s
+pairwise 39s
+recency caruana 112s
+time stackers 122s
+
+type (fit h1 -> score h2)                      dh1(in)       dh2       dQ4  blk+             boot dh2 95%   P>0
+eq_prob (ref)                                +0.000000 +0.000000 +0.000000   0/4 [+0.000000,+0.000000]  0.00
+family-equal (8 families, 1 vote each)       -0.000193 -0.000127 -0.000180   0/4 [-0.000210,-0.000024]  0.00
+GBDT 50 / NN 50 (families equal inside)      -0.000240 -0.000084 -0.000146   1/4 [-0.000172,+0.000019]  0.09
+Caruana over 8 family means                  +0.000105 +0.000065 +0.000091   3/4 [-0.000007,+0.000133]  0.94
+LR stacker on logits C=1.0                   +0.000345 -0.000076 +0.000200   2/4 [-0.000272,+0.000182]  0.19
+LR stacker on logits C=0.01                  +0.000283 +0.000004 +0.000198   2/4 [-0.000127,+0.000177]  0.48
+LightGBM stacker (logits, 300 r)             +0.003783 -0.000432 -0.000163   1/4 [-0.000809,-0.000115]  0.00
+pairwise-AUC linear (RankNet, logits)        +0.000391 -0.000080 +0.000270   2/4 [-0.000356,+0.000198]  0.21
+time-tilt weights g=0.25 (slopes from h1)    +0.000022 -0.000006 +0.000016   2/4 [-0.000067,+0.000050]  0.36
+time-tilt weights g=0.5 (slopes from h1)     +0.000030 -0.000128 -0.000120   0/4 [-0.000272,+0.000018]  0.04
+time-tilt weights g=1.0 (slopes from h1)     -0.000025 -0.000860 -0.000947   0/4 [-0.001164,-0.000559]  0.00
+static tilt, same z, g=0.5 (control)         -0.000181 -0.000133 -0.000076   0/4 [-0.000273,-0.000001]  0.03
+Caruana fit on all h1 (24 legs, 40 steps)    +0.000214 +0.000110 +0.000180   3/4 [-0.000026,+0.000224]  0.95
+Caruana fit on latest half of h1 only        +0.000152 -0.000039 -0.000021   1/4 [-0.000229,+0.000093]  0.21
+LightGBM stacker (logits + hours)            +0.004168 -0.000301 -0.000048   1/4 [-0.000620,-0.000028]  0.02
+LR stacker logits + logits*hours             +0.000309 -0.000078 +0.000202   2/4 [-0.000244,+0.000157]  0.16
+
+h1 slopes per 10 h (leg - eq): tf +0.00362, miniraw101_bag +0.00157, tabm_raw42 +0.00125, tabm_raw48 +0.00121, nn +0.00115, tabm_rawple +0.00086, mini101_bag +0.00067, dart +0.00028, stablecore -0.00000, corrected_cat_bag -0.00000, n1bB -0.00031, negds -0.00038, tabm_ple -0.00050, cb -0.00051, lgb31ord -0.00053, tabm_ple32 -0.00058, d3_101_bag -0.00063, bagcs -0.00077, drift_pruned -0.00080, n1bA -0.00085, corrected_d5 -0.00104, corrected_d8 -0.00110, minitop250_bag -0.00111, realmlp -0.00249
+
+total 286s -> work/blendlab/results/ens_types.json

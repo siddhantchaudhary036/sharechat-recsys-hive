@@ -1,0 +1,73 @@
+{
+ "arm": "A0_base",
+ "fold": "K3",
+ "seed": 0,
+ "cfg": {
+  "enc": "quantile",
+  "arch": "muse",
+  "self_excl": false,
+  "bank_frac": 0.5,
+  "refresh": 0,
+  "cand_frac": 1.0,
+  "eval_eps": [],
+  "epochs": 6,
+  "batch": 512,
+  "lr": 0.001,
+  "wd": 0.0001,
+  "bpr": 0.3,
+  "dropout": 0.1,
+  "k": 50,
+  "emb_dim": 64,
+  "hidden": 256,
+  "d_ple": 8,
+  "d_main": 128,
+  "d_block": 256,
+  "n_enc": 0,
+  "n_pred": 1,
+  "ctx_drop": 0.0,
+  "dropout1": 0.0,
+  "sched": "cos"
+ },
+ "cfg_hash": "cceb042e",
+ "hist": [
+  {
+   "epoch": 0,
+   "loss": 0.31736683692948403,
+   "auc": null,
+   "t": 186
+  },
+  {
+   "epoch": 1,
+   "loss": 0.2783635477360605,
+   "auc": null,
+   "t": 324
+  },
+  {
+   "epoch": 2,
+   "loss": 0.2767270849731595,
+   "auc": null,
+   "t": 457
+  },
+  {
+   "epoch": 3,
+   "loss": 0.27175567810242496,
+   "auc": null,
+   "t": 589
+  },
+  {
+   "epoch": 4,
+   "loss": 0.2639698845941459,
+   "auc": null,
+   "t": 721
+  },
+  {
+   "epoch": 5,
+   "loss": 0.2541654667349806,
+   "auc": 0.8296800968237356,
+   "t": 908
+  }
+ ],
+ "last": 0.8296800968237356,
+ "best": 0.8296800968237356,
+ "pred_sha": "3042ce65dfc3"
+}

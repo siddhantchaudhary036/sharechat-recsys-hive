@@ -1,0 +1,7 @@
+arm A6_ple_embcats cfg 969a87fc: {"enc": "ple", "self_excl": true, "bank_frac": 1.0, "cand_frac": 0.5, "emb": true, "cats": true}
+  V2 s0 ep0: loss 0.3314 auc None (341s)
+  V2 s0 ep1: loss 0.2692 auc None (662s)
+  V2 s0 ep2: loss 0.2617 auc None (970s)
+  V2 s0 ep3: loss 0.2533 auc None (1283s)
+  V2 s0 ep4: loss 0.2474 auc None (1602s)
+  V2 s0 ep5: loss 0.2429 auc 0.8262760763594226 (2061s)

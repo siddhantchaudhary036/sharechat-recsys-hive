@@ -1,0 +1,2 @@
+20:42 spawn scaff_v2drop_s31
+20:45 {"tag": "scaff_v2drop_s31", "seed": 31, "mode": "v2", "src": "v2drop", "use_aff": true, "ncol": 565, "iters": 486, "minutes": 3.7, "test_mean": 0.0492151640355587, "auc": 0.8408714628393119, "h1": 0.840141211265727, "h2": 0.8408713948395505, "wall_min": 3.9}

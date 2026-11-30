@@ -1,0 +1,2 @@
+﻿18:31 spawn rankpw_s0 {'seed': 0, 'over': {'objective': 'rank:pairwise', 'lambdarank_pair_method': 'mean', 'lambdarank_num_pair_per_sample': 1}}
+18:32 {"tag": "rankpw_s0", "seed": 0, "over": {"objective": "rank:pairwise", "lambdarank_pair_method": "mean", "lambdarank_num_pair_per_sample": 1}, "neg_frac": null, "nfit": 1150000, "ncol": 630, "auc": 0.5, "h1": 0.5, "h2": 0.5, "iters": 1, "minutes": 1.1, "test_mean": 1.5150432020050175e-09, "wall_min": 1.2}

@@ -1,0 +1,182 @@
+~\Downloads\ML-Competitions\sharechat-recsys\work\lenovo-line\train_local1.py:70: Pandas4Warning: Constructing a Categorical with a dtype and values containing non-null entries not in that dtype's categories is deprecated and will raise in a future version.
+  codes[r0:r0 + m, j] = pd.Categorical(t.column(c).to_pandas(), categories=cat_maps[c]).codes.astype(np.int32)
+~\Downloads\ML-Competitions\sharechat-recsys\work\lenovo-line\train_local1.py:70: Pandas4Warning: Constructing a Categorical with a dtype and values containing non-null entries not in that dtype's categories is deprecated and will raise in a future version.
+  codes[r0:r0 + m, j] = pd.Categorical(t.column(c).to_pandas(), categories=cat_maps[c]).codes.astype(np.int32)
+~\Downloads\ML-Competitions\sharechat-recsys\work\lenovo-line\train_local1.py:70: Pandas4Warning: Constructing a Categorical with a dtype and values containing non-null entries not in that dtype's categories is deprecated and will raise in a future version.
+  codes[r0:r0 + m, j] = pd.Categorical(t.column(c).to_pandas(), categories=cat_maps[c]).codes.astype(np.int32)
+~\Downloads\ML-Competitions\sharechat-recsys\work\lenovo-line\train_local1.py:70: Pandas4Warning: Constructing a Categorical with a dtype and values containing non-null entries not in that dtype's categories is deprecated and will raise in a future version.
+  codes[r0:r0 + m, j] = pd.Categorical(t.column(c).to_pandas(), categories=cat_maps[c]).codes.astype(np.int32)
+~\Downloads\ML-Competitions\sharechat-recsys\work\lenovo-line\train_local1.py:70: Pandas4Warning: Constructing a Categorical with a dtype and values containing non-null entries not in that dtype's categories is deprecated and will raise in a future version.
+  codes[r0:r0 + m, j] = pd.Categorical(t.column(c).to_pandas(), categories=cat_maps[c]).codes.astype(np.int32)
+~\Downloads\ML-Competitions\sharechat-recsys\work\lenovo-line\train_local1.py:70: Pandas4Warning: Constructing a Categorical with a dtype and values containing non-null entries not in that dtype's categories is deprecated and will raise in a future version.
+  codes[r0:r0 + m, j] = pd.Categorical(t.column(c).to_pandas(), categories=cat_maps[c]).codes.astype(np.int32)
+~\Downloads\ML-Competitions\sharechat-recsys\work\lenovo-line\train_local1.py:70: Pandas4Warning: Constructing a Categorical with a dtype and values containing non-null entries not in that dtype's categories is deprecated and will raise in a future version.
+  codes[r0:r0 + m, j] = pd.Categorical(t.column(c).to_pandas(), categories=cat_maps[c]).codes.astype(np.int32)
+~\Downloads\ML-Competitions\sharechat-recsys\work\lenovo-line\train_local1.py:70: Pandas4Warning: Constructing a Categorical with a dtype and values containing non-null entries not in that dtype's categories is deprecated and will raise in a future version.
+  codes[r0:r0 + m, j] = pd.Categorical(t.column(c).to_pandas(), categories=cat_maps[c]).codes.astype(np.int32)
+~\Downloads\ML-Competitions\sharechat-recsys\work\lenovo-line\train_local1.py:70: Pandas4Warning: Constructing a Categorical with a dtype and values containing non-null entries not in that dtype's categories is deprecated and will raise in a future version.
+  codes[r0:r0 + m, j] = pd.Categorical(t.column(c).to_pandas(), categories=cat_maps[c]).codes.astype(np.int32)
+~\Downloads\ML-Competitions\sharechat-recsys\work\lenovo-line\train_local1.py:70: Pandas4Warning: Constructing a Categorical with a dtype and values containing non-null entries not in that dtype's categories is deprecated and will raise in a future version.
+  codes[r0:r0 + m, j] = pd.Categorical(t.column(c).to_pandas(), categories=cat_maps[c]).codes.astype(np.int32)
+~\Downloads\ML-Competitions\sharechat-recsys\work\lenovo-line\train_local1.py:70: Pandas4Warning: Constructing a Categorical with a dtype and values containing non-null entries not in that dtype's categories is deprecated and will raise in a future version.
+  codes[r0:r0 + m, j] = pd.Categorical(t.column(c).to_pandas(), categories=cat_maps[c]).codes.astype(np.int32)
+~\Downloads\ML-Competitions\sharechat-recsys\work\lenovo-line\train_local1.py:70: Pandas4Warning: Constructing a Categorical with a dtype and values containing non-null entries not in that dtype's categories is deprecated and will raise in a future version.
+  codes[r0:r0 + m, j] = pd.Categorical(t.column(c).to_pandas(), categories=cat_maps[c]).codes.astype(np.int32)
+~\Downloads\ML-Competitions\sharechat-recsys\work\lenovo-line\train_local1.py:70: Pandas4Warning: Constructing a Categorical with a dtype and values containing non-null entries not in that dtype's categories is deprecated and will raise in a future version.
+  codes[r0:r0 + m, j] = pd.Categorical(t.column(c).to_pandas(), categories=cat_maps[c]).codes.astype(np.int32)
+~\Downloads\ML-Competitions\sharechat-recsys\work\lenovo-line\train_local1.py:70: Pandas4Warning: Constructing a Categorical with a dtype and values containing non-null entries not in that dtype's categories is deprecated and will raise in a future version.
+  codes[r0:r0 + m, j] = pd.Categorical(t.column(c).to_pandas(), categories=cat_maps[c]).codes.astype(np.int32)
+~\Downloads\ML-Competitions\sharechat-recsys\work\lenovo-line\train_local1.py:70: Pandas4Warning: Constructing a Categorical with a dtype and values containing non-null entries not in that dtype's categories is deprecated and will raise in a future version.
+  codes[r0:r0 + m, j] = pd.Categorical(t.column(c).to_pandas(), categories=cat_maps[c]).codes.astype(np.int32)
+~\Downloads\ML-Competitions\sharechat-recsys\work\lenovo-line\train_local1.py:70: Pandas4Warning: Constructing a Categorical with a dtype and values containing non-null entries not in that dtype's categories is deprecated and will raise in a future version.
+  codes[r0:r0 + m, j] = pd.Categorical(t.column(c).to_pandas(), categories=cat_maps[c]).codes.astype(np.int32)
+~\Downloads\ML-Competitions\sharechat-recsys\work\lenovo-line\train_local1.py:70: Pandas4Warning: Constructing a Categorical with a dtype and values containing non-null entries not in that dtype's categories is deprecated and will raise in a future version.
+  codes[r0:r0 + m, j] = pd.Categorical(t.column(c).to_pandas(), categories=cat_maps[c]).codes.astype(np.int32)
+~\Downloads\ML-Competitions\sharechat-recsys\work\lenovo-line\train_local1.py:70: Pandas4Warning: Constructing a Categorical with a dtype and values containing non-null entries not in that dtype's categories is deprecated and will raise in a future version.
+  codes[r0:r0 + m, j] = pd.Categorical(t.column(c).to_pandas(), categories=cat_maps[c]).codes.astype(np.int32)
+~\Downloads\ML-Competitions\sharechat-recsys\work\lenovo-line\train_local1.py:70: Pandas4Warning: Constructing a Categorical with a dtype and values containing non-null entries not in that dtype's categories is deprecated and will raise in a future version.
+  codes[r0:r0 + m, j] = pd.Categorical(t.column(c).to_pandas(), categories=cat_maps[c]).codes.astype(np.int32)
+~\Downloads\ML-Competitions\sharechat-recsys\work\lenovo-line\train_local1.py:70: Pandas4Warning: Constructing a Categorical with a dtype and values containing non-null entries not in that dtype's categories is deprecated and will raise in a future version.
+  codes[r0:r0 + m, j] = pd.Categorical(t.column(c).to_pandas(), categories=cat_maps[c]).codes.astype(np.int32)
+~\Downloads\ML-Competitions\sharechat-recsys\work\lenovo-line\train_local1.py:70: Pandas4Warning: Constructing a Categorical with a dtype and values containing non-null entries not in that dtype's categories is deprecated and will raise in a future version.
+  codes[r0:r0 + m, j] = pd.Categorical(t.column(c).to_pandas(), categories=cat_maps[c]).codes.astype(np.int32)
+~\Downloads\ML-Competitions\sharechat-recsys\work\lenovo-line\train_local1.py:70: Pandas4Warning: Constructing a Categorical with a dtype and values containing non-null entries not in that dtype's categories is deprecated and will raise in a future version.
+  codes[r0:r0 + m, j] = pd.Categorical(t.column(c).to_pandas(), categories=cat_maps[c]).codes.astype(np.int32)
+~\Downloads\ML-Competitions\sharechat-recsys\work\lenovo-line\train_local1.py:70: Pandas4Warning: Constructing a Categorical with a dtype and values containing non-null entries not in that dtype's categories is deprecated and will raise in a future version.
+  codes[r0:r0 + m, j] = pd.Categorical(t.column(c).to_pandas(), categories=cat_maps[c]).codes.astype(np.int32)
+~\Downloads\ML-Competitions\sharechat-recsys\work\lenovo-line\train_local1.py:70: Pandas4Warning: Constructing a Categorical with a dtype and values containing non-null entries not in that dtype's categories is deprecated and will raise in a future version.
+  codes[r0:r0 + m, j] = pd.Categorical(t.column(c).to_pandas(), categories=cat_maps[c]).codes.astype(np.int32)
+~\Downloads\ML-Competitions\sharechat-recsys\work\lenovo-line\train_local1.py:70: Pandas4Warning: Constructing a Categorical with a dtype and values containing non-null entries not in that dtype's categories is deprecated and will raise in a future version.
+  codes[r0:r0 + m, j] = pd.Categorical(t.column(c).to_pandas(), categories=cat_maps[c]).codes.astype(np.int32)
+~\Downloads\ML-Competitions\sharechat-recsys\work\lenovo-line\train_local1.py:70: Pandas4Warning: Constructing a Categorical with a dtype and values containing non-null entries not in that dtype's categories is deprecated and will raise in a future version.
+  codes[r0:r0 + m, j] = pd.Categorical(t.column(c).to_pandas(), categories=cat_maps[c]).codes.astype(np.int32)
+~\Downloads\ML-Competitions\sharechat-recsys\work\lenovo-line\train_local1.py:70: Pandas4Warning: Constructing a Categorical with a dtype and values containing non-null entries not in that dtype's categories is deprecated and will raise in a future version.
+  codes[r0:r0 + m, j] = pd.Categorical(t.column(c).to_pandas(), categories=cat_maps[c]).codes.astype(np.int32)
+~\Downloads\ML-Competitions\sharechat-recsys\work\lenovo-line\train_local1.py:70: Pandas4Warning: Constructing a Categorical with a dtype and values containing non-null entries not in that dtype's categories is deprecated and will raise in a future version.
+  codes[r0:r0 + m, j] = pd.Categorical(t.column(c).to_pandas(), categories=cat_maps[c]).codes.astype(np.int32)
+~\Downloads\ML-Competitions\sharechat-recsys\work\lenovo-line\train_local1.py:70: Pandas4Warning: Constructing a Categorical with a dtype and values containing non-null entries not in that dtype's categories is deprecated and will raise in a future version.
+  codes[r0:r0 + m, j] = pd.Categorical(t.column(c).to_pandas(), categories=cat_maps[c]).codes.astype(np.int32)
+~\Downloads\ML-Competitions\sharechat-recsys\work\lenovo-line\train_local1.py:70: Pandas4Warning: Constructing a Categorical with a dtype and values containing non-null entries not in that dtype's categories is deprecated and will raise in a future version.
+  codes[r0:r0 + m, j] = pd.Categorical(t.column(c).to_pandas(), categories=cat_maps[c]).codes.astype(np.int32)
+~\Downloads\ML-Competitions\sharechat-recsys\work\lenovo-line\train_local1.py:70: Pandas4Warning: Constructing a Categorical with a dtype and values containing non-null entries not in that dtype's categories is deprecated and will raise in a future version.
+  codes[r0:r0 + m, j] = pd.Categorical(t.column(c).to_pandas(), categories=cat_maps[c]).codes.astype(np.int32)
+~\Downloads\ML-Competitions\sharechat-recsys\work\lenovo-line\train_local1.py:70: Pandas4Warning: Constructing a Categorical with a dtype and values containing non-null entries not in that dtype's categories is deprecated and will raise in a future version.
+  codes[r0:r0 + m, j] = pd.Categorical(t.column(c).to_pandas(), categories=cat_maps[c]).codes.astype(np.int32)
+~\Downloads\ML-Competitions\sharechat-recsys\work\lenovo-line\train_local1.py:70: Pandas4Warning: Constructing a Categorical with a dtype and values containing non-null entries not in that dtype's categories is deprecated and will raise in a future version.
+  codes[r0:r0 + m, j] = pd.Categorical(t.column(c).to_pandas(), categories=cat_maps[c]).codes.astype(np.int32)
+~\Downloads\ML-Competitions\sharechat-recsys\work\lenovo-line\train_local1.py:70: Pandas4Warning: Constructing a Categorical with a dtype and values containing non-null entries not in that dtype's categories is deprecated and will raise in a future version.
+  codes[r0:r0 + m, j] = pd.Categorical(t.column(c).to_pandas(), categories=cat_maps[c]).codes.astype(np.int32)
+~\Downloads\ML-Competitions\sharechat-recsys\work\lenovo-line\train_local1.py:70: Pandas4Warning: Constructing a Categorical with a dtype and values containing non-null entries not in that dtype's categories is deprecated and will raise in a future version.
+  codes[r0:r0 + m, j] = pd.Categorical(t.column(c).to_pandas(), categories=cat_maps[c]).codes.astype(np.int32)
+~\Downloads\ML-Competitions\sharechat-recsys\work\lenovo-line\train_local1.py:70: Pandas4Warning: Constructing a Categorical with a dtype and values containing non-null entries not in that dtype's categories is deprecated and will raise in a future version.
+  codes[r0:r0 + m, j] = pd.Categorical(t.column(c).to_pandas(), categories=cat_maps[c]).codes.astype(np.int32)
+~\Downloads\ML-Competitions\sharechat-recsys\work\lenovo-line\train_local1.py:70: Pandas4Warning: Constructing a Categorical with a dtype and values containing non-null entries not in that dtype's categories is deprecated and will raise in a future version.
+  codes[r0:r0 + m, j] = pd.Categorical(t.column(c).to_pandas(), categories=cat_maps[c]).codes.astype(np.int32)
+~\Downloads\ML-Competitions\sharechat-recsys\work\lenovo-line\train_local1.py:70: Pandas4Warning: Constructing a Categorical with a dtype and values containing non-null entries not in that dtype's categories is deprecated and will raise in a future version.
+  codes[r0:r0 + m, j] = pd.Categorical(t.column(c).to_pandas(), categories=cat_maps[c]).codes.astype(np.int32)
+~\Downloads\ML-Competitions\sharechat-recsys\work\lenovo-line\train_local1.py:70: Pandas4Warning: Constructing a Categorical with a dtype and values containing non-null entries not in that dtype's categories is deprecated and will raise in a future version.
+  codes[r0:r0 + m, j] = pd.Categorical(t.column(c).to_pandas(), categories=cat_maps[c]).codes.astype(np.int32)
+~\Downloads\ML-Competitions\sharechat-recsys\work\lenovo-line\train_local1.py:70: Pandas4Warning: Constructing a Categorical with a dtype and values containing non-null entries not in that dtype's categories is deprecated and will raise in a future version.
+  codes[r0:r0 + m, j] = pd.Categorical(t.column(c).to_pandas(), categories=cat_maps[c]).codes.astype(np.int32)
+~\Downloads\ML-Competitions\sharechat-recsys\work\lenovo-line\train_local1.py:70: Pandas4Warning: Constructing a Categorical with a dtype and values containing non-null entries not in that dtype's categories is deprecated and will raise in a future version.
+  codes[r0:r0 + m, j] = pd.Categorical(t.column(c).to_pandas(), categories=cat_maps[c]).codes.astype(np.int32)
+~\Downloads\ML-Competitions\sharechat-recsys\work\lenovo-line\train_local1.py:70: Pandas4Warning: Constructing a Categorical with a dtype and values containing non-null entries not in that dtype's categories is deprecated and will raise in a future version.
+  codes[r0:r0 + m, j] = pd.Categorical(t.column(c).to_pandas(), categories=cat_maps[c]).codes.astype(np.int32)
+~\Downloads\ML-Competitions\sharechat-recsys\work\lenovo-line\train_local1.py:70: Pandas4Warning: Constructing a Categorical with a dtype and values containing non-null entries not in that dtype's categories is deprecated and will raise in a future version.
+  codes[r0:r0 + m, j] = pd.Categorical(t.column(c).to_pandas(), categories=cat_maps[c]).codes.astype(np.int32)
+~\Downloads\ML-Competitions\sharechat-recsys\work\lenovo-line\train_local1.py:70: Pandas4Warning: Constructing a Categorical with a dtype and values containing non-null entries not in that dtype's categories is deprecated and will raise in a future version.
+  codes[r0:r0 + m, j] = pd.Categorical(t.column(c).to_pandas(), categories=cat_maps[c]).codes.astype(np.int32)
+~\Downloads\ML-Competitions\sharechat-recsys\work\lenovo-line\train_local1.py:70: Pandas4Warning: Constructing a Categorical with a dtype and values containing non-null entries not in that dtype's categories is deprecated and will raise in a future version.
+  codes[r0:r0 + m, j] = pd.Categorical(t.column(c).to_pandas(), categories=cat_maps[c]).codes.astype(np.int32)
+~\Downloads\ML-Competitions\sharechat-recsys\work\lenovo-line\train_local1.py:70: Pandas4Warning: Constructing a Categorical with a dtype and values containing non-null entries not in that dtype's categories is deprecated and will raise in a future version.
+  codes[r0:r0 + m, j] = pd.Categorical(t.column(c).to_pandas(), categories=cat_maps[c]).codes.astype(np.int32)
+~\Downloads\ML-Competitions\sharechat-recsys\work\lenovo-line\train_local1.py:70: Pandas4Warning: Constructing a Categorical with a dtype and values containing non-null entries not in that dtype's categories is deprecated and will raise in a future version.
+  codes[r0:r0 + m, j] = pd.Categorical(t.column(c).to_pandas(), categories=cat_maps[c]).codes.astype(np.int32)
+~\Downloads\ML-Competitions\sharechat-recsys\work\lenovo-line\train_local1.py:70: Pandas4Warning: Constructing a Categorical with a dtype and values containing non-null entries not in that dtype's categories is deprecated and will raise in a future version.
+  codes[r0:r0 + m, j] = pd.Categorical(t.column(c).to_pandas(), categories=cat_maps[c]).codes.astype(np.int32)
+~\Downloads\ML-Competitions\sharechat-recsys\work\lenovo-line\train_local1.py:70: Pandas4Warning: Constructing a Categorical with a dtype and values containing non-null entries not in that dtype's categories is deprecated and will raise in a future version.
+  codes[r0:r0 + m, j] = pd.Categorical(t.column(c).to_pandas(), categories=cat_maps[c]).codes.astype(np.int32)
+~\Downloads\ML-Competitions\sharechat-recsys\work\lenovo-line\train_local1.py:70: Pandas4Warning: Constructing a Categorical with a dtype and values containing non-null entries not in that dtype's categories is deprecated and will raise in a future version.
+  codes[r0:r0 + m, j] = pd.Categorical(t.column(c).to_pandas(), categories=cat_maps[c]).codes.astype(np.int32)
+~\Downloads\ML-Competitions\sharechat-recsys\work\lenovo-line\train_local1.py:70: Pandas4Warning: Constructing a Categorical with a dtype and values containing non-null entries not in that dtype's categories is deprecated and will raise in a future version.
+  codes[r0:r0 + m, j] = pd.Categorical(t.column(c).to_pandas(), categories=cat_maps[c]).codes.astype(np.int32)
+~\Downloads\ML-Competitions\sharechat-recsys\work\lenovo-line\train_local1.py:70: Pandas4Warning: Constructing a Categorical with a dtype and values containing non-null entries not in that dtype's categories is deprecated and will raise in a future version.
+  codes[r0:r0 + m, j] = pd.Categorical(t.column(c).to_pandas(), categories=cat_maps[c]).codes.astype(np.int32)
+~\Downloads\ML-Competitions\sharechat-recsys\work\lenovo-line\train_local1.py:70: Pandas4Warning: Constructing a Categorical with a dtype and values containing non-null entries not in that dtype's categories is deprecated and will raise in a future version.
+  codes[r0:r0 + m, j] = pd.Categorical(t.column(c).to_pandas(), categories=cat_maps[c]).codes.astype(np.int32)
+~\Downloads\ML-Competitions\sharechat-recsys\work\lenovo-line\train_local1.py:70: Pandas4Warning: Constructing a Categorical with a dtype and values containing non-null entries not in that dtype's categories is deprecated and will raise in a future version.
+  codes[r0:r0 + m, j] = pd.Categorical(t.column(c).to_pandas(), categories=cat_maps[c]).codes.astype(np.int32)
+~\Downloads\ML-Competitions\sharechat-recsys\work\lenovo-line\train_local1.py:70: Pandas4Warning: Constructing a Categorical with a dtype and values containing non-null entries not in that dtype's categories is deprecated and will raise in a future version.
+  codes[r0:r0 + m, j] = pd.Categorical(t.column(c).to_pandas(), categories=cat_maps[c]).codes.astype(np.int32)
+~\Downloads\ML-Competitions\sharechat-recsys\work\lenovo-line\train_local1.py:70: Pandas4Warning: Constructing a Categorical with a dtype and values containing non-null entries not in that dtype's categories is deprecated and will raise in a future version.
+  codes[r0:r0 + m, j] = pd.Categorical(t.column(c).to_pandas(), categories=cat_maps[c]).codes.astype(np.int32)
+~\Downloads\ML-Competitions\sharechat-recsys\work\lenovo-line\train_local1.py:70: Pandas4Warning: Constructing a Categorical with a dtype and values containing non-null entries not in that dtype's categories is deprecated and will raise in a future version.
+  codes[r0:r0 + m, j] = pd.Categorical(t.column(c).to_pandas(), categories=cat_maps[c]).codes.astype(np.int32)
+~\Downloads\ML-Competitions\sharechat-recsys\work\lenovo-line\train_local1.py:70: Pandas4Warning: Constructing a Categorical with a dtype and values containing non-null entries not in that dtype's categories is deprecated and will raise in a future version.
+  codes[r0:r0 + m, j] = pd.Categorical(t.column(c).to_pandas(), categories=cat_maps[c]).codes.astype(np.int32)
+~\Downloads\ML-Competitions\sharechat-recsys\work\lenovo-line\train_local1.py:70: Pandas4Warning: Constructing a Categorical with a dtype and values containing non-null entries not in that dtype's categories is deprecated and will raise in a future version.
+  codes[r0:r0 + m, j] = pd.Categorical(t.column(c).to_pandas(), categories=cat_maps[c]).codes.astype(np.int32)
+~\Downloads\ML-Competitions\sharechat-recsys\work\lenovo-line\train_local1.py:70: Pandas4Warning: Constructing a Categorical with a dtype and values containing non-null entries not in that dtype's categories is deprecated and will raise in a future version.
+  codes[r0:r0 + m, j] = pd.Categorical(t.column(c).to_pandas(), categories=cat_maps[c]).codes.astype(np.int32)
+~\Downloads\ML-Competitions\sharechat-recsys\work\lenovo-line\train_local1.py:70: Pandas4Warning: Constructing a Categorical with a dtype and values containing non-null entries not in that dtype's categories is deprecated and will raise in a future version.
+  codes[r0:r0 + m, j] = pd.Categorical(t.column(c).to_pandas(), categories=cat_maps[c]).codes.astype(np.int32)
+~\Downloads\ML-Competitions\sharechat-recsys\work\lenovo-line\train_local1.py:70: Pandas4Warning: Constructing a Categorical with a dtype and values containing non-null entries not in that dtype's categories is deprecated and will raise in a future version.
+  codes[r0:r0 + m, j] = pd.Categorical(t.column(c).to_pandas(), categories=cat_maps[c]).codes.astype(np.int32)
+~\Downloads\ML-Competitions\sharechat-recsys\work\lenovo-line\train_local1.py:70: Pandas4Warning: Constructing a Categorical with a dtype and values containing non-null entries not in that dtype's categories is deprecated and will raise in a future version.
+  codes[r0:r0 + m, j] = pd.Categorical(t.column(c).to_pandas(), categories=cat_maps[c]).codes.astype(np.int32)
+~\Downloads\ML-Competitions\sharechat-recsys\work\lenovo-line\train_local1.py:70: Pandas4Warning: Constructing a Categorical with a dtype and values containing non-null entries not in that dtype's categories is deprecated and will raise in a future version.
+  codes[r0:r0 + m, j] = pd.Categorical(t.column(c).to_pandas(), categories=cat_maps[c]).codes.astype(np.int32)
+~\Downloads\ML-Competitions\sharechat-recsys\work\lenovo-line\train_local1.py:70: Pandas4Warning: Constructing a Categorical with a dtype and values containing non-null entries not in that dtype's categories is deprecated and will raise in a future version.
+  codes[r0:r0 + m, j] = pd.Categorical(t.column(c).to_pandas(), categories=cat_maps[c]).codes.astype(np.int32)
+~\Downloads\ML-Competitions\sharechat-recsys\work\lenovo-line\train_local1.py:70: Pandas4Warning: Constructing a Categorical with a dtype and values containing non-null entries not in that dtype's categories is deprecated and will raise in a future version.
+  codes[r0:r0 + m, j] = pd.Categorical(t.column(c).to_pandas(), categories=cat_maps[c]).codes.astype(np.int32)
+~\Downloads\ML-Competitions\sharechat-recsys\work\lenovo-line\train_local1.py:70: Pandas4Warning: Constructing a Categorical with a dtype and values containing non-null entries not in that dtype's categories is deprecated and will raise in a future version.
+  codes[r0:r0 + m, j] = pd.Categorical(t.column(c).to_pandas(), categories=cat_maps[c]).codes.astype(np.int32)
+~\Downloads\ML-Competitions\sharechat-recsys\work\lenovo-line\train_local1.py:70: Pandas4Warning: Constructing a Categorical with a dtype and values containing non-null entries not in that dtype's categories is deprecated and will raise in a future version.
+  codes[r0:r0 + m, j] = pd.Categorical(t.column(c).to_pandas(), categories=cat_maps[c]).codes.astype(np.int32)
+~\Downloads\ML-Competitions\sharechat-recsys\work\lenovo-line\train_local1.py:70: Pandas4Warning: Constructing a Categorical with a dtype and values containing non-null entries not in that dtype's categories is deprecated and will raise in a future version.
+  codes[r0:r0 + m, j] = pd.Categorical(t.column(c).to_pandas(), categories=cat_maps[c]).codes.astype(np.int32)
+~\Downloads\ML-Competitions\sharechat-recsys\work\lenovo-line\train_local1.py:70: Pandas4Warning: Constructing a Categorical with a dtype and values containing non-null entries not in that dtype's categories is deprecated and will raise in a future version.
+  codes[r0:r0 + m, j] = pd.Categorical(t.column(c).to_pandas(), categories=cat_maps[c]).codes.astype(np.int32)
+~\Downloads\ML-Competitions\sharechat-recsys\work\lenovo-line\train_local1.py:70: Pandas4Warning: Constructing a Categorical with a dtype and values containing non-null entries not in that dtype's categories is deprecated and will raise in a future version.
+  codes[r0:r0 + m, j] = pd.Categorical(t.column(c).to_pandas(), categories=cat_maps[c]).codes.astype(np.int32)
+~\Downloads\ML-Competitions\sharechat-recsys\work\lenovo-line\train_local1.py:70: Pandas4Warning: Constructing a Categorical with a dtype and values containing non-null entries not in that dtype's categories is deprecated and will raise in a future version.
+  codes[r0:r0 + m, j] = pd.Categorical(t.column(c).to_pandas(), categories=cat_maps[c]).codes.astype(np.int32)
+~\Downloads\ML-Competitions\sharechat-recsys\work\lenovo-line\train_local1.py:70: Pandas4Warning: Constructing a Categorical with a dtype and values containing non-null entries not in that dtype's categories is deprecated and will raise in a future version.
+  codes[r0:r0 + m, j] = pd.Categorical(t.column(c).to_pandas(), categories=cat_maps[c]).codes.astype(np.int32)
+~\Downloads\ML-Competitions\sharechat-recsys\work\lenovo-line\train_local1.py:70: Pandas4Warning: Constructing a Categorical with a dtype and values containing non-null entries not in that dtype's categories is deprecated and will raise in a future version.
+  codes[r0:r0 + m, j] = pd.Categorical(t.column(c).to_pandas(), categories=cat_maps[c]).codes.astype(np.int32)
+~\Downloads\ML-Competitions\sharechat-recsys\work\lenovo-line\train_local1.py:70: Pandas4Warning: Constructing a Categorical with a dtype and values containing non-null entries not in that dtype's categories is deprecated and will raise in a future version.
+  codes[r0:r0 + m, j] = pd.Categorical(t.column(c).to_pandas(), categories=cat_maps[c]).codes.astype(np.int32)
+~\Downloads\ML-Competitions\sharechat-recsys\work\lenovo-line\train_local1.py:70: Pandas4Warning: Constructing a Categorical with a dtype and values containing non-null entries not in that dtype's categories is deprecated and will raise in a future version.
+  codes[r0:r0 + m, j] = pd.Categorical(t.column(c).to_pandas(), categories=cat_maps[c]).codes.astype(np.int32)
+~\Downloads\ML-Competitions\sharechat-recsys\work\lenovo-line\train_local1.py:70: Pandas4Warning: Constructing a Categorical with a dtype and values containing non-null entries not in that dtype's categories is deprecated and will raise in a future version.
+  codes[r0:r0 + m, j] = pd.Categorical(t.column(c).to_pandas(), categories=cat_maps[c]).codes.astype(np.int32)
+~\Downloads\ML-Competitions\sharechat-recsys\work\lenovo-line\train_local1.py:70: Pandas4Warning: Constructing a Categorical with a dtype and values containing non-null entries not in that dtype's categories is deprecated and will raise in a future version.
+  codes[r0:r0 + m, j] = pd.Categorical(t.column(c).to_pandas(), categories=cat_maps[c]).codes.astype(np.int32)
+~\Downloads\ML-Competitions\sharechat-recsys\work\lenovo-line\train_local1.py:70: Pandas4Warning: Constructing a Categorical with a dtype and values containing non-null entries not in that dtype's categories is deprecated and will raise in a future version.
+  codes[r0:r0 + m, j] = pd.Categorical(t.column(c).to_pandas(), categories=cat_maps[c]).codes.astype(np.int32)
+~\Downloads\ML-Competitions\sharechat-recsys\work\lenovo-line\train_local1.py:70: Pandas4Warning: Constructing a Categorical with a dtype and values containing non-null entries not in that dtype's categories is deprecated and will raise in a future version.
+  codes[r0:r0 + m, j] = pd.Categorical(t.column(c).to_pandas(), categories=cat_maps[c]).codes.astype(np.int32)
+~\Downloads\ML-Competitions\sharechat-recsys\work\lenovo-line\train_local1.py:70: Pandas4Warning: Constructing a Categorical with a dtype and values containing non-null entries not in that dtype's categories is deprecated and will raise in a future version.
+  codes[r0:r0 + m, j] = pd.Categorical(t.column(c).to_pandas(), categories=cat_maps[c]).codes.astype(np.int32)
+~\Downloads\ML-Competitions\sharechat-recsys\work\lenovo-line\train_local1.py:70: Pandas4Warning: Constructing a Categorical with a dtype and values containing non-null entries not in that dtype's categories is deprecated and will raise in a future version.
+  codes[r0:r0 + m, j] = pd.Categorical(t.column(c).to_pandas(), categories=cat_maps[c]).codes.astype(np.int32)
+~\Downloads\ML-Competitions\sharechat-recsys\work\lenovo-line\train_local1.py:70: Pandas4Warning: Constructing a Categorical with a dtype and values containing non-null entries not in that dtype's categories is deprecated and will raise in a future version.
+  codes[r0:r0 + m, j] = pd.Categorical(t.column(c).to_pandas(), categories=cat_maps[c]).codes.astype(np.int32)
+~\Downloads\ML-Competitions\sharechat-recsys\work\lenovo-line\train_local1.py:70: Pandas4Warning: Constructing a Categorical with a dtype and values containing non-null entries not in that dtype's categories is deprecated and will raise in a future version.
+  codes[r0:r0 + m, j] = pd.Categorical(t.column(c).to_pandas(), categories=cat_maps[c]).codes.astype(np.int32)
+~\Downloads\ML-Competitions\sharechat-recsys\work\lenovo-line\train_local1.py:70: Pandas4Warning: Constructing a Categorical with a dtype and values containing non-null entries not in that dtype's categories is deprecated and will raise in a future version.
+  codes[r0:r0 + m, j] = pd.Categorical(t.column(c).to_pandas(), categories=cat_maps[c]).codes.astype(np.int32)
+~\Downloads\ML-Competitions\sharechat-recsys\work\lenovo-line\train_local1.py:70: Pandas4Warning: Constructing a Categorical with a dtype and values containing non-null entries not in that dtype's categories is deprecated and will raise in a future version.
+  codes[r0:r0 + m, j] = pd.Categorical(t.column(c).to_pandas(), categories=cat_maps[c]).codes.astype(np.int32)
+~\Downloads\ML-Competitions\sharechat-recsys\work\lenovo-line\train_local1.py:70: Pandas4Warning: Constructing a Categorical with a dtype and values containing non-null entries not in that dtype's categories is deprecated and will raise in a future version.
+  codes[r0:r0 + m, j] = pd.Categorical(t.column(c).to_pandas(), categories=cat_maps[c]).codes.astype(np.int32)
+~\Downloads\ML-Competitions\sharechat-recsys\work\lenovo-line\train_local1.py:70: Pandas4Warning: Constructing a Categorical with a dtype and values containing non-null entries not in that dtype's categories is deprecated and will raise in a future version.
+  codes[r0:r0 + m, j] = pd.Categorical(t.column(c).to_pandas(), categories=cat_maps[c]).codes.astype(np.int32)
+~\Downloads\ML-Competitions\sharechat-recsys\work\lenovo-line\train_local1.py:70: Pandas4Warning: Constructing a Categorical with a dtype and values containing non-null entries not in that dtype's categories is deprecated and will raise in a future version.
+  codes[r0:r0 + m, j] = pd.Categorical(t.column(c).to_pandas(), categories=cat_maps[c]).codes.astype(np.int32)
+~\Downloads\ML-Competitions\sharechat-recsys\work\lenovo-line\train_local1.py:70: Pandas4Warning: Constructing a Categorical with a dtype and values containing non-null entries not in that dtype's categories is deprecated and will raise in a future version.
+  codes[r0:r0 + m, j] = pd.Categorical(t.column(c).to_pandas(), categories=cat_maps[c]).codes.astype(np.int32)
+~\Downloads\ML-Competitions\sharechat-recsys\work\lenovo-line\train_local1.py:70: Pandas4Warning: Constructing a Categorical with a dtype and values containing non-null entries not in that dtype's categories is deprecated and will raise in a future version.
+  codes[r0:r0 + m, j] = pd.Categorical(t.column(c).to_pandas(), categories=cat_maps[c]).codes.astype(np.int32)

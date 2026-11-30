@@ -1,0 +1,14 @@
+Note that running a local entrypoint in detached mode only keeps the last triggered Modal function alive after the parent process has been killed or disconnected.
+✓ Initialized. View run at 
+https://modal.com/apps/modal-acct-main/main/ap-7P1vyXsluVERlex1vzg4Wk
+✓ Created objects.
+├── 🔨 Created mount 
+│   ~\Downloads\ML-Competitions\sharechat-recsys\work\cv\modal_cv.
+│   py
+├── 🔨 Created mount 
+│   ~\Downloads\ML-Competitions\sharechat-recsys\work\cv\cv_harnes
+│   s.py
+└── 🔨 Created function run_cv.
+┌─ Error ─────────────────────────────────────────────────────────────────────┐
+│ [Errno 11001] getaddrinfo failed                                            │
+└─────────────────────────────────────────────────────────────────────────────┘

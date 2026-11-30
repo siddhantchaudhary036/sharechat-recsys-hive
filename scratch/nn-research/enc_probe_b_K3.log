@@ -1,0 +1,19 @@
+[     4s] K3 probe(nn) [0.83922 0.83819]
+[    13s] LR valid AUC: 3 dots+6 biases 0.80192 | + hadamard(3x32) 0.8071
+[    19s] lr_dot_score                 delta -0.00013  (-0.00012, -0.00014)
+[    25s] lr_had_score                 delta -0.00005  (-0.00012, +0.00002)
+[    56s] hadamard_raw_96              delta -0.00105  (-0.00087, -0.00124)
+[    61s] pair 30_46: valid AUC dot 0.70512 | full bilinear 0.71656 | corr(dot, bilinear) 0.589
+[    69s] lr_outer_30_46               delta -0.00049  (-0.00048, -0.00049)
+[    72s] pair 32_43: valid AUC dot 0.71106 | full bilinear 0.70695 | corr(dot, bilinear) 0.657
+[    78s] lr_outer_32_43               delta -0.00020  (-0.00009, -0.00031)
+[    83s] pair 31_44: valid AUC dot 0.36659 | full bilinear 0.66323 | corr(dot, bilinear) -0.449
+[    91s] lr_outer_31_44               delta -0.00031  (-0.00025, -0.00037)
+[   101s] PCA 313-622 cum. explained var at 8/16/22/32: [0.557 0.699 0.757 0.821]
+[   122s] LR(313-622 block) valid AUC 0.81375
+[   133s] pca32_313_622                delta -0.00070  (-0.00090, -0.00049)
+[   140s] pca8_313_622                 delta -0.00063  (-0.00069, -0.00056)
+[   147s] lr_block_score               delta -0.00009  (-0.00015, -0.00002)
+[   150s] rational columns (exact k/n, n<=256, >80% of fractional values): 80 [('feature287', 0.89, 72.0), ('feature290', 0.873, 76.0), ('feature293', 0.902, 73.0), ('feature296', 0.932, 49.0), ('feature299', 0.927, 51.0), ('feature302', 0.935, 48.0), ('feature305', 0.938, 49.5), ('feature308', 0.948, 37.0), ('feature311', 0.953, 39.0), ('feature321', 0.955, 37.0), ('feature322', 0.931, 44.0), ('feature329', 0.999, 24.0), ('feature330', 0.954, 43.0), ('feature332', 0.999, 15.0), ('feature333', 0.968, 31.0), ('feature335', 0.999, 22.0), ('feature336', 0.964, 40.0), ('feature338', 0.999, 27.0), ('feature339', 0.953, 48.0), ('feature341', 0.999, 40.0), ('feature342', 0.942, 65.0), ('feature344', 1.0, 29.0), ('feature345', 0.954, 51.0), ('feature347', 1.0, 34.0), ('feature348', 0.94, 61.0), ('feature350', 1.0, 12.0), ('feature351', 0.993, 23.0), ('feature352', 0.821, 59.0), ('feature353', 1.0, 2.0), ('feature354', 1.0, 3.0), ('feature355', 1.0, 7.0), ('feature356', 1.0, 14.0), ('feature357', 0.966, 31.0), ('feature432', 0.876, 19.0), ('feature524', 1.0, 5.0), ('feature525', 1.0, 3.0), ('feature526', 1.0, 3.0), ('feature527', 0.93, 49.0), ('feature528', 1.0, 11.0), ('feature529', 0.985, 21.0)]
+[   189s] rational_denoms_top10        delta -0.00099  (-0.00125, -0.00074)
+[   189s] done

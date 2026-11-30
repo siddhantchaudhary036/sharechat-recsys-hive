@@ -1,0 +1,50 @@
+{
+ "status": "ok",
+ "name": "v2_r1_ens4",
+ "auc": 0.8397056063548247,
+ "val_auc_by_epoch": [
+  0.83382,
+  0.835459,
+  0.8359920000000001,
+  0.837764,
+  0.836801,
+  0.837196,
+  0.8389880000000001,
+  0.8397060000000001
+ ],
+ "n_fit": 1150000,
+ "n_va": 387638,
+ "n_cols": 805,
+ "params": {
+  "n_epochs": 8,
+  "batch_size": 1024,
+  "predict_batch_size": 8192,
+  "val_metric_name": "1-auc_ovr",
+  "n_ens": 4
+ },
+ "cfg": {
+  "name": "v2_r1_ens4",
+  "seed": 0,
+  "params": {
+   "n_epochs": 8,
+   "n_ens": 4
+  }
+ },
+ "load_s": 15.026447772979736,
+ "fit_s": 519.2092328071594,
+ "s_per_epoch": 64.90115410089493,
+ "gpu": "Tesla T4",
+ "fit_params": [
+  {
+   "stop_epoch": {
+    "1-auc_ovr": 8
+   },
+   "best_indiv_stop_epochs": {
+    "1-auc_ovr": [
+     8
+    ]
+   }
+  }
+ ],
+ "model_saved": true
+}

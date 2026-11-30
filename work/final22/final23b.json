@@ -1,0 +1,57 @@
+{
+ "file": "out\\final22\\FINAL23b_bfw54.csv",
+ "sha256": "88560ae47fb4fea3bec17ac997952f77a905ccbb12c8cc3a850bb3a65073f421",
+ "legs": [
+  "cb",
+  "nn",
+  "tf",
+  "lgb31ord",
+  "mini101_bag",
+  "miniraw101_bag",
+  "minitop250_bag",
+  "corrected_cat_bag",
+  "tabm_ple",
+  "tabm_ple32",
+  "tabm_rawple",
+  "tabm_raw42",
+  "tabm_raw48",
+  "realmlp",
+  "drift_pruned",
+  "bagcs",
+  "negds",
+  "stablecore",
+  "dart",
+  "n1bA",
+  "B_fw54",
+  "fw54",
+  "A_fw54"
+ ],
+ "dropped": [
+  "corrected_d5",
+  "corrected_d8",
+  "d3_101_bag"
+ ],
+ "added": [
+  "fw54"
+ ],
+ "v2": 0.8419259810458675,
+ "h1": 0.8410093945129398,
+ "h2": 0.8421250901988409,
+ "d_vs_24": 6.0492873538375846e-05,
+ "blocks_up_vs_24": 8,
+ "sp_vs_1_all_eq": 0.9997277437545778,
+ "sp_vs_24": 0.9999651810800446,
+ "range": [
+  4.7566885336257375e-05,
+  0.6357293165525632
+ ],
+ "mean": 0.049300690270405303,
+ "rebuild24_maxdiff": 9.996344030316351e-17,
+ "sp_vs_final22": 0.9999902101116623,
+ "d_vs_final22": 8.833497714300087e-06,
+ "blocks_up_vs_final22": 5,
+ "d_vs_final23": 6.151851619562443e-06,
+ "dh1_vs_final23": 2.823994872169777e-06,
+ "dh2_vs_final23": 9.817456856575646e-06,
+ "blocks_up_vs_final23": 6
+}

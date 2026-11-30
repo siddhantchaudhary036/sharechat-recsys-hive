@@ -1,0 +1,86 @@
+20:12 20 full refits to run
+20:12 spawn FULL_stablecore_s30 710
+20:12 spawn FULL_stablecore_s31 620
+20:13 spawn FULL_stablecore_s32 565
+20:18 FULL_stablecore_s30 rounds 710 test_mean 0.04911 5.5 min
+20:18 spawn FULL_stablecore_s33 598
+20:21 FULL_stablecore_s31 rounds 620 test_mean 0.04905 8.5 min
+20:21 spawn FULL_stablecore_s34 738
+20:22 FULL_stablecore_s32 rounds 565 test_mean 0.04905 9.1 min
+20:22 spawn FULL_stablecore_s35 677
+20:23 FULL_stablecore_s33 rounds 598 test_mean 0.04904 4.8 min
+20:23 spawn FULL_driftall_s0 422
+20:26 FULL_driftall_s0 rounds 422 test_mean 0.04910 2.2 min
+20:26 spawn FULL_driftall_s1 312
+20:28 FULL_driftall_s1 rounds 312 test_mean 0.04908 2.0 min
+20:28 spawn FULL_driftall_s2 328
+20:30 FULL_driftall_s2 rounds 328 test_mean 0.04909 2.0 min
+20:30 spawn FULL_bagcs_s10 400
+20:31 FULL_stablecore_s34 rounds 738 test_mean 0.04906 9.8 min
+20:31 spawn FULL_bagcs_s11 404
+20:32 FULL_stablecore_s35 rounds 677 test_mean 0.04910 10.3 min
+20:32 spawn FULL_bagcs_s12 373
+20:33 FULL_bagcs_s10 rounds 400 test_mean 0.04912 2.3 min
+20:33 spawn FULL_bagcs_s13 491
+--- 20:34 driver stopped; restart with MAXJ 2 (arsen-prune session gets 1 chow slot); in flight: bagcs_s11,s12,s13
+20:34 7 full refits to run
+20:37 spawn FULL_bagcs_s14 443
+20:37 spawn FULL_negds_s20 334
+20:38 FULL_negds_s20 rounds 334 test_mean 0.04902 1.0 min
+20:39 FULL_bagcs_s14 rounds 443 test_mean 0.04905 2.4 min
+20:41 spawn FULL_negds_s21 336
+20:41 spawn FULL_negds_s22 384
+--- 20:43 Siddhant: no GPU cap, spend what is needed; driver restarted MAXJ 10; in flight negds_s21,s22
+20:41 3 full refits to run
+20:41 spawn FULL_negds_s23 426
+20:41 spawn FULL_negds_s24 326
+20:41 spawn FULL_dart_s40 720
+20:43 FULL_negds_s23 rounds 426 test_mean 0.04905 1.1 min
+20:43 FULL_negds_s24 rounds 326 test_mean 0.04910 1.5 min
+20:53 FULL_dart_s40 Deadline exceeded
+Traceback (most recent call last):
+  File "~\AppData\Local\Programs\Python\Python312\Lib\site-packages\grpclib\client.py", line 369, in recv_initial_metadata
+    headers = await self._stream.recv_headers()
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~\AppData\Local\Programs\Python\Python312\Lib\site-packages\grpclib\protocol.py", line 342, in recv_headers
+    await self.headers_received.wait()
+  File "~\AppData\Local\Programs\Python\Python312\Lib\asyncio\locks.py", line 212, in wait
+    await fut
+asyncio.exceptions.CancelledError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "~\AppData\Local\Programs\Python\Python312\Lib\site-packages\modal\client.py", line 329, in _call_unary
+    return await self._call_safely(coro, grpclib_method.name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~\AppData\Local\Programs\Python\Python312\Lib\site-packages\modal\client.py", line 290, in _call_safely
+    return await request_task
+           ^^^^^^^^^^^^^^^^^^
+  File "~\AppData\Local\Programs\Python\Python312\Lib\site-packages\grpclib\client.py", line 913, in __call__
+    reply = await stream.recv_message()
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~\AppData\Local\Programs\Python\Python312\Lib\site-packages\grpclib\client.py", line 426, in recv_message
+    await self.recv_initial_metadata()
+  File "~\AppData\Local\Programs\Python\Python312\Lib\site-packages\grpclib\client.py", line 368, in recv_initial_metadata
+    with self._wrapper:
+  File "~\AppData\Local\Programs\Python\Python312\Lib\site-packages\grpclib\utils.py", line 70, in __exit__
+    raise self._error
+TimeoutError: Deadline exceeded
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "~\Downloads\ML-Competitions\sharechat-recsys\work\timescreen\queue_full.py", line 28, in <module>
+    while todo or live or busy():
+                          ^^^^^^
+  File "~\Downloads\ML-Competitions\sharechat-recsys\work\timescreen\queue_full.py", line 26, in busy
+    st = f.get_current_stats(); return st.backlog + st.num_total_runners
+         ^^^^^^^^^^^^^^^^^^^^^
+  File "~\AppData\Local\Programs\Python\Python312\Lib\site-packages\modal\_object.py", line 339, in wrapped
+    return await method(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~\AppData\Local\Programs\Python\Python312\Lib\site-packages\modal\_functions.py", line 1910, in get_current_stats
+    resp = await self.client.stub.FunctionGetCurrentStats(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+modal.exception.ConnectionError: Deadline exceeded

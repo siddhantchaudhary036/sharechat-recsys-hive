@@ -1,0 +1,49 @@
+excluded (date/hour/timestamp): {'feature3': 0.509, 'feature57': 0.507, 'feature58': 0.516, 'feature59': 0.516} [30s]
+tr-tr gap 24h  tr[0,6)      vs tr[24,30)      AV AUC 0.9879  [171s]
+tr-tr gap 48h  tr[0,6)      vs tr[48,54)      AV AUC 0.9897  [292s]
+tr-tr gap 24h  tr[6,12)     vs tr[30,36)      AV AUC 0.9651  [446s]
+tr-tr gap 48h  tr[6,12)     vs tr[54,60)      AV AUC 0.9688  [582s]
+tr-tr gap 24h  tr[12,18)    vs tr[36,42)      AV AUC 0.9591  [710s]
+tr-tr gap 48h  tr[12,18)    vs tr[60,66)      AV AUC 0.9660  [941s]
+tr-tr gap 24h  tr[18,24)    vs tr[42,48)      AV AUC 0.9522  [1117s]
+tr-tr gap 48h  tr[18,24)    vs tr[66,72)      AV AUC 0.9553  [1285s]
+tr-te gap 24h  tr[48,54)    vs te[72,78)      AV AUC 0.9732  [1420s]
+tr-te gap 48h  tr[48,54)    vs te[96,102)     AV AUC 0.1663  [1458s]
+tr-te gap 72h  tr[48,54)    vs te[120,126)    AV AUC 0.9723  [1597s]
+tr-te gap 24h  tr[54,60)    vs te[78,84)      AV AUC 0.9700  [1770s]
+tr-te gap 48h  tr[54,60)    vs te[102,108)    AV AUC 0.9667  [1932s]
+tr-te gap 72h  tr[54,60)    vs te[126,132)    AV AUC 0.9680  [2088s]
+tr-te gap 24h  tr[60,66)    vs te[84,90)      AV AUC 0.9620  [2339s]
+tr-te gap 48h  tr[60,66)    vs te[108,114)    AV AUC 0.9629  [2576s]
+tr-te gap 72h  tr[60,66)    vs te[132,138)    AV AUC 0.9684  [2767s]
+tr-te gap 24h  tr[66,72)    vs te[90,96)      AV AUC 0.9527  [2973s]
+tr-te gap 48h  tr[66,72)    vs te[114,120)    AV AUC 0.9601  [3168s]
+tr-te gap 72h  tr[66,72)    vs te[138,144)    AV AUC 0.9633  [3282s]
+== mean AV AUC by kind x gap
+  tr-tr gap 24h: 0.9661 (n=4)
+  tr-tr gap 48h: 0.9700 (n=4)
+  tr-te gap 24h: 0.9645 (n=4)
+  tr-te gap 48h: 0.7640 (n=4)
+  tr-te gap 72h: 0.9680 (n=4)
+== whole-day AV train[48,72h) vs test[72,96h): 0.9660
+  feature273       gain 0.280  1-col AUC 0.619
+  feature261       gain 0.137  1-col AUC 0.599
+  feature276       gain 0.088  1-col AUC 0.617
+  feature258       gain 0.039  1-col AUC 0.564
+  feature267       gain 0.036  1-col AUC 0.583
+  feature255       gain 0.026  1-col AUC 0.608
+  feature283       gain 0.025  1-col AUC 0.580
+  feature264       gain 0.025  1-col AUC 0.612
+  feature279       gain 0.017  1-col AUC 0.617
+  feature286       gain 0.012  1-col AUC 0.591
+  feature445       gain 0.005  1-col AUC 0.617
+  feature442       gain 0.005  1-col AUC 0.587
+  feature448       gain 0.005  1-col AUC 0.614
+  feature474       gain 0.005  1-col AUC 0.522
+  feature272       gain 0.005  1-col AUC 0.544
+  feature463       gain 0.005  1-col AUC 0.632
+  feature282       gain 0.004  1-col AUC 0.601
+  feature457       gain 0.004  1-col AUC 0.596
+  feature270       gain 0.004  1-col AUC 0.557
+  feature454       gain 0.004  1-col AUC 0.558
+saved work/drift/results/av2.json [62.7 min]

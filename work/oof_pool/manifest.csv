@@ -1,0 +1,4 @@
+tag,class,view,loss,params,seed,cv_mean,cv_std,oof_auc,tail_auc,nfeat,elapsed_s,oof_file,test_file,oof_sha256,test_sha256,status
+cat_f1_a,,,,,,,,,,,,,,,,error
+lgb_f1_a,lgb,F1,binary,"{""bagging_fraction"": 0.8, ""bagging_freq"": 1, ""feature_fraction"": 0.8, ""lambda_l2"": 1.0, ""learning_rate"": 0.05, ""min_data_in_leaf"": 100, ""num_leaves"": 63}",42,0.82048,0.00253,0.82043,0.82316,642,483,oof_lgb_f1_a.npy,test_lgb_f1_a.npy,0c18aa668fc4236a18023e3f187b2daf18a3a1315730d557da85b2f27530b3ca,4aa976c063c63e5cf1f52375eceae7fd6be71fee9570f46982b227d2a5c266ba,done
+xgb_f1_a,xgb,F1,binary,"{""colsample_bytree"": 0.8, ""learning_rate"": 0.05, ""max_depth"": 6, ""min_child_weight"": 10, ""reg_lambda"": 1.0, ""subsample"": 0.8}",42,0.83085,0.00241,0.83074,0.83362,642,1044,oof_xgb_f1_a.npy,test_xgb_f1_a.npy,3ebccc55ca89820546783c0dd19203836a08a570c31103b5159f5fdd01af2057,7531094b1e0782f4de832a4987d17010c850270696f9ffb17a25dc0fb8d765bc,done

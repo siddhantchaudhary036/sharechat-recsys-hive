@@ -1,0 +1,80 @@
+{
+ "arm": "A3_ple",
+ "fold": "K3",
+ "seed": 1,
+ "cfg": {
+  "enc": "ple",
+  "arch": "muse",
+  "self_excl": true,
+  "bank_frac": 1.0,
+  "refresh": 0,
+  "cand_frac": 0.5,
+  "eval_eps": [],
+  "epochs": 6,
+  "batch": 512,
+  "lr": 0.001,
+  "wd": 0.0001,
+  "bpr": 0.3,
+  "dropout": 0.1,
+  "k": 50,
+  "emb_dim": 64,
+  "hidden": 256,
+  "d_ple": 8,
+  "d_main": 128,
+  "d_block": 256,
+  "n_enc": 0,
+  "n_pred": 1,
+  "ctx_drop": 0.0,
+  "dropout1": 0.0,
+  "sched": "cos",
+  "emb": false,
+  "cats": false,
+  "d_embproj": 16,
+  "d_cat": 8,
+  "rstats": false,
+  "causal": false,
+  "min_hist": 2000
+ },
+ "cfg_hash": "9b318f00",
+ "hist": [
+  {
+   "epoch": 0,
+   "loss": 0.3445957601070404,
+   "auc": null,
+   "t": 284
+  },
+  {
+   "epoch": 1,
+   "loss": 0.28427260366519563,
+   "auc": null,
+   "t": 610
+  },
+  {
+   "epoch": 2,
+   "loss": 0.27319633843752306,
+   "auc": null,
+   "t": 938
+  },
+  {
+   "epoch": 3,
+   "loss": 0.26351732910696557,
+   "auc": null,
+   "t": 1271
+  },
+  {
+   "epoch": 4,
+   "loss": 0.2602758393861328,
+   "auc": null,
+   "t": 1567
+  },
+  {
+   "epoch": 5,
+   "loss": 0.25706150822672014,
+   "auc": 0.8327872897301729,
+   "t": 2025
+  }
+ ],
+ "last": 0.8327872897301729,
+ "best": 0.8327872897301729,
+ "pred_sha": "cd311b3be8cd"
+}

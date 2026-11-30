@@ -1,0 +1,95 @@
+Note that running a local entrypoint in detached mode only keeps the last triggered Modal function alive after the parent process has been killed or disconnected.
+✓ Initialized. View run at 
+https://modal.com/apps/siddhantchaudhary036/main/ap-t5N9EWuY8RQuCkYN9mJTua
+✓ Created objects.
+├── 🔨 Created mount 
+│   ~\Downloads\ML-Competitions\sharechat-recsys\work\cv\modal_cv.
+│   py
+├── 🔨 Created mount 
+│   ~\Downloads\ML-Competitions\sharechat-recsys\work\cv\cv_harnes
+│   s.py
+└── 🔨 Created function run_cv.
+config: {"tag": "B_base_ids_geo_raw", "groups": ["base_numeric", "ids_categorical", "emb_geometry", "emb_raw"]}
+loaded n=1537638 numeric=585 str=22 missing_flags=215 te_cols=['feature5', 'feature18', 'feature24', 'feature23', 'feature6', 'feature20', 'feature9', 'feature12'] pos_rate=0.0498 19s
+static group emb_geometry: (1537638, 35)
+static group emb_raw: (1537638, 448)
+static group base_numeric: (1537638, 585)
+static group ids_categorical: (1537638, 22)
+full Dataset built: (1537638, 1090)
+Training until validation scores don't improve for 200 rounds
+[200]   valid_0's auc: 0.817942
+Early stopping, best iteration is:
+[64]    valid_0's auc: 0.820848
+[fold0] AUC=0.82085 best_iter=64 nfeat=1090
+Training until validation scores don't improve for 200 rounds
+[200]   valid_0's auc: 0.813505
+Early stopping, best iteration is:
+[71]    valid_0's auc: 0.815777
+[fold1] AUC=0.81578 best_iter=71 nfeat=1090
+Training until validation scores don't improve for 200 rounds
+[200]   valid_0's auc: 0.817444
+Early stopping, best iteration is:
+[63]    valid_0's auc: 0.820637
+[fold2] AUC=0.82064 best_iter=63 nfeat=1090
+Training until validation scores don't improve for 200 rounds
+[200]   valid_0's auc: 0.818042
+Early stopping, best iteration is:
+[54]    valid_0's auc: 0.822107
+[fold3] AUC=0.82211 best_iter=54 nfeat=1090
+Training until validation scores don't improve for 200 rounds
+[200]   valid_0's auc: 0.819127
+Early stopping, best iteration is:
+[62]    valid_0's auc: 0.82283
+[fold4] AUC=0.82283 best_iter=62 nfeat=1090
+CV B_base_ids_geo_raw: mean=0.82044 ± 0.00247 OOF=0.82045
+Training until validation scores don't improve for 200 rounds
+[200]   valid_0's auc: 0.820324
+Early stopping, best iteration is:
+[62]    valid_0's auc: 0.823512
+[tail-OOT] AUC=0.82351 best_iter=62 nfeat=1090
+regime split B_base_ids_geo_raw: tail top=0.86497 rest=0.78859 share_top=0.443
+DONE B_base_ids_geo_raw cv=0.82044±0.00247 tail=0.82351 elapsed=718s
+
+config: {"tag": "B_base_ids_geo_raw", "groups": ["base_numeric", "ids_categorical", "emb_geometry", "emb_raw"]}
+loaded n=1537638 numeric=585 str=22 missing_flags=215 te_cols=['feature5', 'feature18', 'feature24', 'feature23', 'feature6', 'feature20', 'feature9', 'feature12'] pos_rate=0.0498 19s
+static group emb_geometry: (1537638, 35)
+static group emb_raw: (1537638, 448)
+static group base_numeric: (1537638, 585)
+static group ids_categorical: (1537638, 22)
+full Dataset built: (1537638, 1090)
+Training until validation scores don't improve for 200 rounds
+[200]	valid_0's auc: 0.817942
+Early stopping, best iteration is:
+[64]	valid_0's auc: 0.820848
+[fold0] AUC=0.82085 best_iter=64 nfeat=1090
+Training until validation scores don't improve for 200 rounds
+[200]	valid_0's auc: 0.813505
+Early stopping, best iteration is:
+[71]	valid_0's auc: 0.815777
+[fold1] AUC=0.81578 best_iter=71 nfeat=1090
+Training until validation scores don't improve for 200 rounds
+[200]	valid_0's auc: 0.817444
+Early stopping, best iteration is:
+[63]	valid_0's auc: 0.820637
+[fold2] AUC=0.82064 best_iter=63 nfeat=1090
+Training until validation scores don't improve for 200 rounds
+[200]	valid_0's auc: 0.818042
+Early stopping, best iteration is:
+[54]	valid_0's auc: 0.822107
+[fold3] AUC=0.82211 best_iter=54 nfeat=1090
+Training until validation scores don't improve for 200 rounds
+[200]	valid_0's auc: 0.819127
+Early stopping, best iteration is:
+[62]	valid_0's auc: 0.82283
+[fold4] AUC=0.82283 best_iter=62 nfeat=1090
+CV B_base_ids_geo_raw: mean=0.82044 ± 0.00247 OOF=0.82045
+Training until validation scores don't improve for 200 rounds
+[200]	valid_0's auc: 0.820324
+Early stopping, best iteration is:
+[62]	valid_0's auc: 0.823512
+[tail-OOT] AUC=0.82351 best_iter=62 nfeat=1090
+regime split B_base_ids_geo_raw: tail top=0.86497 rest=0.78859 share_top=0.443
+DONE B_base_ids_geo_raw cv=0.82044±0.00247 tail=0.82351 elapsed=718s
+
+✓ App completed. View run at 
+https://modal.com/apps/siddhantchaudhary036/main/ap-t5N9EWuY8RQuCkYN9mJTua

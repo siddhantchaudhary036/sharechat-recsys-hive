@@ -1,0 +1,21 @@
+{
+  "id": "kunalinfinite/sharechat-fast-xgb-v3-targeted-interactions",
+  "id_no": 145640784,
+  "title": "sharechat_fast_xgb_v3_targeted_interactions",
+  "code_file": "sharechat-fast-xgb-v3-targeted-interactions.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "sharechat"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:0717e81990be591f8c5f98f033d29ab23e9ffde057e5b3a6bd4371f93969e962",
+  "machine_shape": "NvidiaTeslaT4"
+}

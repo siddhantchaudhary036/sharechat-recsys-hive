@@ -1,0 +1,20 @@
+V2 rebuilt 0.841932 = record 0.841932  (3s)
+mini101_bag: 3 full-refit seeds
+miniraw101_bag: 2 full-refit seeds
+minitop250_bag: 3 full-refit seeds
+corrected_cat_bag: 2 full-refit seeds
+test rebuild of FINAL23c: max |diff| 2.22e-16  (15s)
+caruana 63s
+hill 79s
+
+method (fit h1 -> score h2)   dh1(in)       dh2 h2blk+      boot dh2 2.5/97.5   P>0 legs
+equal (FINAL23c)       +0.000000 +0.000000    0/4 [+0.000000,+0.000000]  0.00   23
+caruana 60             +0.000184 +0.000047    3/4 [-0.000061,+0.000139]  0.83   10
+hill from eq           +0.000178 +0.000049    3/4 [-0.000050,+0.000141]  0.83   23
+50/50 caruana+eq       +0.000104 +0.000037    3/4 [-0.000017,+0.000082]  0.91   23
+50/50 hill+eq          +0.000101 +0.000039    3/4 [-0.000011,+0.000085]  0.93   23
+
+pick (max h2 bootstrap 2.5% bound): 50/50 hill+eq
+wrote out\ensemble\FINAL23c_w.csv sha256 1d704ba4c712  spearman vs FINAL23c 0.999951  V2 0.842004
+weights: minitop250_bag 0.091, fwbag 0.091, miniraw101_bag 0.077, n1bA 0.077, B_fw54 0.074, tabm_raw48 0.065, dart 0.065, corrected_cat_bag 0.056, tabm_raw42 0.056, tabm_rawple 0.049, A_fw54 0.025, cb 0.024, lgb31ord 0.024, fw54 0.023, stablecore 0.023, tabm_ple32 0.023, negds 0.023, mini101_bag 0.023, drift_pruned 0.023, tabm_ple 0.023, nn 0.022, tf 0.022, realmlp 0.022
+total 149s

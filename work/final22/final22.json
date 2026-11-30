@@ -1,0 +1,49 @@
+{
+ "file": "out\\final22\\FINAL22_drop3arsenxgb_fw54.csv",
+ "sha256": "ba4cea01402854bf920527fab449615e1b07a6e7162a95fd98b5443171bc511c",
+ "legs": [
+  "cb",
+  "nn",
+  "tf",
+  "lgb31ord",
+  "mini101_bag",
+  "miniraw101_bag",
+  "minitop250_bag",
+  "corrected_cat_bag",
+  "tabm_ple",
+  "tabm_ple32",
+  "tabm_rawple",
+  "tabm_raw42",
+  "tabm_raw48",
+  "realmlp",
+  "drift_pruned",
+  "bagcs",
+  "negds",
+  "stablecore",
+  "dart",
+  "n1bA",
+  "n1bB",
+  "fw54"
+ ],
+ "dropped": [
+  "corrected_d5",
+  "corrected_d8",
+  "d3_101_bag"
+ ],
+ "added": [
+  "fw54"
+ ],
+ "v2": 0.841910317804576,
+ "h1": 0.8409995016470135,
+ "h2": 0.8421008375009645,
+ "d_vs_24": 4.482963224694547e-05,
+ "blocks_up_vs_24": 8,
+ "sp_vs_1_all_eq": 0.9997714834368693,
+ "sp_vs_24": 0.9999716794967007,
+ "range": [
+  4.667132837307946e-05,
+  0.6342910674775154
+ ],
+ "mean": 0.04932214544404048,
+ "rebuild24_maxdiff": 9.996344030316351e-17
+}

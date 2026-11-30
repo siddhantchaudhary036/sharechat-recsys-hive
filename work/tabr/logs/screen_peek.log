@@ -1,0 +1,28 @@
+18:10:12 prep F=1000000: 795 feats, 5 miss flags, 1.1 min
+18:11:24 K3 seed 0 epoch 0: loss 0.2875 auc None (1.1 min)
+18:12:35 K3 seed 0 epoch 1: loss 0.2718 auc None (2.3 min)
+18:13:46 K3 seed 0 epoch 2: loss 0.2698 auc None (3.5 min)
+18:15:49 K3 seed 0 epoch 3: loss 0.2664 auc 0.8377983556165003 (5.6 min)
+18:17:50 K3 seed 0 epoch 4: loss 0.2636 auc 0.8374717916203697 (7.6 min)
+18:19:51 K3 seed 0 epoch 5: loss 0.2615 auc 0.8381231255850484 (9.6 min)
+18:21:04 K3 seed 1 epoch 0: loss 0.2889 auc None (1.1 min)
+18:22:15 K3 seed 1 epoch 1: loss 0.2709 auc None (2.3 min)
+18:23:27 K3 seed 1 epoch 2: loss 0.2670 auc None (3.5 min)
+18:25:28 K3 seed 1 epoch 3: loss 0.2659 auc 0.8384825984593403 (5.5 min)
+18:27:29 K3 seed 1 epoch 4: loss 0.2642 auc 0.8385900024391464 (7.5 min)
+18:29:30 K3 seed 1 epoch 5: loss 0.2616 auc 0.8386679481411863 (9.6 min)
+18:29:35 job done: {'fold': 'K3', 'status': 'ok', 'auc': {0: [None, None, None, 0.8377983556165003, 0.8374717916203697, 0.8381231255850484], 1: [None, None, None, 0.8384825984593403, 0.8385900024391464, 0.8386679481411863]}}
+18:30:24 prep F=1150000: 795 feats, 5 miss flags, 0.8 min
+18:31:53 V2 seed 0 epoch 0: loss 0.2848 auc None (1.4 min)
+18:33:26 V2 seed 0 epoch 1: loss 0.2707 auc None (3.0 min)
+18:34:57 V2 seed 0 epoch 2: loss 0.2677 auc None (4.5 min)
+18:37:11 V2 seed 0 epoch 3: loss 0.2651 auc 0.8377743298202803 (6.7 min)
+18:39:25 V2 seed 0 epoch 4: loss 0.2625 auc 0.8382055006018897 (9.0 min)
+18:41:40 V2 seed 0 epoch 5: loss 0.2606 auc 0.838350463609415 (11.2 min)
+18:43:14 V2 seed 1 epoch 0: loss 0.2852 auc None (1.5 min)
+18:44:46 V2 seed 1 epoch 1: loss 0.2691 auc None (3.0 min)
+18:46:17 V2 seed 1 epoch 2: loss 0.2673 auc None (4.5 min)
+18:48:32 V2 seed 1 epoch 3: loss 0.2640 auc 0.8392756475466825 (6.8 min)
+18:50:47 V2 seed 1 epoch 4: loss 0.2630 auc 0.8387420456438657 (9.0 min)
+18:53:01 V2 seed 1 epoch 5: loss 0.2611 auc 0.8391349655664565 (11.2 min)
+18:53:07 job done: {'fold': 'V2', 'status': 'ok', 'auc': {0: [None, None, None, 0.8377743298202803, 0.8382055006018897, 0.838350463609415], 1: [None, None, None, 0.8392756475466825, 0.8387420456438657, 0.8391349655664565]}}

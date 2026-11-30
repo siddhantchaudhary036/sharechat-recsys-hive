@@ -1,0 +1,27 @@
+[     6s] K3 probe(nn) [0.83922 0.83819]
+~\AppData\Local\Programs\Python\Python312\Lib\site-packages\joblib\externals\loky\backend\context.py:136: UserWarning: Could not find the number of physical cores for the following reason:
+[WinError 2] The system cannot find the file specified
+Returning the number of logical cores instead. You can silence this warning by setting LOKY_MAX_CPU_COUNT to the number of cores you want to use.
+  warnings.warn(
+  File "~\AppData\Local\Programs\Python\Python312\Lib\site-packages\joblib\externals\loky\backend\context.py", line 257, in _count_physical_cores
+    cpu_info = subprocess.run(
+               ^^^^^^^^^^^^^^^
+  File "~\AppData\Local\Programs\Python\Python312\Lib\subprocess.py", line 548, in run
+    with Popen(*popenargs, **kwargs) as process:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~\AppData\Local\Programs\Python\Python312\Lib\subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "~\AppData\Local\Programs\Python\Python312\Lib\subprocess.py", line 1538, in _execute_child
+    hp, ht, pid, tid = _winapi.CreateProcess(executable, args,
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[    30s] k=64: valid AUC  user-cluster TE 0.6518 | video-cluster TE 0.6325 | pair TE 0.7022
+[    38s] ucl_te_k64                   delta -0.00040  (-0.00035, -0.00045)
+[    48s] vcl_te_k64                   delta -0.00023  (-0.00028, -0.00018)
+[    57s] pair_cl_te_k64               delta -0.00030  (-0.00029, -0.00030)
+[    66s] all_cl_te_k64                delta -0.00044  (-0.00044, -0.00044)
+[   137s] k=256: valid AUC  user-cluster TE 0.6679 | video-cluster TE 0.6669 | pair TE 0.7045
+[   145s] ucl_te_k256                  delta -0.00028  (-0.00038, -0.00018)
+[   154s] vcl_te_k256                  delta -0.00029  (-0.00036, -0.00021)
+[   163s] pair_cl_te_k256              delta -0.00052  (-0.00051, -0.00054)
+[   177s] all_cl_te_k256               delta -0.00029  (-0.00034, -0.00024)
+[   177s] done

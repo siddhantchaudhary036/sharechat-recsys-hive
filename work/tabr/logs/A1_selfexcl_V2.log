@@ -1,0 +1,7 @@
+arm A1_selfexcl cfg f98dcb73: {"self_excl": true}
+  V2 s0 ep0: loss 0.3016 auc None (135s)
+  V2 s0 ep1: loss 0.2701 auc None (270s)
+  V2 s0 ep2: loss 0.2601 auc None (400s)
+  V2 s0 ep3: loss 0.2570 auc None (534s)
+  V2 s0 ep4: loss 0.2518 auc None (678s)
+  V2 s0 ep5: loss 0.2467 auc 0.8271925194152265 (861s)

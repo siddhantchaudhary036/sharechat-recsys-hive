@@ -1,0 +1,3 @@
+arm A8_ple_refresh cfg bdd0fd77: {"enc": "ple", "self_excl": true, "bank_frac": 1.0, "refresh": 100, "cand_frac": 0.5}
+  K3 s0 ep0: loss 0.3403 auc None (552s)
+  K3 s0 ep1: loss 0.2828 auc None (884s)

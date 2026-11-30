@@ -1,0 +1,57 @@
+fitting on h1 ...
+  caruana prob 86s
+  caruana rank 141s
+  bagged caruana 248s
+  optuna 333s
+  hill 357s
+
+method (fit h1 -> score h2)                dh1(in)       dh2 h2 blk+             boot dh2 95%   P>0 #legs
+eq_prob (ref)                            +0.000000 -0.000000     0/4 [+0.000000,+0.000000]  0.00    24
+eq_rank                                  -0.000026 -0.000037     2/4 [-0.000080,+0.000012]  0.06    24
+hand: drop3                              +0.000025 +0.000053     4/4 [+0.000011,+0.000092]  1.00    21
+hand: n1bA x2                            +0.000010 +0.000017     2/4 [+0.000002,+0.000031]  0.99    24
+hand: drop3 + n1bA,n1bB,stablecore x2    +0.000045 +0.000064     4/4 [+0.000028,+0.000099]  1.00    21
+caruana prob                             +0.000215 +0.000116     3/4 [-0.000021,+0.000219]  0.94    11
+caruana rank                             +0.000215 +0.000116     3/4 [-0.000016,+0.000249]  0.94    10
+caruana prob bagged x5                   +0.000200 +0.000106     3/4 [-0.000001,+0.000209]  0.97    16
+optuna TPE prob (300)                    +0.000127 +0.000049     3/4 [-0.000055,+0.000137]  0.79    24
+hill-climb prob from eq                  +0.000210 +0.000129     3/4 [+0.000006,+0.000226]  0.98    24
+50/50 shrink: caruana prob + eq          +0.000127 +0.000080     4/4 [+0.000012,+0.000129]  0.98    24
+50/50 shrink: optuna + eq                +0.000076 +0.000038     3/4 [-0.000012,+0.000082]  0.86    24
+(scored at 465s)
+
+caruana prob weights (h1 fit): minitop250_bag 0.167, n1bA 0.148, tabm_raw48 0.111, dart 0.111, miniraw101_bag 0.093, corrected_cat_bag 0.093, n1bB 0.093, tabm_raw42 0.074, negds 0.056, tabm_rawple 0.037, stablecore 0.018
+
+caruana prob bagged x5 weights (h1 fit): minitop250_bag 0.174, tabm_raw48 0.105, dart 0.104, n1bA 0.101, miniraw101_bag 0.083, corrected_cat_bag 0.068, stablecore 0.068, tabm_raw42 0.063, negds 0.061, tabm_rawple 0.051, n1bB 0.045, lgb31ord 0.032, drift_pruned 0.019, cb 0.011, tabm_ple32 0.011, mini101_bag 0.005
+
+optuna TPE prob (300) weights (h1 fit): tabm_raw42 0.122, n1bA 0.114, dart 0.112, miniraw101_bag 0.101, cb 0.071, minitop250_bag 0.063, tabm_rawple 0.055, corrected_d8 0.047, tabm_ple32 0.040, mini101_bag 0.037, n1bB 0.032, stablecore 0.032, corrected_cat_bag 0.029, tabm_raw48 0.026, nn 0.020, drift_pruned 0.019, negds 0.015, realmlp 0.014, lgb31ord 0.012, d3_101_bag 0.011, tf 0.011, bagcs 0.010, corrected_d5 0.007, tabm_ple 0.002
+
+hill-climb prob from eq weights (h1 fit): minitop250_bag 0.152, n1bA 0.152, miniraw101_bag 0.122, dart 0.102, tabm_raw48 0.091, corrected_cat_bag 0.076, tabm_raw42 0.076, n1bB 0.065, negds 0.049, tabm_rawple 0.041, stablecore 0.041, bagcs 0.015, cb 0.006, drift_pruned 0.002, lgb31ord 0.002, d3_101_bag 0.001, mini101_bag 0.001, corrected_d5 0.001, corrected_d8 0.001, tabm_ple32 0.001, tf 0.001, nn 0.001, tabm_ple 0.001, realmlp 0.000
+
+per-leg time profile inside V2 (leg AUC - equal-mean AUC per bucket; hrs max 13.2); slope per 10 h:
+  tf                 [-0.00339, -0.00213, -0.00102, -0.00214, -0.00165]  slope/10h +0.00120
+  tabm_raw42         [-0.00223, -0.00157, -0.00184, -0.00053, -0.00173]  slope/10h +0.00063
+  nn                 [-0.00204, -0.00155, -0.0016, -0.00155, -0.0013]  slope/10h +0.00057
+  mini101_bag        [-0.00156, -0.00044, -0.00063, -0.00061, -0.00065]  slope/10h +0.00056
+  tabm_ple           [-0.00209, -0.00216, -0.00233, -0.0013, -0.00181]  slope/10h +0.00052
+  realmlp            [-0.00162, -0.00241, -0.0034, -0.00154, -0.00161]  slope/10h +0.00049
+  miniraw101_bag     [-0.00134, -0.00108, -0.00096, -0.001, -0.00102]  slope/10h +0.00025
+  tabm_raw48         [-0.00145, -0.00152, -0.00095, -0.00061, -0.00149]  slope/10h +0.00019
+  tabm_ple32         [-0.00177, -0.00144, -0.00201, -0.00127, -0.00163]  slope/10h +0.00016
+  minitop250_bag     [-0.00073, -0.00047, -0.00064, -0.00112, -0.00043]  slope/10h +0.00004
+  lgb31ord           [-0.00091, -0.001, -0.00122, -0.00108, -0.00114]  slope/10h -0.00019
+  tabm_rawple        [-0.00181, -0.00218, -0.00178, -0.00151, -0.00228]  slope/10h -0.00019
+  stablecore         [-0.00043, -0.0007, -0.00046, -0.00099, -0.0006]  slope/10h -0.00021
+  corrected_d8       [-0.00101, -0.0013, -0.00172, -0.0014, -0.0015]  slope/10h -0.00037
+  n1bA               [-8e-05, -0.0007, -0.00098, -0.00065, -0.00069]  slope/10h -0.00039
+  d3_101_bag         [-0.00074, -0.00105, -0.0009, -0.0012, -0.00128]  slope/10h -0.00047
+  corrected_d5       [-0.0008, -0.00125, -0.00123, -0.00135, -0.00141]  slope/10h -0.00048
+  negds              [-0.00048, -0.0006, -0.00078, -0.00122, -0.00087]  slope/10h -0.00048
+  corrected_cat_bag  [-0.00156, -0.00153, -0.00193, -0.00143, -0.00224]  slope/10h -0.00054
+  n1bB               [-0.00019, -0.00071, -0.00081, -0.00076, -0.00098]  slope/10h -0.00060
+  drift_pruned       [-0.0003, -0.00096, -0.00086, -0.00126, -0.00107]  slope/10h -0.00065
+  bagcs              [-8e-05, -0.00104, -0.00061, -0.00133, -0.00099]  slope/10h -0.00074
+  cb                 [-0.00148, -0.00175, -0.00186, -0.00192, -0.00245]  slope/10h -0.00085
+  dart               [-0.00132, -0.00268, -0.00195, -0.00208, -0.00275]  slope/10h -0.00089
+
+total 483s -> work/blendlab/results/optimise.json

@@ -1,0 +1,129 @@
+# ShareChat v4 = v1 features + RAW embedding dims (448) + geometry, NO TE/freq; preallocated float32 loader from v3c (v3/v3b OOM'd on float64 upcast). Tail-OOT is v1-style trustworthy.
+# ShareChat v1c — LightGBM all-features, numpy-first loading (v1b OOM'd in pandas).
+# Compliance: no request_id, no cross-row features, no rank transforms.
+import os, gc, time
+import numpy as np
+import pyarrow.parquet as pq
+import pandas as pd
+import lightgbm as lgb
+from sklearn.metrics import roc_auc_score
+
+BASE = "/kaggle/input/competitions/sharechat"
+OUT = "/kaggle/working"
+t0 = time.time()
+
+schema = pq.read_schema(f"{BASE}/train.parquet")
+names = schema.names
+DROP = {"request_id", "watched", "feature15", "id"}
+list_cols = [n for n in names if str(schema.field(n).type).startswith(("list", "large_list", "fixed_size_list"))]
+str_cols = [n for n in names if str(schema.field(n).type) in ("string", "large_string") and n not in DROP]
+num_cols = [n for n in names if n not in DROP and n not in list_cols and n not in str_cols]
+U = [f"feature{i}" for i in range(26, 33)]
+V = [f"feature{i}" for i in range(40, 47)]
+print(f"num={len(num_cols)} str={len(str_cols)} list={len(list_cols)}", flush=True)
+
+def emb_matrix(arr_col):
+    arr = arr_col.combine_chunks()
+    flat = np.asarray(arr.values, dtype=np.float32)
+    n = len(arr)
+    nulls = arr.is_null().to_numpy(zero_copy_only=False)
+    n_valid = int((~nulls).sum())
+    mat = np.zeros((n, flat.size // max(n_valid, 1)), dtype=np.float32)
+    if n_valid:
+        mat[~nulls] = flat.reshape(n_valid, -1)
+    return mat
+
+def load_matrix(path, is_train, cat_maps=None):
+    # v4 loader: preallocated float32 matrix, two table reads (peak-memory safe)
+    n = pq.read_metadata(path).num_rows
+    total = len(num_cols) + len(str_cols) + 14 * 32 + 35
+    X = np.empty((n, total), dtype=np.float32)
+    feat_names, cat_idx = [], []
+    t = pq.read_table(path, columns=list(dict.fromkeys(num_cols + str_cols)))
+    j = 0
+    for c in num_cols:
+        col = t.column(c)
+        if c == "feature1":
+            X[:, j] = (col.cast("int64").to_numpy(zero_copy_only=False) // 1000).astype(np.float32)
+        else:
+            X[:, j] = col.to_numpy(zero_copy_only=False).astype(np.float32, copy=False)
+        feat_names.append(c); j += 1
+    building = cat_maps is None
+    if building:
+        cat_maps = {}
+    for c in str_cols:
+        vals = t.column(c).to_pandas()
+        if building:
+            codes, uniques = pd.factorize(vals, sort=True)
+            cat_maps[c] = uniques
+        else:
+            codes = pd.Categorical(vals, categories=cat_maps[c]).codes
+        X[:, j] = (codes + 1).astype(np.float32)
+        feat_names.append(c); cat_idx.append(j); j += 1
+    del t; gc.collect()
+    t = pq.read_table(path, columns=list_cols)
+    for u, v in zip(U, V):
+        um, vm = emb_matrix(t.column(u)), emb_matrix(t.column(v))
+        X[:, j:j + 32] = um; feat_names += [f"{u}d{i}" for i in range(32)]; j += 32
+        X[:, j:j + 32] = vm; feat_names += [f"{v}d{i}" for i in range(32)]; j += 32
+        dot = np.einsum("ij,ij->i", um, vm)
+        nu = np.linalg.norm(um, axis=1); nv = np.linalg.norm(vm, axis=1)
+        k = u[-2:]
+        geo = [dot, dot / (nu * nv + 1e-6), np.sqrt(np.maximum(((um - vm) ** 2).sum(axis=1), 0)), nu, nv]
+        for gname, g in zip(["dot", "cos", "l2", "nu", "nv"], geo):
+            X[:, j] = g.astype(np.float32); feat_names.append(f"{gname}{k}"); j += 1
+        del um, vm
+    del t; gc.collect()
+    assert j == total, (j, total)
+    y = None
+    if is_train:
+        y = pq.read_table(path, columns=["watched"]).column("watched").to_numpy(zero_copy_only=False).astype(np.int8)
+    return X, y, feat_names, cat_idx, cat_maps
+
+print("loading train...", flush=True)
+X, y, feat_names, cat_idx, cat_maps = load_matrix(f"{BASE}/train.parquet", True)
+print("train", X.shape, X.dtype, f"{time.time()-t0:.0f}s", flush=True)
+# f19_present: shared feature19/feature21 missingness flag (code 0 == was null)
+j19 = feat_names.index("feature19")
+X = np.column_stack([X, (X[:, j19] == 0).astype(np.float32)])
+feat_names.append("f19_present")
+
+# v4: NO target/frequency encoding (v2 TE regressed on public: OOT 0.87338 -> public 0.79559)
+
+cut = np.quantile(X[:, f1], 0.8333)
+tr_idx = X[:, f1] <= cut; va_idx = ~tr_idx
+print(f"split train={tr_idx.sum()} valid={va_idx.sum()}", flush=True)
+
+params = dict(objective="binary", metric="auc", learning_rate=0.05,
+              num_leaves=127, min_data_in_leaf=80, feature_fraction=0.75,
+              bagging_fraction=0.8, bagging_freq=1, lambda_l2=1.0,
+              num_threads=4, seed=42, verbose=-1)
+dtr = lgb.Dataset(X[tr_idx], label=y[tr_idx], categorical_feature=cat_idx, feature_name=feat_names)
+dva = lgb.Dataset(X[va_idx], label=y[va_idx], reference=dtr)
+model = lgb.train(params, dtr, num_boost_round=5000, valid_sets=[dva],
+                  callbacks=[lgb.early_stopping(250), lgb.log_evaluation(100)])
+pred_va = model.predict(X[va_idx], num_iteration=model.best_iteration)
+auc = roc_auc_score(y[va_idx], pred_va)
+print(f"OOF-OOT AUC v4: {auc:.5f} best_iter={model.best_iteration}", flush=True)
+del dtr, dva, pred_va; gc.collect()
+
+full = lgb.Dataset(X, label=y, categorical_feature=cat_idx, feature_name=feat_names)
+model_full = lgb.train(params, full, num_boost_round=int(model.best_iteration * 1.1))
+del full, X; gc.collect()
+
+print("loading test...", flush=True)
+Xt, _, _, _, _ = load_matrix(f"{BASE}/test.parquet", False, cat_maps=cat_maps)
+print("test base", Xt.shape, f"{time.time()-t0:.0f}s", flush=True)
+Xt = np.column_stack([Xt, (Xt[:, j19] == 0).astype(np.float32)])
+test_pred = np.clip(model_full.predict(Xt), 0.001, 0.999)
+sub = pd.read_csv(f"{BASE}/sample_submission.csv")
+assert len(sub) == len(test_pred), (len(sub), len(test_pred))
+sub["watched"] = test_pred
+sub.to_csv(f"{OUT}/submission.csv", index=False)
+imp = pd.Series(model_full.feature_importance(importance_type="gain"), index=feat_names).sort_values(ascending=False)
+with open(f"{OUT}/v4_metrics.txt", "w") as f:
+    f.write(f"OOF-OOT AUC v4: {auc:.5f}\nbest_iter={model.best_iteration}\n")
+    f.write("top30 gain:\n" + imp.head(30).to_string() + "\n")
+    f.write(f"pred mean={test_pred.mean():.4f} std={test_pred.std():.4f}\n")
+print("top30:\n", imp.head(30).to_string(), flush=True)
+print(f"DONE v4 AUC={auc:.5f} elapsed={time.time()-t0:.0f}s", flush=True)

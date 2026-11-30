@@ -1,0 +1,31 @@
+loaded fit (1150000, 1066) cats 22 valid (387638, 1066) in 25s
+A_verbatim ep  0 lr 0.06465 loss 0.13278 (main 0.11837 grp 0.02583 aux 0.04456) V2 AUC 0.82949 17s
+A_verbatim ep  1 lr 0.06288 loss 0.12426 (main 0.11030 grp 0.02350 aux 0.04375) V2 AUC 0.82679 15s
+A_verbatim ep  2 lr 0.05779 loss 0.12497 (main 0.11104 grp 0.02309 aux 0.04376) V2 AUC 0.82522 15s
+A_verbatim ep  3 lr 0.04999 loss 0.12514 (main 0.11111 grp 0.02393 aux 0.04385) V2 AUC 0.83065 15s
+A_verbatim ep  4 lr 0.04042 loss 0.12354 (main 0.10964 grp 0.02312 aux 0.04364) V2 AUC 0.83118 15s
+A_verbatim ep  5 lr 0.03023 loss 0.12261 (main 0.10880 grp 0.02248 aux 0.04357) V2 AUC 0.83130 15s
+A_verbatim ep  6 lr 0.02066 loss 0.12138 (main 0.10757 grp 0.02284 aux 0.04344) V2 AUC 0.83158 15s
+A_verbatim ep  7 lr 0.01286 loss 0.12076 (main 0.10695 grp 0.02301 aux 0.04337) V2 AUC 0.83316 15s
+A_verbatim ep  8 lr 0.00777 loss 0.11972 (main 0.10593 grp 0.02304 aux 0.04330) V2 AUC 0.83500 15s
+A_verbatim ep  9 lr 0.00600 loss 0.11935 (main 0.10563 grp 0.02239 aux 0.04327) V2 AUC 0.83499 15s
+Traceback (most recent call last):
+  File "/root/hct_core.py", line 286, in run_arms
+    res.append(train_arm(a, D, f"{out_root}/{a}", device, sched, commit))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/hct_core.py", line 226, in train_arm
+    avg = avg or AveragedModel(net); avg.update_parameters(net); swa_sched.step()
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/torch/optim/swa_utils.py", line 273, in update_parameters
+    multi_avg_fn(
+  File "/usr/local/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 116, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/torch/optim/swa_utils.py", line 70, in swa_update
+    torch._foreach_addcdiv_(
+RuntimeError: Integer division with addcdiv is no longer supported, and in a future  release addcdiv will perform a true division of tensor1 and tensor2. The historic addcdiv behavior can be implemented as (input + value * torch.trunc(tensor1 / tensor2)).to(input.dtype) for integer inputs and as (input + value * tensor1 / tensor2) for float inputs. The future addcdiv behavior is just the latter implementation: (input + value * tensor1 / tensor2), for all dtypes.
+
+B_bce ep  0 lr 0.06465 loss 0.17123 (main 0.17123 grp 0.00000 aux 0.00000) V2 AUC 0.82861 10s
+B_bce ep  1 lr 0.06288 loss 0.16514 (main 0.16514 grp 0.00000 aux 0.00000) V2 AUC 0.82683 10s
+Stopping app - user stopped from CLI.
+Runner terminated.

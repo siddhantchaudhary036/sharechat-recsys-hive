@@ -1,0 +1,55 @@
+{
+  "tag": "lgb_f2_b",
+  "lib": "lgb",
+  "fset": "F2",
+  "groups": [
+    "base_numeric",
+    "ids_categorical",
+    "emb_geometry",
+    "emb_raw"
+  ],
+  "params": {
+    "learning_rate": 0.03,
+    "num_leaves": 127,
+    "min_data_in_leaf": 100,
+    "feature_fraction": 0.8,
+    "bagging_fraction": 0.8,
+    "bagging_freq": 1,
+    "lambda_l2": 1.0,
+    "seed": 42
+  },
+  "folds": [
+    {
+      "fold": 0,
+      "auc": 0.8201515958203294,
+      "best_iter": 88
+    },
+    {
+      "fold": 1,
+      "auc": 0.8150757524287062,
+      "best_iter": 86
+    },
+    {
+      "fold": 2,
+      "auc": 0.8191556225752507,
+      "best_iter": 84
+    },
+    {
+      "fold": 3,
+      "auc": 0.8205091701311863,
+      "best_iter": 77
+    },
+    {
+      "fold": 4,
+      "auc": 0.8225085594226473,
+      "best_iter": 72
+    }
+  ],
+  "cv_mean": 0.8194801400756241,
+  "cv_std": 0.0024570316060703854,
+  "oof_auc": 0.8194816571566692,
+  "tail_oot_auc": 0.8220068402972194,
+  "full_rounds": 92,
+  "n_features": 1090,
+  "elapsed_s": 1191
+}

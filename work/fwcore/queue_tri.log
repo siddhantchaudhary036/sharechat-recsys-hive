@@ -1,0 +1,8 @@
+﻿23:26:03 spawned 6
+23:28:37 tri530_s10 {'auc': 0.8404785908058151, 'h1': 0.8397436864721961, 'h2': 0.8405128536055833, 'iters': 347, 'rounds': None, 'test_mean': 0.04938086122274399, 'error': None}
+23:28:37 tri15_s11 {'auc': 0.840480636006567, 'h1': 0.8395351676981033, 'h2': 0.8407452064071813, 'iters': 306, 'rounds': None, 'test_mean': 0.04937206208705902, 'error': None}
+23:28:50 tri541_s12 {'auc': 0.8405582831973711, 'h1': 0.8399063744208326, 'h2': 0.840458640378962, 'iters': 402, 'rounds': None, 'test_mean': 0.04945330321788788, 'error': None}
+23:29:04 FULL_tri541_s12 {'auc': None, 'h1': None, 'h2': None, 'iters': None, 'rounds': 420, 'test_mean': 0.04913302883505821, 'error': None}
+23:29:15 FULL_tri530_s10 {'auc': None, 'h1': None, 'h2': None, 'iters': None, 'rounds': 420, 'test_mean': 0.049076203256845474, 'error': None}
+23:29:16 FULL_tri15_s11 {'auc': None, 'h1': None, 'h2': None, 'iters': None, 'rounds': 420, 'test_mean': 0.049139153212308884, 'error': None}
+queue done

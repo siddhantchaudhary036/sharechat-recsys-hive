@@ -1,0 +1,13 @@
+20:38:12 FULL seed 0 epoch 0: loss 0.2809 auc None order_diff None (2.6 min)
+20:40:50 FULL seed 0 epoch 1: loss 0.2679 auc None order_diff None (5.2 min)
+20:43:32 FULL seed 0 epoch 2: loss 0.2661 auc None order_diff None (7.9 min)
+20:46:17 FULL seed 0 epoch 3: loss 0.2643 auc None order_diff None (10.6 min)
+20:49:01 FULL seed 0 epoch 4: loss 0.2618 auc None order_diff None (13.4 min)
+21:05:50 FULL seed 0 epoch 5: loss 0.2604 auc None order_diff 1.080334186553955e-06 (30.2 min)
+21:08:28 FULL seed 1 epoch 0: loss 0.2791 auc None order_diff None (2.5 min)
+21:11:05 FULL seed 1 epoch 1: loss 0.2669 auc None order_diff None (5.2 min)
+21:13:43 FULL seed 1 epoch 2: loss 0.2651 auc None order_diff None (7.8 min)
+21:16:25 FULL seed 1 epoch 3: loss 0.2633 auc None order_diff None (10.5 min)
+21:19:11 FULL seed 1 epoch 4: loss 0.2621 auc None order_diff None (13.3 min)
+21:35:57 FULL seed 1 epoch 5: loss 0.2590 auc None order_diff 5.960464477539063e-08 (30.0 min)
+21:36:02 job done: {'fold': 'FULL', 'status': 'ok', 'auc': {0: [None, None, None, None, None, None], 1: [None, None, None, None, None, None]}}

@@ -1,0 +1,13 @@
+{
+ "note": "printed by lr_local.py step 1 (2026-11-25 ~14:00); the run was killed by a 1200 s timeout in step 2 (CPU shared), so the json was saved from the printout. Step 2 superseded by smoke_local.py.",
+ "lr_fit_auc": 0.8093566238014469,
+ "lr_v2_auc": 0.8109648223129895,
+ "dots_only_v2": 0.7286805368414961,
+ "n_iter": 37,
+ "intercept": -3.6464877128601074,
+ "v2_mean_pred": 0.049714088439941406,
+ "v2_mean_y": 0.04887291751582662,
+ "fit_mean_pred": 0.05009211227297783,
+ "fit_mean_y": 0.05009391304347826,
+ "smoke_ctrl_partial": {"auc": 0.827499822210844, "best_iter": 74}
+}

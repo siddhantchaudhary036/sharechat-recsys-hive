@@ -1,0 +1,55 @@
+{
+  "tag": "xgb_f3_a",
+  "lib": "xgb",
+  "fset": "F3",
+  "groups": [
+    "base_numeric",
+    "ids_categorical",
+    "emb_geometry",
+    "emb_raw",
+    "te_ids",
+    "freq_ids"
+  ],
+  "params": {
+    "learning_rate": 0.05,
+    "max_depth": 6,
+    "subsample": 0.8,
+    "colsample_bytree": 0.8,
+    "reg_lambda": 1.0,
+    "seed": 42
+  },
+  "folds": [
+    {
+      "fold": 0,
+      "auc": 0.8154018907252817,
+      "best_iter": 495
+    },
+    {
+      "fold": 1,
+      "auc": 0.8106572685830672,
+      "best_iter": 298
+    },
+    {
+      "fold": 2,
+      "auc": 0.8150561524877655,
+      "best_iter": 280
+    },
+    {
+      "fold": 3,
+      "auc": 0.8149546507146497,
+      "best_iter": 318
+    },
+    {
+      "fold": 4,
+      "auc": 0.8176708061149046,
+      "best_iter": 202
+    }
+  ],
+  "cv_mean": 0.8147481537251335,
+  "cv_std": 0.0022734165718951965,
+  "oof_auc": 0.8147609268942186,
+  "tail_oot_auc": 0.8177203691605653,
+  "full_rounds": 341,
+  "n_features": 1106,
+  "elapsed_s": 4158
+}

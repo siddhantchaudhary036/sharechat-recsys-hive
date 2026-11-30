@@ -1,0 +1,17 @@
+V2 rebuilt 0.841932 = record 0.841932  (3s)
+mini101_bag: 3 full-refit seeds
+miniraw101_bag: 2 full-refit seeds
+minitop250_bag: 3 full-refit seeds
+corrected_cat_bag: 2 full-refit seeds
+test rebuild of FINAL23c: max |diff| 2.22e-16  (14s)
+hill h1 35s
+hill h2 61s
+fit h1 -> h2 (hill)      d +0.000049 blocks 3/4 boot [-0.000050,+0.000141] P>0 0.83
+fit h2 -> h1 (hill)      d +0.000001 blocks 2/4 boot [-0.000121,+0.000128] P>0 0.49
+fit h1 -> h2 (50/50)     d +0.000039 blocks 3/4 boot [-0.000011,+0.000085] P>0 0.93
+fit h2 -> h1 (50/50)     d +0.000028 blocks 2/4 boot [-0.000032,+0.000090] P>0 0.78
+honest cross-fit estimate (50/50): +0.000033
+weight corr h1-fit vs h2-fit 0.423; L1 cross-fit vs FINAL23c_w 0.281
+wrote out\ensemble\FINAL23c_xw.csv sha256 f2001c638493 V2(in-sample) 0.842011 sp vs 23c 0.999939 vs 23c_w 0.999981
+weights: minitop250_bag 0.115, miniraw101_bag 0.098, n1bA 0.089, A_fw54 0.060, fwbag 0.060, B_fw54 0.048, realmlp 0.046, corrected_cat_bag 0.045, tabm_raw48 0.044, dart 0.044, tabm_raw42 0.040, stablecore 0.038, tabm_rawple 0.036, tabm_ple32 0.029, fw54 0.024, negds 0.024, nn 0.024, cb 0.023, lgb31ord 0.023, drift_pruned 0.023, tabm_ple 0.023, mini101_bag 0.023, tf 0.022
+total 120s

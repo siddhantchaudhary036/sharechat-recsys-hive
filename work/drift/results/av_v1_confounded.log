@@ -1,0 +1,32 @@
+A. clock columns (|rho with time|>0.9, excluded): {'feature64': 0.9900122377646741, 'feature65': 0.9933731008669188, 'feature77': 0.9784546226644389, 'feature78': 0.9792227728151972, 'feature92': 0.9945612415255741, 'feature97': 0.9966876774429724, 'feature142': 0.9076566473833126, 'feature180': 0.9357855850313881, 'feature323': 0.9900884364386708, 'feature324': 0.9913395025795309, 'feature325': 0.9784573845293215, 'feature326': 0.978432395606868, 'feature327': 0.9946701540730343, 'feature328': 0.9945663409916518, 'feature556': 0.9067863059916882}  [79s]
+B. AV train[60,72h) vs test: OOF AUC 0.9847  [682s]
+   top features by gain:
+   feature3         gain 0.163  1-col AUC 0.396  median tr 13 -> te 10  |rho time| 0.19
+   feature279       gain 0.154  1-col AUC 0.560  median tr 5.717e+04 -> te 3.782e+05  |rho time| 0.16
+   feature264       gain 0.068  1-col AUC 0.483  median tr 913 -> te 4664  |rho time| 0.15
+   feature258       gain 0.066  1-col AUC 0.485  median tr 1.068e+04 -> te 8.667e+04  |rho time| 0.15
+   feature58        gain 0.058  1-col AUC 0.525  median tr 1.791e+09 -> te 1.791e+09  |rho time| 0.05
+   feature261       gain 0.051  1-col AUC 0.545  median tr 7743 -> te 4.788e+04  |rho time| 0.10
+   feature286       gain 0.038  1-col AUC 0.484  median tr 1.036e+05 -> te 4.808e+05  |rho time| 0.09
+   feature282       gain 0.037  1-col AUC 0.532  median tr 2.435e+07 -> te 1.13e+08  |rho time| 0.14
+   feature267       gain 0.036  1-col AUC 0.505  median tr 7 -> te 19  |rho time| 0.23
+   feature265       gain 0.027  1-col AUC 0.483  median tr 1 -> te 1  |rho time| 0.32
+   feature59        gain 0.026  1-col AUC 0.525  median tr 1.791e+12 -> te 1.791e+12  |rho time| 0.05
+   feature237       gain 0.021  1-col AUC 0.511  median tr 2.182e+05 -> te 2.275e+05  |rho time| 0.02
+   feature255       gain 0.021  1-col AUC 0.491  median tr 1.289e+06 -> te 8.683e+06  |rho time| 0.11
+   feature276       gain 0.021  1-col AUC 0.489  median tr 9.342e+05 -> te 5.887e+06  |rho time| 0.13
+   feature273       gain 0.008  1-col AUC 0.497  median tr 4.472e+05 -> te 1.835e+06  |rho time| 0.02
+   feature239       gain 0.005  1-col AUC 0.508  median tr 5.392e+05 -> te 5.658e+05  |rho time| 0.02
+   feature472       gain 0.005  1-col AUC 0.485  median tr 0.3368 -> te 0.3208  |rho time| 0.07
+   feature447       gain 0.005  1-col AUC 0.494  median tr 0.004449 -> te 0.004365  |rho time| 0.01
+   feature471       gain 0.004  1-col AUC 0.471  median tr 0.1991 -> te 0.1967  |rho time| 0.08
+   feature238       gain 0.004  1-col AUC 0.508  median tr 4.913e+05 -> te 5.118e+05  |rho time| 0.02
+   feature521       gain 0.004  1-col AUC 0.484  median tr 14.97 -> te 14.45  |rho time| 0.14
+   feature466       gain 0.003  1-col AUC 0.461  median tr 0.04157 -> te 0.04074  |rho time| 0.07
+   feature454       gain 0.003  1-col AUC 0.582  median tr 0.03099 -> te 0.03154  |rho time| 0.18
+   feature270       gain 0.003  1-col AUC 0.533  median tr 1.855e+05 -> te 9.565e+05  |rho time| 0.09
+   feature457       gain 0.003  1-col AUC 0.482  median tr 0.6122 -> te 0.6148  |rho time| 0.05
+C. drift vs gap
+   tr band [12,18)h gap   0h: AV AUC 1.0000
+
+[exited with code 0]

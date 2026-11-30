@@ -1,0 +1,196 @@
+{
+ "stablecore": {
+  "models": 6,
+  "trees": 11724,
+  "colsample": 0.5,
+  "top": [
+   {
+    "pos": 530,
+    "name": "latent_30_46",
+    "gain_share": 0.2557,
+    "tree_cov": 0.216
+   },
+   {
+    "pos": 15,
+    "name": "feature54",
+    "gain_share": 0.1778,
+    "tree_cov": 0.281
+   },
+   {
+    "pos": 541,
+    "name": "latent_32_43",
+    "gain_share": 0.1173,
+    "tree_cov": 0.154
+   },
+   {
+    "pos": 380,
+    "name": "feature493",
+    "gain_share": 0.0308,
+    "tree_cov": 0.156
+   },
+   {
+    "pos": 348,
+    "name": "feature419",
+    "gain_share": 0.0244,
+    "tree_cov": 0.162
+   },
+   {
+    "pos": 347,
+    "name": "feature418",
+    "gain_share": 0.0194,
+    "tree_cov": 0.099
+   },
+   {
+    "pos": 492,
+    "name": "dot_32_43",
+    "gain_share": 0.0179,
+    "tree_cov": 0.107
+   },
+   {
+    "pos": 281,
+    "name": "feature352",
+    "gain_share": 0.0147,
+    "tree_cov": 0.129
+   },
+   {
+    "pos": 390,
+    "name": "feature503",
+    "gain_share": 0.0145,
+    "tree_cov": 0.137
+   },
+   {
+    "pos": 386,
+    "name": "feature499",
+    "gain_share": 0.0107,
+    "tree_cov": 0.077
+   },
+   {
+    "pos": 14,
+    "name": "feature53",
+    "gain_share": 0.0078,
+    "tree_cov": 0.107
+   },
+   {
+    "pos": 346,
+    "name": "feature417",
+    "gain_share": 0.0078,
+    "tree_cov": 0.074
+   },
+   {
+    "pos": 389,
+    "name": "feature502",
+    "gain_share": 0.0075,
+    "tree_cov": 0.126
+   },
+   {
+    "pos": 111,
+    "name": "feature150",
+    "gain_share": 0.0069,
+    "tree_cov": 0.095
+   },
+   {
+    "pos": 481,
+    "name": "dot_30_46",
+    "gain_share": 0.0063,
+    "tree_cov": 0.114
+   }
+  ]
+ },
+ "bagcs": {
+  "models": 5,
+  "trees": 2111,
+  "colsample": 0.6,
+  "top": [
+   {
+    "pos": 530,
+    "name": "latent_30_46",
+    "gain_share": 0.2905,
+    "tree_cov": 0.329
+   },
+   {
+    "pos": 15,
+    "name": "feature54",
+    "gain_share": 0.198,
+    "tree_cov": 0.395
+   },
+   {
+    "pos": 541,
+    "name": "latent_32_43",
+    "gain_share": 0.1261,
+    "tree_cov": 0.219
+   },
+   {
+    "pos": 568,
+    "name": "pr_feature224_feature196",
+    "gain_share": 0.0227,
+    "tree_cov": 0.194
+   },
+   {
+    "pos": 380,
+    "name": "feature493",
+    "gain_share": 0.0206,
+    "tree_cov": 0.234
+   },
+   {
+    "pos": 492,
+    "name": "dot_32_43",
+    "gain_share": 0.0146,
+    "tree_cov": 0.126
+   },
+   {
+    "pos": 563,
+    "name": "pr_feature223_feature195",
+    "gain_share": 0.0137,
+    "tree_cov": 0.128
+   },
+   {
+    "pos": 281,
+    "name": "feature352",
+    "gain_share": 0.0135,
+    "tree_cov": 0.195
+   },
+   {
+    "pos": 548,
+    "name": "pr_feature223_feature191",
+    "gain_share": 0.0077,
+    "tree_cov": 0.059
+   },
+   {
+    "pos": 111,
+    "name": "feature150",
+    "gain_share": 0.0075,
+    "tree_cov": 0.166
+   },
+   {
+    "pos": 390,
+    "name": "feature503",
+    "gain_share": 0.0068,
+    "tree_cov": 0.149
+   },
+   {
+    "pos": 64,
+    "name": "feature103",
+    "gain_share": 0.0061,
+    "tree_cov": 0.241
+   },
+   {
+    "pos": 551,
+    "name": "pr_feature224_feature192",
+    "gain_share": 0.006,
+    "tree_cov": 0.095
+   },
+   {
+    "pos": 285,
+    "name": "feature356",
+    "gain_share": 0.0056,
+    "tree_cov": 0.129
+   },
+   {
+    "pos": 481,
+    "name": "dot_30_46",
+    "gain_share": 0.0054,
+    "tree_cov": 0.121
+   }
+  ]
+ }
+}

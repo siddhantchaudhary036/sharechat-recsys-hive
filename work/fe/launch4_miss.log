@@ -1,0 +1,100 @@
+Note that running a local entrypoint in detached mode only keeps the last triggered Modal function alive after the parent process has been killed or disconnected.
+✓ Initialized. View run at 
+https://modal.com/apps/modal-acct-main/main/ap-krtaGgXwu0Gj65OzLkfCBj
+✓ Created objects.
+├── 🔨 Created mount 
+│   ~\Downloads\ML-Competitions\sharechat-recsys\work\cv\modal_cv.
+│   py
+├── 🔨 Created mount 
+│   ~\Downloads\ML-Competitions\sharechat-recsys\work\cv\cv_harnes
+│   s.py
+└── 🔨 Created function run_cv.
+config: {"tag": "FE_F1R_miss", "groups": ["base_numeric", "ids_categorical", "emb_geometry", "emb_raw", "missing_flags"]}
+loaded n=1537638 numeric=585 str=22 missing_flags=215 te_cols=['feature5', 'feature18', 'feature24', 'feature23', 'feature6', 'feature20', 'feature9', 'feature12'] pos_rate=0.0498 20s
+static group emb_geometry: (1537638, 35)
+static group emb_raw: (1537638, 448)
+static group base_numeric: (1537638, 585)
+static group ids_categorical: (1537638, 22)
+static group missing_flags: (1537638, 215)
+full Dataset built: (1537638, 1305)
+[LightGBM] [Warning] Categorical features with more bins than the configured maximum bin number found.
+[LightGBM] [Warning] For categorical features, max_bin and max_bin_by_feature may be ignored with a large number of categories.
+Training until validation scores don't improve for 200 rounds
+[200]   valid_0's auc: 0.818036
+Early stopping, best iteration is:
+[68]    valid_0's auc: 0.820954
+[fold0] AUC=0.82095 best_iter=68 nfeat=1305
+Training until validation scores don't improve for 200 rounds
+[200]   valid_0's auc: 0.813732
+Early stopping, best iteration is:
+[71]    valid_0's auc: 0.81653
+[fold1] AUC=0.81653 best_iter=71 nfeat=1305
+Training until validation scores don't improve for 200 rounds
+[200]   valid_0's auc: 0.817613
+Early stopping, best iteration is:
+[68]    valid_0's auc: 0.820751
+[fold2] AUC=0.82075 best_iter=68 nfeat=1305
+Training until validation scores don't improve for 200 rounds
+[200]   valid_0's auc: 0.818043
+Early stopping, best iteration is:
+[54]    valid_0's auc: 0.821916
+[fold3] AUC=0.82192 best_iter=54 nfeat=1305
+Training until validation scores don't improve for 200 rounds
+[200]   valid_0's auc: 0.819154
+Early stopping, best iteration is:
+[56]    valid_0's auc: 0.823113
+[fold4] AUC=0.82311 best_iter=56 nfeat=1305
+CV FE_F1R_miss: mean=0.82065 ± 0.00222 OOF=0.82061
+Training until validation scores don't improve for 200 rounds
+[200]   valid_0's auc: 0.81997
+Early stopping, best iteration is:
+[76]    valid_0's auc: 0.82302
+[tail-OOT] AUC=0.82302 best_iter=76 nfeat=1305
+regime split FE_F1R_miss: tail top=0.86415 rest=0.78843 share_top=0.443
+DONE FE_F1R_miss cv=0.82065±0.00222 tail=0.82302 elapsed=755s
+
+_flags=215 te_cols=['feature5', 'feature18', 'feature24', 'feature23', 'feature6', 'feature20', 'feature9', 'feature12'] pos_rate=0.0498 20s
+static group emb_geometry: (1537638, 35)
+static group emb_raw: (1537638, 448)
+static group base_numeric: (1537638, 585)
+static group ids_categorical: (1537638, 22)
+static group missing_flags: (1537638, 215)
+full Dataset built: (1537638, 1305)
+[LightGBM] [Warning] Categorical features with more bins than the configured maximum bin number found.
+[LightGBM] [Warning] For categorical features, max_bin and max_bin_by_feature may be ignored with a large number of categories.
+Training until validation scores don't improve for 200 rounds
+[200]	valid_0's auc: 0.818036
+Early stopping, best iteration is:
+[68]	valid_0's auc: 0.820954
+[fold0] AUC=0.82095 best_iter=68 nfeat=1305
+Training until validation scores don't improve for 200 rounds
+[200]	valid_0's auc: 0.813732
+Early stopping, best iteration is:
+[71]	valid_0's auc: 0.81653
+[fold1] AUC=0.81653 best_iter=71 nfeat=1305
+Training until validation scores don't improve for 200 rounds
+[200]	valid_0's auc: 0.817613
+Early stopping, best iteration is:
+[68]	valid_0's auc: 0.820751
+[fold2] AUC=0.82075 best_iter=68 nfeat=1305
+Training until validation scores don't improve for 200 rounds
+[200]	valid_0's auc: 0.818043
+Early stopping, best iteration is:
+[54]	valid_0's auc: 0.821916
+[fold3] AUC=0.82192 best_iter=54 nfeat=1305
+Training until validation scores don't improve for 200 rounds
+[200]	valid_0's auc: 0.819154
+Early stopping, best iteration is:
+[56]	valid_0's auc: 0.823113
+[fold4] AUC=0.82311 best_iter=56 nfeat=1305
+CV FE_F1R_miss: mean=0.82065 ± 0.00222 OOF=0.82061
+Training until validation scores don't improve for 200 rounds
+[200]	valid_0's auc: 0.81997
+Early stopping, best iteration is:
+[76]	valid_0's auc: 0.82302
+[tail-OOT] AUC=0.82302 best_iter=76 nfeat=1305
+regime split FE_F1R_miss: tail top=0.86415 rest=0.78843 share_top=0.443
+DONE FE_F1R_miss cv=0.82065±0.00222 tail=0.82302 elapsed=755s
+
+✓ App completed. View run at 
+https://modal.com/apps/modal-acct-main/main/ap-krtaGgXwu0Gj65OzLkfCBj

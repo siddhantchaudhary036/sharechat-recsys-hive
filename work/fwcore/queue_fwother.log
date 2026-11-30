@@ -1,0 +1,26 @@
+﻿23:39 spawned ['fwneg_s20', 'fwneg_s21', 'fwneg_s22', 'fwneg_s23', 'fwneg_s24', 'fwdrift_s0', 'fwdrift_s1', 'fwdrift_s2']
+23:40 fwneg_s20 {'auc': 0.840382171949182, 'h1': 0.8394718165284829, 'h2': 0.8406079051888085, 'iters': 288, 'rounds': None, 'test_mean': 0.0494566448032856, 'error': None}
+  spawn FULL_fwneg_s20 346
+23:40 fwneg_s23 {'auc': 0.8403370943530765, 'h1': 0.8393282560974504, 'h2': 0.8406420509095069, 'iters': 332, 'rounds': None, 'test_mean': 0.04940573498606682, 'error': None}
+  spawn FULL_fwneg_s23 398
+23:40 fwneg_s24 {'auc': 0.8402097089336876, 'h1': 0.8394708713382066, 'h2': 0.8402076255372191, 'iters': 353, 'rounds': None, 'test_mean': 0.049495629966259, 'error': None}
+  spawn FULL_fwneg_s24 424
+23:40 fwneg_s21 {'auc': 0.8400204828741524, 'h1': 0.8392146577405171, 'h2': 0.8401493421502357, 'iters': 285, 'rounds': None, 'test_mean': 0.04932866990566254, 'error': None}
+  spawn FULL_fwneg_s21 342
+23:40 fwneg_s22 {'auc': 0.8404624336411329, 'h1': 0.8396155314850688, 'h2': 0.8406148395134301, 'iters': 363, 'rounds': None, 'test_mean': 0.04936422407627106, 'error': None}
+  spawn FULL_fwneg_s22 436
+23:40 fwdrift_s0 {'auc': 0.8404858904924442, 'h1': 0.8396551462913068, 'h2': 0.8405913195300808, 'iters': 354, 'rounds': None, 'test_mean': 0.04944116994738579, 'error': None}
+  spawn FULL_fwdrift_s0 425
+23:40 fwdrift_s1 {'auc': 0.8407551828936503, 'h1': 0.8397544626104936, 'h2': 0.8410448168955269, 'iters': 395, 'rounds': None, 'test_mean': 0.04941411688923836, 'error': None}
+  spawn FULL_fwdrift_s1 474
+23:40 fwdrift_s2 {'auc': 0.8405843944931989, 'h1': 0.839802530018352, 'h2': 0.8406349743250712, 'iters': 328, 'rounds': None, 'test_mean': 0.04940619319677353, 'error': None}
+  spawn FULL_fwdrift_s2 394
+23:40 FULL_fwneg_s20 {'auc': None, 'h1': None, 'h2': None, 'iters': None, 'rounds': 346, 'test_mean': 0.04906295984983444, 'error': None}
+23:41 FULL_fwneg_s23 {'auc': None, 'h1': None, 'h2': None, 'iters': None, 'rounds': 398, 'test_mean': 0.04909656569361687, 'error': None}
+23:41 FULL_fwneg_s24 {'auc': None, 'h1': None, 'h2': None, 'iters': None, 'rounds': 424, 'test_mean': 0.04913866147398949, 'error': None}
+23:41 FULL_fwneg_s21 {'auc': None, 'h1': None, 'h2': None, 'iters': None, 'rounds': 342, 'test_mean': 0.048955585807561874, 'error': None}
+23:41 FULL_fwneg_s22 {'auc': None, 'h1': None, 'h2': None, 'iters': None, 'rounds': 436, 'test_mean': 0.04908003285527229, 'error': None}
+23:42 FULL_fwdrift_s1 {'auc': None, 'h1': None, 'h2': None, 'iters': None, 'rounds': 474, 'test_mean': 0.04916118085384369, 'error': None}
+23:42 FULL_fwdrift_s2 {'auc': None, 'h1': None, 'h2': None, 'iters': None, 'rounds': 394, 'test_mean': 0.049128804355859756, 'error': None}
+23:42 FULL_fwdrift_s0 {'auc': None, 'h1': None, 'h2': None, 'iters': None, 'rounds': 425, 'test_mean': 0.049128323793411255, 'error': None}
+queue done

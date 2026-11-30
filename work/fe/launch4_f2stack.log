@@ -1,0 +1,93 @@
+Note that running a local entrypoint in detached mode only keeps the last triggered Modal function alive after the parent process has been killed or disconnected.
+✓ Initialized. View run at 
+https://modal.com/apps/modal-acct-main/main/ap-Mrs75mawO7ISrJlJZVlPlj
+✓ Created objects.
+├── 🔨 Created mount 
+│   ~\Downloads\ML-Competitions\sharechat-recsys\work\cv\cv_harnes
+│   s.py
+├── 🔨 Created mount 
+│   ~\Downloads\ML-Competitions\sharechat-recsys\work\cv\modal_cv.
+│   py
+└── 🔨 Created function run_cv.
+config: {"tag": "FE_F2_stack", "groups": ["base_numeric", "ids_categorical", "geo_nv", "emb_raw", "te_past", "author_regime"]}
+loaded n=1537638 numeric=585 str=22 missing_flags=215 te_cols=['feature5', 'feature18', 'feature24', 'feature23', 'feature6', 'feature20', 'feature9', 'feature12'] pos_rate=0.0498 19s
+static group geo_nv: (1537638, 7)
+static group emb_raw: (1537638, 448)
+static group base_numeric: (1537638, 585)
+static group ids_categorical: (1537638, 22)
+Training until validation scores don't improve for 200 rounds
+[200]   valid_0's auc: 0.8178
+Early stopping, best iteration is:
+[66]    valid_0's auc: 0.820953
+[fold0] AUC=0.82095 best_iter=66 nfeat=1081
+Training until validation scores don't improve for 200 rounds
+[200]   valid_0's auc: 0.813266
+Early stopping, best iteration is:
+[64]    valid_0's auc: 0.816286
+[fold1] AUC=0.81629 best_iter=64 nfeat=1081
+Training until validation scores don't improve for 200 rounds
+[200]   valid_0's auc: 0.817521
+Early stopping, best iteration is:
+[64]    valid_0's auc: 0.82065
+[fold2] AUC=0.82065 best_iter=64 nfeat=1081
+Training until validation scores don't improve for 200 rounds
+[200]   valid_0's auc: 0.817599
+Early stopping, best iteration is:
+[61]    valid_0's auc: 0.821834
+[fold3] AUC=0.82183 best_iter=61 nfeat=1081
+Training until validation scores don't improve for 200 rounds
+[200]   valid_0's auc: 0.820334
+Early stopping, best iteration is:
+[61]    valid_0's auc: 0.823354
+[fold4] AUC=0.82335 best_iter=61 nfeat=1081
+CV FE_F2_stack: mean=0.82062 ± 0.00236 OOF=0.82067
+Training until validation scores don't improve for 200 rounds
+[200]   valid_0's auc: 0.820948
+Early stopping, best iteration is:
+[63]    valid_0's auc: 0.823278
+[tail-OOT] AUC=0.82328 best_iter=63 nfeat=1081
+regime split FE_F2_stack: tail top=0.86514 rest=0.78807 share_top=0.443
+DONE FE_F2_stack cv=0.82062±0.00236 tail=0.82328 elapsed=801s
+
+config: {"tag": "FE_F2_stack", "groups": ["base_numeric", "ids_categorical", "geo_nv", "emb_raw", "te_past", "author_regime"]}
+loaded n=1537638 numeric=585 str=22 missing_flags=215 te_cols=['feature5', 'feature18', 'feature24', 'feature23', 'feature6', 'feature20', 'feature9', 'feature12'] pos_rate=0.0498 19s
+static group geo_nv: (1537638, 7)
+static group emb_raw: (1537638, 448)
+static group base_numeric: (1537638, 585)
+static group ids_categorical: (1537638, 22)
+Training until validation scores don't improve for 200 rounds
+[200]	valid_0's auc: 0.8178
+Early stopping, best iteration is:
+[66]	valid_0's auc: 0.820953
+[fold0] AUC=0.82095 best_iter=66 nfeat=1081
+Training until validation scores don't improve for 200 rounds
+[200]	valid_0's auc: 0.813266
+Early stopping, best iteration is:
+[64]	valid_0's auc: 0.816286
+[fold1] AUC=0.81629 best_iter=64 nfeat=1081
+Training until validation scores don't improve for 200 rounds
+[200]	valid_0's auc: 0.817521
+Early stopping, best iteration is:
+[64]	valid_0's auc: 0.82065
+[fold2] AUC=0.82065 best_iter=64 nfeat=1081
+Training until validation scores don't improve for 200 rounds
+[200]	valid_0's auc: 0.817599
+Early stopping, best iteration is:
+[61]	valid_0's auc: 0.821834
+[fold3] AUC=0.82183 best_iter=61 nfeat=1081
+Training until validation scores don't improve for 200 rounds
+[200]	valid_0's auc: 0.820334
+Early stopping, best iteration is:
+[61]	valid_0's auc: 0.823354
+[fold4] AUC=0.82335 best_iter=61 nfeat=1081
+CV FE_F2_stack: mean=0.82062 ± 0.00236 OOF=0.82067
+Training until validation scores don't improve for 200 rounds
+[200]	valid_0's auc: 0.820948
+Early stopping, best iteration is:
+[63]	valid_0's auc: 0.823278
+[tail-OOT] AUC=0.82328 best_iter=63 nfeat=1081
+regime split FE_F2_stack: tail top=0.86514 rest=0.78807 share_top=0.443
+DONE FE_F2_stack cv=0.82062±0.00236 tail=0.82328 elapsed=801s
+
+✓ App completed. View run at 
+https://modal.com/apps/modal-acct-main/main/ap-Mrs75mawO7ISrJlJZVlPlj

@@ -1,0 +1,7 @@
+arm A0_base cfg cceb042e: {}
+  K3 s0 ep0: loss 0.3174 auc None (186s)
+  K3 s0 ep1: loss 0.2784 auc None (324s)
+  K3 s0 ep2: loss 0.2767 auc None (457s)
+  K3 s0 ep3: loss 0.2718 auc None (589s)
+  K3 s0 ep4: loss 0.2640 auc None (721s)
+  K3 s0 ep5: loss 0.2542 auc 0.8296800968237356 (908s)

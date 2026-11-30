@@ -1,0 +1,7 @@
+arm A2_fullbank cfg 9bf938a7: {"self_excl": true, "bank_frac": 1.0, "cand_frac": 0.5}
+  K3 s0 ep0: loss 0.3184 auc None (148s)
+  K3 s0 ep1: loss 0.2827 auc None (289s)
+  K3 s0 ep2: loss 0.2763 auc None (433s)
+  K3 s0 ep3: loss 0.2709 auc None (575s)
+  K3 s0 ep4: loss 0.2661 auc None (714s)
+  K3 s0 ep5: loss 0.2593 auc 0.8293763780392971 (944s)

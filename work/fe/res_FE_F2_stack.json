@@ -1,0 +1,68 @@
+{
+  "tag": "FE_F2_stack",
+  "groups": [
+    "base_numeric",
+    "ids_categorical",
+    "geo_nv",
+    "emb_raw",
+    "te_past",
+    "author_regime"
+  ],
+  "params": {
+    "objective": "binary",
+    "metric": "auc",
+    "learning_rate": 0.05,
+    "num_leaves": 63,
+    "min_data_in_leaf": 100,
+    "feature_fraction": 0.8,
+    "bagging_fraction": 0.8,
+    "bagging_freq": 1,
+    "lambda_l2": 1.0,
+    "num_threads": 16,
+    "seed": 42,
+    "verbose": -1
+  },
+  "n_folds": 5,
+  "folds": [
+    {
+      "fold": 0,
+      "auc": 0.8209527209751658,
+      "best_iter": 66,
+      "n_valid": 307527
+    },
+    {
+      "fold": 1,
+      "auc": 0.8162856070398934,
+      "best_iter": 64,
+      "n_valid": 307528
+    },
+    {
+      "fold": 2,
+      "auc": 0.820650144572381,
+      "best_iter": 64,
+      "n_valid": 307527
+    },
+    {
+      "fold": 3,
+      "auc": 0.8218338325017777,
+      "best_iter": 61,
+      "n_valid": 307528
+    },
+    {
+      "fold": 4,
+      "auc": 0.8233540755486397,
+      "best_iter": 61,
+      "n_valid": 307528
+    }
+  ],
+  "cv_mean": 0.8206152761275713,
+  "cv_std": 0.002359958522871484,
+  "oof_auc": 0.8206709572478808,
+  "oof_auc_top_author": 0.8616963627525858,
+  "oof_auc_rest": 0.7860195014094365,
+  "share_top_author": 0.4426783157023955,
+  "tail_oot_auc": 0.8232777540466987,
+  "tail_best_iter": 63,
+  "tail_auc_top_author": 0.8651417071241079,
+  "tail_auc_rest": 0.7880746045373037
+}

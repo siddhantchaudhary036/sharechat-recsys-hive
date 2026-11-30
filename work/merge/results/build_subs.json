@@ -1,0 +1,81 @@
+{
+ "available": [
+  "xgb",
+  "cb",
+  "nn",
+  "tf",
+  "d3_101",
+  "lgb31ord",
+  "mini101",
+  "miniraw101",
+  "minitop250",
+  "corrected_d5",
+  "corrected_d8",
+  "corrected_cat",
+  "tabm_ple",
+  "tabm_ple32",
+  "tabm_rawple",
+  "tabm_raw42",
+  "tabm_raw48",
+  "tabr2",
+  "realmlp"
+ ],
+ "missing": [],
+ "detail": {
+  "v1": [
+   "corrected_d5",
+   "corrected_d8",
+   "corrected_cat",
+   "tabm_ple",
+   "tabm_ple32",
+   "tabm_rawple",
+   "tabm_raw42",
+   "tabm_raw48"
+  ],
+  "v2": [
+   "d3_101",
+   "lgb31ord",
+   "mini101",
+   "miniraw101",
+   "minitop250"
+  ],
+  "arsen_all": [
+   "corrected_d5",
+   "corrected_d8",
+   "corrected_cat",
+   "tabm_ple",
+   "tabm_ple32",
+   "tabm_rawple",
+   "tabm_raw42",
+   "tabm_raw48",
+   "d3_101",
+   "lgb31ord",
+   "mini101",
+   "miniraw101",
+   "minitop250"
+  ]
+ },
+ "subs": {
+  "all_eq": {
+   "file": "out\\merge\\queue\\1_all_eq.csv",
+   "sha1": "bab4b11b",
+   "mean": 0.04887257965660704,
+   "spearman_vs_prev": 0.9989295152506542,
+   "v2_auc": 0.8417445525334222
+  },
+  "arsen": {
+   "file": "out\\merge\\queue\\2_arsen.csv",
+   "sha1": "ba7727f0",
+   "mean": 0.04854969595799745,
+   "spearman_vs_prev": 0.998443630346025,
+   "v2_auc": 0.8417703550913396
+  },
+  "half": {
+   "file": "out\\merge\\queue\\3_half.csv",
+   "sha1": "c8926eec",
+   "mean": 0.04903471214092841,
+   "spearman_vs_prev": 0.9995966566443666,
+   "v2_auc": 0.8417605645275774
+  }
+ }
+}

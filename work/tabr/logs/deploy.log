@@ -1,0 +1,13 @@
+✓ Created objects.
+├── 🔨 Created mount 
+│   ~\Downloads\ML-Competitions\sharechat-recsys\work\tabr\tabr_mo
+│   dal.py
+├── 🔨 Created mount 
+│   ~\Downloads\ML-Competitions\sharechat-recsys\work\transformer\
+│   tf_data.py
+├── 🔨 Created mount PythonPackage:tabr_local
+└── 🔨 Created function run_jobs.
+✓ App deployed in 4.544s! 🎉
+
+View Deployment: 
+https://modal.com/apps/modal-acct-b/main/deployed/tabr2-screen

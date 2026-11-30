@@ -1,0 +1,7 @@
+arm A5_paper_lr3 cfg 498836de: {"enc": "ple", "arch": "paper", "self_excl": true, "bank_frac": 1.0, "refresh": 100, "cand_frac": 0.5, "lr": 0.0003, "k": 96}
+  K3 s0 ep0: loss 0.3160 auc None (485s)
+  K3 s0 ep1: loss 0.2793 auc None (982s)
+  K3 s0 ep2: loss 0.2727 auc None (1556s)
+  K3 s0 ep3: loss 0.2670 auc None (2063s)
+  K3 s0 ep4: loss 0.2645 auc None (2460s)
+  K3 s0 ep5: loss 0.2583 auc 0.8298778255963085 (2953s)

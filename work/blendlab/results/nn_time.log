@@ -1,0 +1,81 @@
+V2: 387,638 rows, hours 0-13.2 after the fit end = IST clock 10.3-23.5
+family solo V2: NN-mean 0.84152 (11 legs) | GBDT-mean 0.84143 (13 legs) | equal 0.84187
+
+1) NN-mean minus GBDT-mean AUC by hour after the fit end (all V2 rows):
+ hour    rows       NN     GBDT   NN-GBDT       SE
+  0.5   22809 0.84529 0.84465 +0.00064 0.00064
+  1.5   23907 0.82728 0.82941 -0.00213 0.00073
+  2.5   24804 0.83824 0.83845 -0.00022 0.00091
+  3.5   26981 0.84367 0.84359 +0.00008 0.00067
+  4.5   26802 0.84038 0.84098 -0.00061 0.00063
+  5.5   24405 0.83687 0.83636 +0.00051 0.00064
+  6.5   21210 0.84437 0.84412 +0.00025 0.00070
+  7.5   20226 0.84359 0.84354 +0.00006 0.00083
+  8.5   27674 0.84258 0.84166 +0.00092 0.00085
+  9.5   34204 0.85672 0.85747 -0.00075 0.00066
+ 10.5   40236 0.82769 0.82685 +0.00084 0.00074
+ 11.5   48284 0.84053 0.84009 +0.00043 0.00052
+ 12.5   40393 0.84267 0.84247 +0.00020 0.00050
+ 13.5    5703 0.84337 0.84339 -0.00002 0.00120
+gap slope per 10 h: +0.00063 (bootstrap SE 0.00055, z +1.1)
+
+2) per-leg AUC minus equal-mean AUC per 2-h bucket; slope per 10 h (bootstrap SE):
+  NN   tf                 solo 0.83994 gaps [-0.00339, -0.00213, -0.00102, -0.00189, -0.00236, -0.00154] slope +0.00104 +- 0.00051 (z +2.0)
+  NN   realmlp            solo 0.83988 gaps [-0.00162, -0.00241, -0.0034, -0.0021, -0.00119, -0.00157] slope +0.00073 +- 0.00052 (z +1.4)
+  NN   tabm_raw42         solo 0.84031 gaps [-0.00223, -0.00157, -0.00184, -0.00078, -0.00109, -0.00169] slope +0.00068 +- 0.00061 (z +1.1)
+  NN   tabm_ple           solo 0.83993 gaps [-0.00209, -0.00216, -0.00233, -0.00174, -0.00158, -0.00158] slope +0.00066 +- 0.00064 (z +1.0)
+  NN   nn                 solo 0.84034 gaps [-0.00205, -0.00155, -0.0016, -0.00122, -0.00195, -0.00117] slope +0.00050 +- 0.00056 (z +0.9)
+  NN   mini101_bag        solo 0.84119 gaps [-0.00156, -0.00044, -0.00063, -0.00063, -0.00093, -0.00057] slope +0.00047 +- 0.00037 (z +1.3)
+  NN   tabm_ple32         solo 0.84019 gaps [-0.00177, -0.00144, -0.00201, -0.00157, -0.0014, -0.00151] slope +0.00026 +- 0.00059 (z +0.4)
+  NN   miniraw101_bag     solo 0.84084 gaps [-0.00134, -0.00108, -0.00096, -0.00115, -0.00121, -0.00093] slope +0.00021 +- 0.00052 (z +0.4)
+  NN   tabm_raw48         solo 0.84063 gaps [-0.00145, -0.00152, -0.00095, -0.00064, -0.00146, -0.00134] slope +0.00012 +- 0.00047 (z +0.3)
+  NN   minitop250_bag     solo 0.84129 gaps [-0.00073, -0.00047, -0.00064, -0.00122, -0.0017, 1e-05] slope -0.00003 +- 0.00036 (z -0.1)
+  GBDT lgb31ord           solo 0.84077 gaps [-0.00091, -0.001, -0.00122, -0.00083, -0.00102, -0.00127] slope -0.00021 +- 0.00037 (z -0.6)
+  GBDT stablecore         solo 0.84124 gaps [-0.00043, -0.0007, -0.00046, -0.00091, -0.00066, -0.00067] slope -0.00021 +- 0.00033 (z -0.6)
+  GBDT n1bA               solo 0.84116 gaps [-8e-05, -0.0007, -0.00098, -0.00086, -5e-05, -0.00089] slope -0.00028 +- 0.00045 (z -0.6)
+  NN   tabm_rawple        solo 0.83991 gaps [-0.00181, -0.00218, -0.00178, -0.00145, -0.00231, -0.00219] slope -0.00028 +- 0.00059 (z -0.5)
+  GBDT corrected_d8       solo 0.84042 gaps [-0.00101, -0.0013, -0.00172, -0.00143, -0.0012, -0.0016] slope -0.00032 +- 0.00038 (z -0.9)
+  GBDT corrected_d5       solo 0.84058 gaps [-0.0008, -0.00125, -0.00123, -0.00122, -0.00129, -0.0015] slope -0.00049 +- 0.00033 (z -1.5)
+  GBDT negds              solo 0.84100 gaps [-0.00048, -0.0006, -0.00078, -0.00096, -0.00108, -0.00091] slope -0.00050 +- 0.00042 (z -1.2)
+  GBDT d3_101_bag         solo 0.84075 gaps [-0.00074, -0.00105, -0.0009, -0.00102, -0.00126, -0.00133] slope -0.00050 +- 0.00040 (z -1.3)
+  GBDT n1bB               solo 0.84106 gaps [-0.00019, -0.00071, -0.00081, -0.00082, -0.00026, -0.00123] slope -0.00054 +- 0.00032 (z -1.7)
+  GBDT corrected_cat_bag  solo 0.83998 gaps [-0.00156, -0.00153, -0.00193, -0.00092, -0.00177, -0.00247] slope -0.00061 +- 0.00054 (z -1.1)
+  GBDT drift_pruned       solo 0.84089 gaps [-0.0003, -0.00096, -0.00086, -0.00123, -0.00116, -0.00105] slope -0.00063 +- 0.00045 (z -1.4)
+  GBDT bagcs              solo 0.84097 gaps [-8e-05, -0.00104, -0.00061, -0.00135, -0.00097, -0.00103] slope -0.00071 +- 0.00041 (z -1.7)
+  GBDT cb                 solo 0.83978 gaps [-0.00148, -0.00175, -0.00186, -0.00138, -0.00236, -0.00256] slope -0.00094 +- 0.00053 (z -1.8)
+  GBDT dart               solo 0.83956 gaps [-0.00132, -0.00268, -0.00195, -0.00163, -0.00231, -0.00295] slope -0.00095 +- 0.00056 (z -1.7)
+(t 110s)
+
+3a) novelty share by hour after the fit end (V2 rows unseen in the fit window):
+  item   0-2h 0.018  2-4h 0.066  4-6h 0.137  6-8h 0.155  8-10h 0.149  10-13h 0.119
+  user   0-2h 0.941  2-4h 0.941  4-6h 0.942  6-8h 0.947  8-10h 0.946  10-13h 0.947
+  author 0-2h 0.007  2-4h 0.034  4-6h 0.067  6-8h 0.069  8-10h 0.069  10-13h 0.053
+  item age median (h) 58.2  59.7  60.3  61.1  62.9  67.2
+
+3b) NN-GBDT gap inside segments (whole V2) and its time slope inside the segment:
+  item seen        share 0.889  NN-GBDT gap +0.00007  gap slope/10h inside +0.00041 +- 0.00064
+  item novel       share 0.111  NN-GBDT gap +0.00024  gap slope/10h inside +0.00081 +- 0.00280
+  user seen        share 0.056  NN-GBDT gap +0.00114  gap slope/10h inside +nan +- nan
+  user novel       share 0.944  NN-GBDT gap +0.00004  gap slope/10h inside +0.00101 +- 0.00057
+  item age < 12h   share 0.113  NN-GBDT gap +0.00016  gap slope/10h inside +0.00094 +- 0.00260
+  item age 12-48h  share 0.145  NN-GBDT gap +0.00030  gap slope/10h inside -0.00001 +- 0.00124
+  item age >= 48h  share 0.743  NN-GBDT gap +0.00002  gap slope/10h inside +0.00077 +- 0.00071
+(t 117s)
+
+3c) V2 IST clock hour = hours after cut + 10.3; cannot separate the two inside V2 (see LOG 19:55 long folds).
+
+4) TEST rows by hours after train end; share of entities unseen in all train (te_codes_full (1037090, 23)):
+  item   0-6h 0.000  6-12h 0.000  12-24h 0.000  24-36h 0.000  36-48h 0.000  48-60h 0.000  60-79h 0.000
+  user   0-6h 0.000  6-12h 0.000  12-24h 0.000  24-36h 0.000  36-48h 0.000  48-60h 0.000  60-79h 0.000
+  author 0-6h 0.000  6-12h 0.000  12-24h 0.000  24-36h 0.000  36-48h 0.000  48-60h 0.000  60-79h 0.000
+  test row share per window: 0-6h 0.025  6-12h 0.104  12-24h 0.226  24-36h 0.084  36-48h 0.215  48-60h 0.105  60-79h 0.241
+
+total 117s
+
+4-fixed) share of rows whose entity is unseen in the training data, by hours after its end
+  TEST item   0-6h 0.014  6-12h 0.018  12-24h 0.115  24-36h 0.148  36-48h 0.194  48-60h 0.206  60-79h 0.234  | all 0.161
+  V2   item   (vs fit window) all 0.111
+  TEST user   0-6h 0.936  6-12h 0.937  12-24h 0.929  24-36h 0.933  36-48h 0.926  48-60h 0.933  60-79h 0.930  | all 0.930
+  V2   user   (vs fit window) all 0.944
+  TEST author 0-6h 0.004  6-12h 0.007  12-24h 0.053  24-36h 0.055  36-48h 0.090  48-60h 0.082  60-79h 0.098  | all 0.069
+  V2   author (vs fit window) all 0.051

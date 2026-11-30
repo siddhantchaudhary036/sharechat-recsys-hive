@@ -1,0 +1,93 @@
+{
+ "eq9_prob": {
+  "v2": 0.8416968744664577,
+  "v2_h2": 0.8419327267839876,
+  "corr_old": 0.9989918077092111,
+  "corr_m3": 0.9988746241241444,
+  "spearman_old": 0.9992316236868982,
+  "weights": {
+   "xgb": 1,
+   "cb": 1,
+   "lgb31ord": 1,
+   "d3_101": 1,
+   "nn": 1,
+   "mini101": 1,
+   "miniraw101": 1,
+   "minitop250": 1,
+   "tf": 1
+  },
+  "file": "out\\merge\\fixed\\sub_eq9_prob_c0538533.csv"
+ },
+ "eq9_logit": {
+  "v2": 0.8416869550531153,
+  "v2_h2": 0.8418966203253333,
+  "corr_old": 0.9987279794430273,
+  "corr_m3": 0.9993801904956463,
+  "spearman_old": 0.9991638466433185,
+  "weights": {
+   "xgb": 1,
+   "cb": 1,
+   "lgb31ord": 1,
+   "d3_101": 1,
+   "nn": 1,
+   "mini101": 1,
+   "miniraw101": 1,
+   "minitop250": 1,
+   "tf": 1
+  },
+  "file": "out\\merge\\fixed\\sub_eq9_logit_16c8bb8f.csv"
+ },
+ "eq9_rank": {
+  "v2": 0.8416883166352616,
+  "v2_h2": 0.8419126819172614,
+  "corr_old": 0.9715674026002136,
+  "corr_m3": 0.9695361875951872,
+  "spearman_old": 0.9991910008930657,
+  "weights": {
+   "xgb": 1,
+   "cb": 1,
+   "lgb31ord": 1,
+   "d3_101": 1,
+   "nn": 1,
+   "mini101": 1,
+   "miniraw101": 1,
+   "minitop250": 1,
+   "tf": 1
+  },
+  "file": "out\\merge\\fixed\\sub_eq9_rank_f9a2ea6e.csv"
+ },
+ "family_prob": {
+  "v2": 0.8417024373323299,
+  "v2_h2": 0.8419368024511814,
+  "corr_old": 0.998997635661399,
+  "corr_m3": 0.998910040745797,
+  "spearman_old": 0.999232358391221,
+  "weights": {
+   "xgb": 0.1125,
+   "cb": 0.1125,
+   "lgb31ord": 0.1125,
+   "d3_101": 0.1125,
+   "nn": 0.1125,
+   "mini101": 0.1125,
+   "miniraw101": 0.1125,
+   "minitop250": 0.1125,
+   "tf": 0.1
+  },
+  "file": "out\\merge\\fixed\\sub_family_prob_e791c4a7.csv"
+ },
+ "arsen5_prob": {
+  "v2": 0.8417121747814318,
+  "v2_h2": 0.841983034137387,
+  "corr_old": 0.9972232375457798,
+  "corr_m3": 0.9993432186205169,
+  "spearman_old": 0.998008679580292,
+  "weights": {
+   "lgb31ord": 1,
+   "d3_101": 1,
+   "mini101": 1,
+   "miniraw101": 1,
+   "minitop250": 1
+  },
+  "file": "out\\merge\\fixed\\sub_arsen5_prob_f1416ecd.csv"
+ }
+}

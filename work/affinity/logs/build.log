@@ -1,0 +1,24 @@
+latent cols loaded 7s
+top5 [('latent_30_46', 0.7774), ('latent_32_43', 0.7413), ('latent_31_44', 0.352), ('latent_32_46', 0.5965), ('latent_31_42', 0.4091)]
+v2 (1537638, 17) nan 0.022 21s
+full (1537638, 17) nan 0.022 18s
+v2drop (1537638, 17) nan 0.022 19s
+fulldrop (1537638, 17) nan 0.022 18s
+unseen item: V2 0.111  test 0.161
+  aff_zitem_30_46              V2 auc 0.7328
+  aff_zitem_32_43              V2 auc 0.7291
+  aff_zitem_31_44              V2 auc 0.3324
+  aff_zitem_32_46              V2 auc 0.5483
+  aff_zitem_31_42              V2 auc 0.4261
+  aff_ditem_30_46              V2 auc 0.7362
+  aff_ditem_32_43              V2 auc 0.7341
+  aff_ditem_31_44              V2 auc 0.3335
+  aff_ditem_32_46              V2 auc 0.5514
+  aff_ditem_31_42              V2 auc 0.4263
+  aff_zauth_30_46              V2 auc 0.7606
+  aff_zauth_32_43              V2 auc 0.7323
+  aff_zauth_31_44              V2 auc 0.3383
+  aff_zauth_32_46              V2 auc 0.6031
+  aff_zauth_31_42              V2 auc 0.4090
+  aff_log_nitem                V2 auc 0.4751
+  aff_log_nauth                V2 auc 0.4319

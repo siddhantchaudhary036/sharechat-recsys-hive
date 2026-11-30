@@ -1,0 +1,4 @@
+arm A7_paper_ne1 cfg f4a9d11e: {"enc": "ple", "arch": "paper", "self_excl": true, "bank_frac": 1.0, "cand_frac": 0.5, "k": 96, "n_enc": 1}
+  V2 s0 ep0: loss 0.2969 auc None (432s)
+  V2 s0 ep1: loss 0.2645 auc None (843s)
+  V2 s0 ep2: loss 0.2598 auc None (1274s)

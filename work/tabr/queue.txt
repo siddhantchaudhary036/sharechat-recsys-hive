@@ -1,0 +1,5 @@
+A0_base|K3,V2|0|epochs=6
+A1_selfexcl|K3,V2|0|self_excl=true
+A2_fullbank|K3,V2|0|self_excl=true bank_frac=1.0 cand_frac=0.5
+A3_ple|K3,V2|0|self_excl=true bank_frac=1.0 cand_frac=0.5 enc=ple
+A4_paper|K3,V2|0|self_excl=true bank_frac=1.0 cand_frac=0.5 enc=ple arch=paper k=96

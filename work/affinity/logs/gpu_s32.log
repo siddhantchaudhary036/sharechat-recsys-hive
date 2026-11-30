@@ -1,0 +1,2 @@
+20:42 spawn scaff_v2_s32
+20:46 {"tag": "scaff_v2_s32", "seed": 32, "mode": "v2", "src": "v2", "use_aff": true, "ncol": 565, "iters": 533, "minutes": 4.0, "test_mean": 0.04913746938109398, "auc": 0.8410759064637576, "h1": 0.8402763888200837, "h2": 0.8411497715974321, "wall_min": 4.2}

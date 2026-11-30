@@ -1,0 +1,20 @@
+17:43:38 get feat/FULL/emb_cross.json 720
+17:43:48 get feat/FULL/emb_cross_tr.npy 301377176
+17:44:29 get feat/FULL/emb_cross_te.npy 203269768
+17:44:55 get feat/FULL/latent.json 818
+17:45:05 get feat/FULL/latent_tr.npy 301377176
+17:45:42 get feat/FULL/latent_te.npy 203269768
+17:46:12 get feat/FULL/emb_pca.json 2163
+17:46:22 get feat/FULL/emb_pca_tr.npy 688861952
+17:47:38 get feat/FULL/emb_pca_te.npy 464616448
+17:48:29 downloads ok; uploading 9 files
+17:48:32 put feat/FULL/emb_cross.json 720
+17:48:44 put feat/FULL/emb_cross_tr.npy 301377176
+17:48:57 put feat/FULL/emb_cross_te.npy 203269768
+17:49:09 put feat/FULL/latent.json 818
+17:49:20 put feat/FULL/latent_tr.npy 301377176
+17:49:33 put feat/FULL/latent_te.npy 203269768
+17:49:45 put feat/FULL/emb_pca.json 2163
+17:49:57 put feat/FULL/emb_pca_tr.npy 688861952
+17:50:10 put feat/FULL/emb_pca_te.npy 464616448
+17:50:20 STAGED

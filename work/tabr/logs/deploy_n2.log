@@ -1,0 +1,11 @@
+✓ Created objects.
+├── 🔨 Created mount 
+│   ~\Downloads\ML-Competitions\sharechat-recsys\work\tabr\n2_moda
+│   l.py
+├── 🔨 Created mount PythonPackage:sid_xgb_modal, PythonPackage:n1b_core
+├── 🔨 Created function run.
+└── 🔨 Created function run_final.
+✓ App deployed in 5.586s! 🎉
+
+View Deployment: 
+https://modal.com/apps/modal-acct-k/main/deployed/tabr-n2

@@ -1,0 +1,83 @@
+# ---------------------------------------------------------------------------
+# Competition data. The ShareChat RecSys Challenge rules (section 4) forbid
+# redistributing the Competition Data or including it in public repos. Anything
+# that holds rows of it (raw parquet, labels, request_ids, per-row predictions
+# keyed to test ids) stays out of git. Outputs that matter are logged in
+# LOG.md by sha256 instead.
+# ---------------------------------------------------------------------------
+data/*
+!data/.gitkeep
+out/*
+!out/.gitkeep
+
+*.parquet
+*.feather
+*.arrow
+*.h5
+*.hdf5
+
+# Per-row arrays and prediction files (OOF / test preds, labels, ids)
+*.npy
+*.npz
+submission*.csv
+*_ids.csv
+*ids*.csv
+oof_*.csv
+test_*.csv
+pred_*.csv
+work/oof_pool/_raw/
+
+# ---------------------------------------------------------------------------
+# Trained models and checkpoints
+# ---------------------------------------------------------------------------
+*.pkl
+*.pickle
+*.joblib
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.safetensors
+*.cbm
+*.ubj
+*.xgb
+*.lgb
+*.bin
+*.model
+catboost_info/
+lightning_logs/
+mlruns/
+wandb/
+*.tfevents
+events.out.tfevents*
+
+# ---------------------------------------------------------------------------
+# Third-party papers (link to them instead of redistributing)
+# ---------------------------------------------------------------------------
+research/*.pdf
+research/sources/*
+!research/sources/INDEX.md
+
+# ---------------------------------------------------------------------------
+# Credentials (never committed; listed defensively)
+# ---------------------------------------------------------------------------
+.env
+.env.*
+kaggle.json
+.modal.toml
+*.pem
+*.key
+
+# ---------------------------------------------------------------------------
+# Local environment and junk
+# ---------------------------------------------------------------------------
+.venv/
+.venv-local/
+venv/
+__pycache__/
+.ipynb_checkpoints/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.stackdump

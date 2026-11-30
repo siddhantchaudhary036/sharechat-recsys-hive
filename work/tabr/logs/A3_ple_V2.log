@@ -1,0 +1,7 @@
+arm A3_ple cfg 9b318f00: {"enc": "ple", "self_excl": true, "bank_frac": 1.0, "cand_frac": 0.5}
+  V2 s1 ep0: loss 0.3372 auc None (282s)
+  V2 s1 ep1: loss 0.2700 auc None (619s)
+  V2 s1 ep2: loss 0.2604 auc None (936s)
+  V2 s1 ep3: loss 0.2558 auc None (1265s)
+  V2 s1 ep4: loss 0.2513 auc None (1566s)
+  V2 s1 ep5: loss 0.2445 auc 0.8284503614850979 (2025s)

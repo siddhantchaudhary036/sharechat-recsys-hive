@@ -1,0 +1,70 @@
+{
+ "file": "out\\timescreen\\blends\\TS_A_full_22.csv",
+ "sha256": "93978641957a69146d882ff342ef67da0e14728ccbdb6211fc1c0089de1c661c",
+ "legs": [
+  "cb",
+  "nn",
+  "tf",
+  "d3_101_bag",
+  "lgb31ord",
+  "mini101_bag",
+  "miniraw101_bag",
+  "minitop250_bag",
+  "corrected_d5",
+  "corrected_d8",
+  "corrected_cat_bag",
+  "tabm_ple",
+  "tabm_ple32",
+  "tabm_rawple",
+  "tabm_raw42",
+  "tabm_raw48",
+  "realmlp",
+  "drift_pruned",
+  "bagcs",
+  "negds",
+  "stablecore",
+  "dart"
+ ],
+ "families": {
+  "stablecore": {
+   "n_full": 6,
+   "sp_vs_fitwindow": 0.9983670228643899,
+   "mean_full": 0.049071426071173485,
+   "mean_fitwindow": 0.04939182316452952
+  },
+  "drift_pruned": {
+   "n_full": 3,
+   "sp_vs_fitwindow": 0.9978710366387433,
+   "mean_full": 0.04908860302882599,
+   "mean_fitwindow": 0.049369321334769824
+  },
+  "bagcs": {
+   "n_full": 5,
+   "sp_vs_fitwindow": 0.9980831820356416,
+   "mean_full": 0.04906837717679742,
+   "mean_fitwindow": 0.049424743095652854
+  },
+  "negds": {
+   "n_full": 5,
+   "sp_vs_fitwindow": 0.998203339271992,
+   "mean_full": 0.049043393672042065,
+   "mean_fitwindow": 0.04936710903415965
+  },
+  "dart": {
+   "n_full": 1,
+   "sp_vs_fitwindow": 0.9891540455129723,
+   "mean_full": 0.04919241587519886,
+   "mean_fitwindow": 0.04949862288241289
+  }
+ },
+ "v2_fitwindow_twins": 0.8418401228439871,
+ "h1": 0.8409389577813521,
+ "h2": 0.8420146837337323,
+ "sp_vs_1_all_eq": 0.9998172762233972,
+ "sp_vs_TS_A": 0.9999120394243345,
+ "range": [
+  4.64692523128101e-05,
+  0.6291660241750673
+ ],
+ "mean": 0.04929496611622466
+}

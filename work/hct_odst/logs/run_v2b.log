@@ -1,0 +1,100 @@
+── 🔨 Created mount PythonPackage:hct_core, PythonPackage:odst_vendored
+└── 🔨 Created function run.
+✓ App deployed in 5.217s! 🎉
+
+View Deployment: https://modal.com/apps/modal-acct-c/main/deployed/hct-odst
+ 
+10:36:43 run ['A_verbatim', 'B_bce']
+{'status': 'error', 'arm': 'A_verbatim', 'error': 'Traceback (most recent call last):\n  File "/root/hct_core.py", line 293, in run_arms\n    res.append(train_arm(a, D, f"{out_root}/{a}", device, sched, commit))\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "/root/hct_core.py", line 206, in train_arm\n    torch.set_rng_state(S["rng"]); np.random.set_state(S["np_rng"])\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "/usr/local/lib/python3.12/site-packages/torch/random.py", line 19, in set_rng_state\n    default_generator.set_state(new_state)\nTypeError: RNG state must be a torch.ByteTensor\n'}
+{'status': 'error', 'arm': 'B_bce', 'error': 'Traceback (most recent call last):\n  File "/root/hct_core.py", line 293, in run_arms\n    res.append(train_arm(a, D, f"{out_root}/{a}", device, sched, commit))\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "/root/hct_core.py", line 206, in train_arm\n    torch.set_rng_state(S["rng"]); np.random.set_state(S["np_rng"])\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "/usr/local/lib/python3.12/site-packages/torch/random.py", line 19, in set_rng_state\n    default_generator.set_state(new_state)\nTypeError: RNG state must be a torch.ByteTensor\n'}
+call 0.9 min ≈ $0.02
+┌─ Error: Not found ──────────────────────────────────────────────────────────┐
+│ No such file or directory                                                   │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─ Error: Not found ──────────────────────────────────────────────────────────┐
+│ No such file or directory                                                   │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─ Error: Not found ──────────────────────────────────────────────────────────┐
+│ No such file or directory                                                   │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─ Error: Not found ──────────────────────────────────────────────────────────┐
+│ No such file or directory                                                   │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─ Error: Not found ──────────────────────────────────────────────────────────┐
+│ No such file or directory                                                   │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─ Error: Not found ──────────────────────────────────────────────────────────┐
+│ No such file or directory                                                   │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─ Error: Not found ──────────────────────────────────────────────────────────┐
+│ No such file or directory                                                   │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─ Error: Not found ──────────────────────────────────────────────────────────┐
+│ No such file or directory                                                   │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─ Error: Not found ──────────────────────────────────────────────────────────┐
+│ No such file or directory                                                   │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─ Error: Not found ──────────────────────────────────────────────────────────┐
+│ No such file or directory                                                   │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─ Error: Not found ──────────────────────────────────────────────────────────┐
+│ No such file or directory                                                   │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─ Error: Not found ──────────────────────────────────────────────────────────┐
+│ No such file or directory                                                   │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─ Error: Not found ──────────────────────────────────────────────────────────┐
+│ No such file or directory                                                   │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─ Error: Not found ──────────────────────────────────────────────────────────┐
+│ No such file or directory                                                   │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─ Error: Not found ──────────────────────────────────────────────────────────┐
+│ No such file or directory                                                   │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─ Error: Not found ──────────────────────────────────────────────────────────┐
+│ No such file or directory                                                   │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─ Error: Not found ──────────────────────────────────────────────────────────┐
+│ No such file or directory                                                   │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─ Error: Not found ──────────────────────────────────────────────────────────┐
+│ No such file or directory                                                   │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─ Error: Not found ──────────────────────────────────────────────────────────┐
+│ No such file or directory                                                   │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─ Error: Not found ──────────────────────────────────────────────────────────┐
+│ No such file or directory                                                   │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─ Error: Not found ──────────────────────────────────────────────────────────┐
+│ No such file or directory                                                   │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─ Error: Not found ──────────────────────────────────────────────────────────┐
+│ No such file or directory                                                   │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+✓ Finished downloading files to local!
+

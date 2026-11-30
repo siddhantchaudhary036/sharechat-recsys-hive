@@ -1,0 +1,66 @@
+{
+  "tag": "FE_F1R_nv",
+  "groups": [
+    "base_numeric",
+    "ids_categorical",
+    "geo_nv",
+    "emb_raw"
+  ],
+  "params": {
+    "objective": "binary",
+    "metric": "auc",
+    "learning_rate": 0.05,
+    "num_leaves": 63,
+    "min_data_in_leaf": 100,
+    "feature_fraction": 0.8,
+    "bagging_fraction": 0.8,
+    "bagging_freq": 1,
+    "lambda_l2": 1.0,
+    "num_threads": 16,
+    "seed": 42,
+    "verbose": -1
+  },
+  "n_folds": 5,
+  "folds": [
+    {
+      "fold": 0,
+      "auc": 0.8214989319283971,
+      "best_iter": 50,
+      "n_valid": 307527
+    },
+    {
+      "fold": 1,
+      "auc": 0.816177606022379,
+      "best_iter": 60,
+      "n_valid": 307528
+    },
+    {
+      "fold": 2,
+      "auc": 0.8205294094390368,
+      "best_iter": 74,
+      "n_valid": 307527
+    },
+    {
+      "fold": 3,
+      "auc": 0.8218811729084871,
+      "best_iter": 60,
+      "n_valid": 307528
+    },
+    {
+      "fold": 4,
+      "auc": 0.8237413167966565,
+      "best_iter": 52,
+      "n_valid": 307528
+    }
+  ],
+  "cv_mean": 0.8207656874189911,
+  "cv_std": 0.002519628693550895,
+  "oof_auc": 0.8206600443806632,
+  "oof_auc_top_author": 0.8613201788024135,
+  "oof_auc_rest": 0.7861704295274028,
+  "share_top_author": 0.4426783157023955,
+  "tail_oot_auc": 0.8229916444875118,
+  "tail_best_iter": 75,
+  "tail_auc_top_author": 0.8647733042024512,
+  "tail_auc_rest": 0.787924323254668
+}

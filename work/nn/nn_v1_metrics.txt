@@ -1,0 +1,5 @@
+OOF-OOT AUC nn_v1: 0.82738
+best_epoch=1
+arch: residual MLP 640x3 + entity embeddings + raw 448 emb dims
+loss: BCE + 0.3 * pairwise ranking (BPR) aux
+pred mean=0.1426 std=0.1446 min=0.0010 max=0.9479

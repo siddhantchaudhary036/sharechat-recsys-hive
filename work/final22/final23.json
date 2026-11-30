@@ -1,0 +1,53 @@
+{
+ "file": "out\\final22\\FINAL23_drop3arsenxgb_fw54_afw54.csv",
+ "sha256": "92c040af8f4ced4c70b80015009520c01b84b778a64e1ed54fdf8a7543aa824e",
+ "legs": [
+  "cb",
+  "nn",
+  "tf",
+  "lgb31ord",
+  "mini101_bag",
+  "miniraw101_bag",
+  "minitop250_bag",
+  "corrected_cat_bag",
+  "tabm_ple",
+  "tabm_ple32",
+  "tabm_rawple",
+  "tabm_raw42",
+  "tabm_raw48",
+  "realmlp",
+  "drift_pruned",
+  "bagcs",
+  "negds",
+  "stablecore",
+  "dart",
+  "n1bA",
+  "n1bB",
+  "fw54",
+  "A_fw54"
+ ],
+ "dropped": [
+  "corrected_d5",
+  "corrected_d8",
+  "d3_101_bag"
+ ],
+ "added": [
+  "fw54"
+ ],
+ "v2": 0.8419198291942479,
+ "h1": 0.8410065705180676,
+ "h2": 0.8421152727419843,
+ "d_vs_24": 5.4341021918813404e-05,
+ "blocks_up_vs_24": 8,
+ "sp_vs_1_all_eq": 0.9997301933701093,
+ "sp_vs_24": 0.9999701886318604,
+ "range": [
+  4.7518257897099904e-05,
+  0.6359797286227961
+ ],
+ "mean": 0.04930096797003671,
+ "rebuild24_maxdiff": 9.996344030316351e-17,
+ "sp_vs_final22": 0.9999935008427631,
+ "d_vs_final22": 9.511389671867931e-06,
+ "blocks_up_vs_final22": 5
+}

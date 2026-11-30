@@ -1,0 +1,50 @@
+20:49 spawn scaffz_v2_s31
+Traceback (most recent call last):
+  File "~\AppData\Local\Programs\Python\Python312\Lib\site-packages\grpclib\client.py", line 369, in recv_initial_metadata
+    headers = await self._stream.recv_headers()
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~\AppData\Local\Programs\Python\Python312\Lib\site-packages\grpclib\protocol.py", line 342, in recv_headers
+    await self.headers_received.wait()
+  File "~\AppData\Local\Programs\Python\Python312\Lib\asyncio\locks.py", line 212, in wait
+    await fut
+asyncio.exceptions.CancelledError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "~\AppData\Local\Programs\Python\Python312\Lib\site-packages\modal\client.py", line 329, in _call_unary
+    return await self._call_safely(coro, grpclib_method.name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~\AppData\Local\Programs\Python\Python312\Lib\site-packages\modal\client.py", line 290, in _call_safely
+    return await request_task
+           ^^^^^^^^^^^^^^^^^^
+  File "~\AppData\Local\Programs\Python\Python312\Lib\site-packages\grpclib\client.py", line 913, in __call__
+    reply = await stream.recv_message()
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~\AppData\Local\Programs\Python\Python312\Lib\site-packages\grpclib\client.py", line 426, in recv_message
+    await self.recv_initial_metadata()
+  File "~\AppData\Local\Programs\Python\Python312\Lib\site-packages\grpclib\client.py", line 368, in recv_initial_metadata
+    with self._wrapper:
+  File "~\AppData\Local\Programs\Python\Python312\Lib\site-packages\grpclib\utils.py", line 70, in __exit__
+    raise self._error
+TimeoutError: Deadline exceeded
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "~\Downloads\ML-Competitions\sharechat-recsys\work\affinity\launch.py", line 18, in <module>
+    r = f.remote(tag, seed, **kw); r["wall_min"] = round((time.time() - t0) / 60, 1)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~\AppData\Local\Programs\Python\Python312\Lib\site-packages\modal\_object.py", line 339, in wrapped
+    return await method(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~\AppData\Local\Programs\Python\Python312\Lib\site-packages\modal\_functions.py", line 1760, in remote
+    return await self._call_function(args, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~\AppData\Local\Programs\Python\Python312\Lib\site-packages\modal\_functions.py", line 1704, in _call_function
+    return await invocation.run_function()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~\AppData\Local\Programs\Python\Python312\Lib\site-packages\modal\_functions.py", line 463, in run_function
+    await_response: api_pb2.AttemptAwaitResponse = await self.stub.AttemptAwait(
+                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+modal.exception.ConnectionError: Deadline exceeded

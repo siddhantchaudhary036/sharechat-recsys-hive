@@ -1,0 +1,20 @@
+18:25 start A0_base (K3,V2) epochs=6
+18:41 done A0_base
+  K3 s0 ep5: loss 0.2542 auc 0.8296800968237356 (908s)
+  V2 s0 ep5: loss 0.2461 auc 0.8271832666373617 (921s)
+18:41 start A1_selfexcl (K3,V2) self_excl=true
+18:56 done A1_selfexcl
+  K3 s0 ep5: loss 0.2568 auc 0.8295435869527346 (855s)
+  V2 s0 ep5: loss 0.2467 auc 0.8271925194152265 (861s)
+18:56 start A2_fullbank (K3,V2) self_excl=true bank_frac=1.0 cand_frac=0.5
+19:12 done A2_fullbank
+  K3 s0 ep5: loss 0.2593 auc 0.8293763780392971 (944s)
+  V2 s0 ep5: loss 0.2475 auc 0.8293797423273538 (947s)
+19:12 start A3_ple (K3,V2) self_excl=true bank_frac=1.0 cand_frac=0.5 enc=ple
+19:38 done A3_ple
+  K3 s0 ep5: loss 0.2589 auc 0.8327698904137792 (1540s)
+  V2 s0 ep5: loss 0.2474 auc 0.8279627883993007 (1544s)
+19:38 start A4_paper (K3,V2) self_excl=true bank_frac=1.0 cand_frac=0.5 enc=ple arch=paper k=96
+20:15 done A4_paper
+  K3 s0 ep5: loss 0.2608 auc 0.8310722553015536 (2227s)
+  V2 s0 ep5: loss 0.2643 auc 0.8264739613205645 (2037s)

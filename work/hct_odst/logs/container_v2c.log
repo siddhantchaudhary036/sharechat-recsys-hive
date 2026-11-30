@@ -1,0 +1,40 @@
+loaded fit (1150000, 1066) cats 22 valid (387638, 1066) in 32s
+Traceback (most recent call last):
+  File "/root/hct_core.py", line 293, in run_arms
+    res.append(train_arm(a, D, f"{out_root}/{a}", device, sched, commit))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/hct_core.py", line 206, in train_arm
+    torch.set_rng_state(S["rng"]); np.random.set_state(S["np_rng"])
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/torch/random.py", line 19, in set_rng_state
+    default_generator.set_state(new_state)
+TypeError: RNG state must be a torch.ByteTensor
+
+Traceback (most recent call last):
+  File "/root/hct_core.py", line 293, in run_arms
+    res.append(train_arm(a, D, f"{out_root}/{a}", device, sched, commit))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/hct_core.py", line 206, in train_arm
+    torch.set_rng_state(S["rng"]); np.random.set_state(S["np_rng"])
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/torch/random.py", line 19, in set_rng_state
+    default_generator.set_state(new_state)
+TypeError: RNG state must be a torch.ByteTensor
+
+loaded fit (1150000, 1066) cats 22 valid (387638, 1066) in 32s
+A_verbatim: resumed after epoch 9
+A_verbatim ep 10 lr 0.00450 loss 0.11833 (main 0.10466 grp 0.02202 aux 0.04323) V2 AUC 0.83579 16s
+A_verbatim ep 11 lr 0.00151 loss 0.11772 (main 0.10403 grp 0.02234 aux 0.04315) V2 AUC 0.83674 14s
+A_verbatim: final SWA V2 AUC 0.83659 (best single epoch 0.83674 @ 11)
+B_bce: resumed after epoch 1
+B_bce ep  2 lr 0.05779 loss 0.16481 (main 0.16481 grp 0.00000 aux 0.00000) V2 AUC 0.82905 10s
+B_bce ep  3 lr 0.04999 loss 0.16485 (main 0.16485 grp 0.00000 aux 0.00000) V2 AUC 0.83117 10s
+B_bce ep  4 lr 0.04042 loss 0.16440 (main 0.16440 grp 0.00000 aux 0.00000) V2 AUC 0.83154 10s
+B_bce ep  5 lr 0.03023 loss 0.16399 (main 0.16399 grp 0.00000 aux 0.00000) V2 AUC 0.83096 10s
+B_bce ep  6 lr 0.02066 loss 0.16353 (main 0.16353 grp 0.00000 aux 0.00000) V2 AUC 0.83262 10s
+B_bce ep  7 lr 0.01286 loss 0.16310 (main 0.16310 grp 0.00000 aux 0.00000) V2 AUC 0.83187 10s
+B_bce ep  8 lr 0.00777 loss 0.16228 (main 0.16228 grp 0.00000 aux 0.00000) V2 AUC 0.83501 10s
+B_bce ep  9 lr 0.00600 loss 0.16210 (main 0.16210 grp 0.00000 aux 0.00000) V2 AUC 0.83491 11s
+B_bce ep 10 lr 0.00450 loss 0.16189 (main 0.16189 grp 0.00000 aux 0.00000) V2 AUC 0.83593 10s
+B_bce ep 11 lr 0.00151 loss 0.16127 (main 0.16127 grp 0.00000 aux 0.00000) V2 AUC 0.83693 10s
+B_bce: final SWA V2 AUC 0.83646 (best single epoch 0.83693 @ 11)

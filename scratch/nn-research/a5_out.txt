@@ -1,0 +1,44 @@
+
+== K1 NN(B) 0.83836
+  feature52    +bins +0.00004   +bins*nn -0.00007
+  feature152   +bins -0.00004   +bins*nn -0.00008
+  feature58    +bins -0.00022   +bins*nn -0.00033
+  feature59    +bins -0.00017   +bins*nn -0.00029
+  feature57    +bins +0.00001   +bins*nn -0.00007
+  feature37    +bins -0.00004   +bins*nn -0.00024
+  feature581   +bins -0.00003   +bins*nn -0.00013
+  feature115   +bins +0.00002   +bins*nn -0.00004
+  feature439   +bins +0.00006   +bins*nn -0.00016
+  feature479   +bins -0.00005   +bins*nn -0.00011
+  feature53    +bins -0.00007   +bins*nn -0.00013
+  feature47    +bins -0.00011   +bins*nn -0.00030
+  age58_d      +bins -0.00018   +bins*nn -0.00026
+  age59_d      +bins -0.00013   +bins*nn -0.00024
+  age57_d      +bins +0.00000   +bins*nn -0.00003
+  lat_30_46    +bins +0.00002   +bins*nn +0.00000
+  dot_32_43    +bins +0.00003   +bins*nn -0.00011
+  dot_30_46    +bins -0.00004   +bins*nn -0.00013
+  hour         +bins -0.00004   +bins*nn -0.00026
+  xgb_logit    +bins +0.00037   +bins*nn +0.00039
+
+== K3 NN(B) 0.83979
+  feature52    +bins -0.00009   +bins*nn -0.00019
+  feature152   +bins -0.00004   +bins*nn -0.00016
+  feature58    +bins +0.00001   +bins*nn -0.00013
+  feature59    +bins -0.00002   +bins*nn -0.00017
+  feature57    +bins -0.00011   +bins*nn -0.00036
+  feature37    +bins -0.00017   +bins*nn -0.00032
+  feature581   +bins -0.00007   +bins*nn -0.00013
+  feature115   +bins -0.00002   +bins*nn -0.00008
+  feature439   +bins +0.00000   +bins*nn -0.00012
+  feature479   +bins -0.00001   +bins*nn -0.00015
+  feature53    +bins -0.00003   +bins*nn -0.00019
+  feature47    +bins -0.00006   +bins*nn -0.00027
+  age58_d      +bins +0.00001   +bins*nn -0.00022
+  age59_d      +bins -0.00003   +bins*nn -0.00025
+  age57_d      +bins -0.00009   +bins*nn -0.00036
+  lat_30_46    +bins +0.00006   +bins*nn +0.00000
+  dot_32_43    +bins +0.00007   +bins*nn -0.00010
+  dot_30_46    +bins -0.00009   +bins*nn -0.00028
+  hour         +bins -0.00004   +bins*nn -0.00004
+  xgb_logit    +bins +0.00041   +bins*nn +0.00028

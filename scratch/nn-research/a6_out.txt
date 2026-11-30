@@ -1,0 +1,21 @@
+
+== K1
+  w_xgb=0.0 global 0.83766 | within TOP 0.87298 (14%) | within rest 0.80771 (37%) | pos TOP x neg rest 0.78425 (18%) | pos rest x neg TOP 0.88865 (30%)
+  w_xgb=0.2 global 0.83807 | within TOP 0.87351 (14%) | within rest 0.80802 (37%) | pos TOP x neg rest 0.78551 (18%) | pos rest x neg TOP 0.88861 (30%)
+  w_xgb=0.3 global 0.83796 | within TOP 0.87354 (14%) | within rest 0.80780 (37%) | pos TOP x neg rest 0.78581 (18%) | pos rest x neg TOP 0.88834 (30%)
+  TOP: NN 0.87298 best w 0.3 -> 0.87354 (+0.00056)
+  rest: NN 0.80771 best w 0.2 -> 0.80802 (+0.00032)
+
+== V1
+  w_xgb=0.0 global 0.83783 | within TOP 0.87259 (15%) | within rest 0.80848 (37%) | pos TOP x neg rest 0.78879 (18%) | pos rest x neg TOP 0.88619 (30%)
+  w_xgb=0.2 global 0.83834 | within TOP 0.87313 (15%) | within rest 0.80896 (37%) | pos TOP x neg rest 0.78934 (18%) | pos rest x neg TOP 0.88667 (30%)
+  w_xgb=0.3 global 0.83826 | within TOP 0.87316 (15%) | within rest 0.80880 (37%) | pos TOP x neg rest 0.78929 (18%) | pos rest x neg TOP 0.88664 (30%)
+  TOP: NN 0.87259 best w 0.3 -> 0.87316 (+0.00057)
+  rest: NN 0.80848 best w 0.2 -> 0.80896 (+0.00048)
+
+== K3
+  w_xgb=0.0 global 0.83925 | within TOP 0.87581 (15%) | within rest 0.80779 (37%) | pos TOP x neg rest 0.79853 (18%) | pos rest x neg TOP 0.88273 (31%)
+  w_xgb=0.2 global 0.83980 | within TOP 0.87641 (15%) | within rest 0.80828 (37%) | pos TOP x neg rest 0.79750 (18%) | pos rest x neg TOP 0.88425 (31%)
+  w_xgb=0.3 global 0.83976 | within TOP 0.87648 (15%) | within rest 0.80812 (37%) | pos TOP x neg rest 0.79665 (18%) | pos rest x neg TOP 0.88476 (31%)
+  TOP: NN 0.87581 best w 0.3 -> 0.87648 (+0.00067)
+  rest: NN 0.80779 best w 0.2 -> 0.80828 (+0.00049)

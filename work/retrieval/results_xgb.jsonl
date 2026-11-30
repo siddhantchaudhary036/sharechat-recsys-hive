@@ -1,0 +1,1 @@
+{"tag": "xgb150k", "params": {"learning_rate": 0.05, "max_depth": 6, "subsample": 0.8, "colsample_bytree": 0.8, "reg_lambda": 1.0, "min_child_weight": 10}, "best_iter": 110, "val_auc": 0.8333}

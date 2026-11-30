@@ -1,0 +1,37 @@
+{
+ "file": "out/timescreen/blends/TS_A_drift_robust_22.csv",
+ "sha256": "8265e6ce3a378a1bc4086df08a6be5959f339f829218cca573ad62879637a9b8",
+ "legs": [
+  "cb",
+  "nn",
+  "tf",
+  "d3_101_bag",
+  "lgb31ord",
+  "mini101_bag",
+  "miniraw101_bag",
+  "minitop250_bag",
+  "corrected_d5",
+  "corrected_d8",
+  "corrected_cat_bag",
+  "tabm_ple",
+  "tabm_ple32",
+  "tabm_rawple",
+  "tabm_raw42",
+  "tabm_raw48",
+  "realmlp",
+  "drift_pruned",
+  "bagcs",
+  "negds",
+  "stablecore",
+  "dart"
+ ],
+ "v2": 0.8418400617120196,
+ "h1": 0.8409383875982119,
+ "h2": 0.8420148054958961,
+ "sp_vs_1_all_eq": 0.9997811182434952,
+ "range": [
+  5.543132854312162e-05,
+  0.6224156036804722
+ ],
+ "mean": 0.049366884692752036
+}
