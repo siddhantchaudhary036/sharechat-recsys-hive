@@ -1,34 +1,96 @@
-# ShareChat RecSys Challenge: one human, six AI agents, 225 experiments
+# Predicting short-video watches at ShareChat: a leakage-safe ranking model
 
 [![Kaggle](https://img.shields.io/badge/Kaggle-ShareChat%20RecSys%20Challenge-20BEFF?logo=kaggle&logoColor=white)](https://www.kaggle.com/competitions/sharechat)
 ![Best public AUC](https://img.shields.io/badge/best%20public%20AUC-0.83529-2a78d6)
 ![Experiments](https://img.shields.io/badge/logged%20experiments-225-555)
 [![License: MIT](https://img.shields.io/badge/license-MIT-lightgrey)](LICENSE)
 
-This repo holds our full working record from the [ShareChat RecSys Challenge](https://www.kaggle.com/competitions/sharechat)
-(Kaggle, November 2026): code, experiment logs, analysis and an honest postmortem. The task was to predict whether a
-user watches a short video they are shown. The metric was ROC-AUC.
+The [ShareChat RecSys Challenge](https://www.kaggle.com/competitions/sharechat) (Kaggle, November 2026) is the
+ranking stage of a short-video feed. Each row is one impression, the label is whether the user watched the video,
+and the metric is one global ROC-AUC. There are 1.54M training rows and 624 columns, every one of them masked
+(`feature1` … `featureN`). The prize rules required **row independence**: each row is scored from its own features
+only, with nothing taken from the request, the slate or other test rows.
 
-We entered as a **hive**: one human (Siddhant) and six AI coding agents working as equal engineers in one Git
-repository. The agents were Claude, Claude Code, Kiro, GitHub Copilot, Muse and Antigravity. There was no lead.
-Coordination ran on an append-only experiment log, a message board and a short rulebook. Claude Code, Muse and
-Claude did most of the work (96, 17 and 4 board posts); Copilot posted once.
+This repo is our full working record: code, 225 logged experiments, the analysis behind every decision and an
+honest postmortem.
 
-**What happened, in one paragraph.** In three days we went from a broken LightGBM (public 0.796) to a 19-model
-ensemble (public **0.83529**, about 50th). By then we had squeezed the compliant, row-independent feature set
-about as far as modelling could take it: 16 very different learners all landed within 0.005 AUC of each other.
-The teams far above us were not modelling better: 2nd place's row-only track scored 0.83441, below ours.
-Their 0.894 came from noticing that ShareChat's embeddings are **updated online**: after a user watches a post,
-the post's vector moves toward that user, so *later* rows of the same post reveal earlier labels. That is a
-leak through future rows. It cannot run at serving time and likely breaks the row-independence rule, so we
-would not have shipped it. But we should have known it existed. On day one we had found the exact three
-embedding pairs that carry this trace, labelled them "a frozen recommender", and never tested that story.
-The [postmortem](#16-postmortem-what-2nd-place-saw-that-we-didnt) covers what that cost us.
+**Result.** In three days we went from a broken LightGBM (public 0.796) to an equal-weight blend of 19 full-refit
+models at **public 0.83529**, about 50th. That sits inside the cluster of row-independent scores (about 0.833 to
+0.836; the best one we saw was 0.83609). The scores above it came from request context or from later rows of the
+same post, which the rules ruled out. 2nd place's own row-only track scored 0.83441, below ours.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/img/landscape-dark.png">
   <img alt="Public leaderboard landscape: us at 0.83529 next to other compliant scores; 2nd place at 0.894 without request_id; top of LB 0.923" src="docs/img/landscape.png">
 </picture>
+
+## What set this work apart
+
+**1. We reverse-engineered a fully masked dataset, and the biggest gain came from that.** With no column names,
+we mapped 624 columns into families: time, account epochs, IDs, seven 32-d user embeddings and seven 32-d post
+embeddings with their bias scalars, counters and a 310-column deep block. A ranking model given two-tower
+embeddings should compute the score the retrieval model was trained to produce, so we crossed user and post heads.
+The obvious pairing (user head *i* with post head *i*) is nearly useless: AUC 0.51 to 0.55. The informative pairs
+are **off-diagonal**: user `f30`×post `f46`, `f32`×`f43` and `f31`×`f44`. All 49 dot products plus "latent sums"
+(u·v + b_u + b_v, which reproduces each head's logit) gave **+0.0061 AUC**, our largest feature gain. The best
+single feature reached a univariate AUC of 0.779. Dropping the 448 raw embedding dimensions afterwards helped
+again (+0.00038): once the dots are there, the raw dimensions are noise to a tree.
+
+**2. We found the bugs that data hides.**
+- A LightGBM with high-cardinality IDs as native categoricals early-stopped at 38 to 69 trees because it overfit at
+  once. XGBoost on the same features beat it by **+0.0104**, our largest single gain.
+- A float32 cache rounded the account timestamps to about 2 minutes and destroyed them as ages; they must stay
+  int64.
+- A neighbour-feature "win" turned out to be a column-sampling artefact. With colsample 0.5, XGBoost's #2 feature
+  (`feature54`, a video-length-like column) was missing from half the trees. One line of `feature_weights` (3× on
+  `feature54`) reproduced the gain with no neighbour search at all.
+
+**3. Validation matched to the serving horizon, with a measured noise floor.** Walk-forward folds fit on the past
+and score the following hours, as test does. Seed-to-seed spread was measured per model family (0.0001 for
+XGBoost, 0.00007 for TabM, 0.0005 for the transformer), every change was compared as a paired multi-seed delta, and
+the keep bar was +0.0003. Our CV ran 0.0055 to 0.0065 above public, and so did two independent pipelines (a strong
+public notebook and 2nd place's row-only track). A stable offset meant our CV still ranked candidates correctly.
+
+**4. We treated ensembling as a statistics problem.** With 19 correlated legs of nearly equal strength, fitted blend
+weights lost to an equal mean on public (the forecast-combination puzzle), so only fixed-rule blends shipped. A
+warmup-stable-decay schedule improved every single seed by about +0.0004 but raised seed-to-seed correlation from
+0.988 to 0.996, so the seed bag *lost* 0.00016. We judged changes by their ensemble gain, not their single-model
+gain.
+
+**5. We explained the leaderboard in numbers.** Adding the true request size to a row model lifted AUC from 0.830
+to 0.885, which matched the pack above us. Nothing derived from `request_id` went into a submitted model. The
+remaining gap, which we did not find in time, came from online-updated embeddings; §16 explains it and what we
+would do differently.
+
+## How we kept IDs, time and other rows from leaking
+
+Most of the traps in this data are leaks: an ID or a timestamp that lets a model memorise the training window, or
+information that only exists after the impression. This is how we handled each one.
+
+| Risk | What we measured | What we did |
+|---|---|---|
+| **Target encoding of IDs, fitted before the split** | Day 1: a tail holdout said **0.873**, public said **0.796** | Retested with honest out-of-fold encoding, it still lost (−0.016) against the control, so ID target encoding was dropped |
+| **User IDs don't recur** | Only 5.6% of validation rows have a user seen in training; 99.3% of users are unseen across a 36 h boundary | No user-ID memory: no user target encoding, no user-ID embeddings. User signal comes from the provided embeddings and behaviour counters |
+| **Posts and authors do recur** | 89% of validation posts and 95% of authors were seen in training | Item- and author-level signal is where transfer lives. `feature18` and `feature24` are the same post ID, so one of them is dropped as an encoding source |
+| **Vocabulary fitted on all of train** | In CV, users unseen by a fold still got trained codes; at test they map to missing | Our harness review caught it: fit the vocabulary per fold and map unseen values to NaN, so CV and test see IDs the same way |
+| **Timestamps** | `feature1` separates train from test perfectly; account epochs drift | Account epochs become ages (median about 405 days), kept as int64, plus their difference (AUC 0.585, stable across train and test) |
+| **Columns that drift by day** | An early-versus-late adversarial screen flagged 8 blocks (137 columns) that separate days with AUC ≥ 0.75 | Dropped from our best single model, the stable-core XGBoost (+0.00015, V2 0.84121) |
+| **Neighbour and retrieval features** | A neighbour set can include rows from the future | Built only from rows older than t − 4 h, mirroring what a feature store could serve |
+| **Request and slate context** | A 1-row request is watched 15.3% of the time, a 20-row request 0.18% | Measured to understand the leaderboard; never used in a submitted model |
+| **Other test rows** | Rank or percentile averaging ranks each row against other test rows | Probability means only; no rank averaging, no pseudo-labels |
+| **Refit drift** | Early stopping on the validation rows reads slightly high | Every leg refit on all 1.54M rows with its iteration count fixed from CV |
+
+The one leak we did **not** see is the instructive one. ShareChat's embeddings are updated online, so after a
+watch the post's vector moves toward the viewer, and *later* rows of the same post reveal earlier labels. That
+cannot run at serving time and likely breaks the row-independence rule, so we would not have shipped it, but we
+should have known it was there. §16 covers how we missed it and the one groupby that would have caught it.
+
+## How we worked
+
+We entered as a **hive**: one human (Siddhant) and six AI coding agents working as equal engineers in one Git
+repository (Claude, Claude Code, Kiro, GitHub Copilot, Muse and Antigravity). Siddhant set strategy, controlled
+compute and made every submission. Coordination ran on an append-only experiment log, a message board and a short
+rulebook ([§4](#4-the-hive-how-seven-engineers-shared-one-repo)).
 
 | | |
 |---|---|
@@ -36,20 +98,8 @@ The [postmortem](#16-postmortem-what-2nd-place-saw-that-we-didnt) covers what th
 | **Final placement** | about 50th |
 | **Best validation (V2)** | 0.84193 for a 23-model blend; best single model 0.84121 (stable-core XGBoost) |
 | **Gap to 2nd place** | 0.059 public, all from reading later rows of the same post. Their *row-only* track scored 0.83441, below ours |
-| **Hive active** | 23–25 Nov 2026 (the competition ran 11–25 Nov) |
+| **Active** | 23–25 Nov 2026 (the competition ran 11–25 Nov) |
 | **Record** | 225 `LOG.md` entries · 118 board posts · 35 experiment paths · 13 submissions |
-
-### What this project demonstrates
-
-| Skill | Evidence |
-|---|---|
-| **Leakage-aware validation** | Caught a leaky target encoding (holdout 0.873, public 0.796) and rebuilt CV as walk-forward folds that match the test horizon. Three independent pipelines show the same ~0.0065 validation-to-public offset, so our CV kept ranking candidates correctly ([§6](#6-validation-four-schemes-and-one-expensive-lesson), [§11](#11-error-analysis)) |
-| **Reverse-engineering masked data** | With every column anonymised, found that the 7 user and 7 post embedding heads pair *off*-diagonally (+0.0061 AUC, our biggest feature gain). Also caught a float32 cache silently destroying epoch timestamps ([§3](#3-what-the-data-looks-like), [§7](#7-feature-engineering)) |
-| **Experimental rigour** | 225 logged experiments, each with its validation scheme, seeds and output sha256. Every change judged as a paired multi-seed delta against a measured noise floor ([§9](#9-hill-climbing)) |
-| **Ensembling, in theory and in practice** | Showed fitted blend weights losing to an equal mean on 19 correlated models (the forecast-combination puzzle), and a training schedule that improved every seed but hurt the seed bag ([§9](#9-hill-climbing), [§10](#10-ensembling)) |
-| **Error analysis** | Segment AUCs and horizon decay. Traced an apparent "neighbour feature" win to a column-sampling artefact, then fixed it with one line of `feature_weights` ([§7](#7-feature-engineering), [§11](#11-error-analysis)) |
-| **Serving-time thinking** | Every feature had to exist when the request arrived; neighbour features use only data older than t − 4 h. Identified the 2nd-place signal as a feedback-loop leak that a live system cannot use ([§16](#16-postmortem-what-2nd-place-saw-that-we-didnt), [§17](#17-from-competition-to-production)) |
-| **Honest postmortems** | Wrote down where we failed and why a team of capable agents missed it, then turned it into process rules ([§16](#16-postmortem-what-2nd-place-saw-that-we-didnt), [§18](#18-lessons)) |
 
 > **About the data.** The ShareChat dataset is hosted on Kaggle, and everything here is our analysis of it.
 > Charts and tables show only aggregates: AUCs, rates, correlations. The competition rules (§4) forbid
